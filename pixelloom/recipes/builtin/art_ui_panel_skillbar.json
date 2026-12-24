@@ -1,0 +1,131 @@
+{
+  "id": "ui_panel_skillbar",
+  "name": "技能栏面板",
+  "kind": "art.ui_panel",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "技能栏",
+    "九宫格",
+    "面板"
+  ],
+  "tags": [
+    "skillbar",
+    "panel",
+    "nine_slice",
+    "ui",
+    "art"
+  ],
+  "description": "技能栏横向面板：64×24，边距 6，内容边距 4，适合 QWER 技能槽底座。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_panel",
+    "canvas": {
+      "width": 64,
+      "height": 24
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 32,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 12
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": true
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "content_margin": 4,
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_panel"
+    },
+    "layers": [
+      {
+        "id": "bg",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 60,
+          "h": 20,
+          "role": "dark",
+          "stroke": 2,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "inner",
+        "atom": {
+          "type": "rect",
+          "x": 5,
+          "y": 5,
+          "w": 54,
+          "h": 14,
+          "role": "mid",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "hl",
+        "atom": {
+          "type": "line",
+          "x1": 5,
+          "y1": 5,
+          "x2": 58,
+          "y2": 5,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "corner",
+        "atom": {
+          "type": "ornament",
+          "ref": "orn_rivet",
+          "x": 2,
+          "y": 2,
+          "w": 60,
+          "h": 20,
+          "corners": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,2368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pixelloom.local/schemas/atom.schema.json",
+  "title": "PixelLoom AtomSpec",
+  "oneOf": [
+    {
+      "title": "粒子爆散",
+      "description": "从锚点向锥角内爆散粒子；shape=streak 更像高速火星，dot/square 像碎屑。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "particle_burst"
+        },
+        "count": {
+          "type": "integer",
+          "description": "粒子数",
+          "default": 20
+        },
+        "speed": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 600
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "初速度（像素/秒）",
+          "default": [
+            30,
+            90
+          ]
+        },
+        "angle": {
+          "type": "number",
+          "description": "基准方向（度，0 向右，顺时针为正）",
+          "default": 0
+        },
+        "spread": {
+          "type": "number",
+          "description": "锥角（度）",
+          "default": 90
+        },
+        "gravity": {
+          "type": "number",
+          "description": "重力加速度（像素/秒²）",
+          "default": 0
+        },
+        "drag": {
+          "type": "number",
+          "description": "阻力系数",
+          "default": 1
+        },
+        "life": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "寿命（帧，单值或 [min,max]）",
+          "default": [
+            8,
+            16
+          ]
+        },
+        "size": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 8
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起始/结束尺寸（像素）",
+          "default": [
+            2,
+            1
+          ]
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "dot",
+            "square",
+            "streak"
+          ],
+          "description": "粒子形状",
+          "default": "dot"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "hot"
+        },
+        "spark_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：高能头部使用的角色"
+        },
+        "jitter": {
+          "type": "number",
+          "description": "位置抖动（像素）",
+          "default": 0
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "火花/射线",
+      "description": "短促的线状火星，沿速度方向向后拖出短尾；适合命中与爆炸边缘。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "spark"
+        },
+        "count": {
+          "type": "integer",
+          "description": "火花数",
+          "default": 8
+        },
+        "speed": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 600
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "初速度（像素/秒）",
+          "default": [
+            60,
+            160
+          ]
+        },
+        "angle": {
+          "type": "number",
+          "description": "基准方向（度）",
+          "default": 0
+        },
+        "spread": {
+          "type": "number",
+          "description": "锥角（度）",
+          "default": 90
+        },
+        "length": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 32
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "拖线长度（像素，起止）",
+          "default": [
+            4,
+            2
+          ]
+        },
+        "life": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 64
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 64
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "寿命（帧）",
+          "default": [
+            4,
+            8
+          ]
+        },
+        "gravity": {
+          "type": "number",
+          "description": "重力加速度",
+          "default": 0
+        },
+        "drag": {
+          "type": "number",
+          "description": "阻力系数",
+          "default": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "spark"
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "光晕",
+      "description": "径向柔光，适合蓄力、枪口焰与命中余辉；blend=add 效果最好。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "glow"
+        },
+        "radius": {
+          "type": "number",
+          "description": "光晕半径（像素）",
+          "default": 12
+        },
+        "falloff": {
+          "type": "string",
+          "enum": [
+            "linear",
+            "quad",
+            "invquad"
+          ],
+          "description": "衰减函数",
+          "default": "quad"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "强度",
+          "default": 0.8
+        },
+        "pulse": {
+          "type": "string",
+          "enum": [
+            "steady",
+            "ease_out_quad",
+            "ease_in_out_sine",
+            "pulse"
+          ],
+          "description": "强度曲线",
+          "default": "steady"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "hot"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "闪光",
+      "description": "命中瞬间的整块亮闪；fullscreen 用于全屏闪白，star 为星形闪。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "flash"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "circle",
+            "star",
+            "rect",
+            "fullscreen"
+          ],
+          "description": "闪光形状",
+          "default": "circle"
+        },
+        "radius": {
+          "type": "number",
+          "description": "半径/半宽（像素）",
+          "default": 12
+        },
+        "duration": {
+          "description": "可选：持续帧数，缺省取图层时长"
+        },
+        "intensity": {
+          "type": "number",
+          "description": "强度",
+          "default": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "core"
+        },
+        "ease": {
+          "description": "衰减曲线",
+          "default": "ease_out_quad"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "冲击波",
+      "description": "从锚点扩散的椭圆环；aspect 控制压扁程度（地面波纹取 0.4–0.7）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "shockwave"
+        },
+        "radius": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 256
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 256
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止半径（像素）",
+          "default": [
+            3,
+            20
+          ]
+        },
+        "thickness": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 32
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 32
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止环宽（像素）",
+          "default": [
+            3,
+            1
+          ]
+        },
+        "aspect": {
+          "type": "number",
+          "description": "椭圆短轴比（<1 压扁）",
+          "default": 1
+        },
+        "rotation": {
+          "type": "number",
+          "description": "椭圆旋转（度）",
+          "default": 0
+        },
+        "arc": {
+          "type": "number",
+          "description": "角度范围（度）",
+          "default": 360
+        },
+        "ease": {
+          "description": "扩散缓动曲线",
+          "default": "ease_out_quad"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "edge"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "命中星芒",
+      "description": "打击中心向外放射的尖刺星芒；rays 定尖刺数，taper 控制尖刺粗细。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "impact_star"
+        },
+        "rays": {
+          "type": "integer",
+          "description": "尖刺数",
+          "default": 8
+        },
+        "inner_radius": {
+          "type": "number",
+          "description": "起始半径（像素）",
+          "default": 2
+        },
+        "outer_radius": {
+          "type": "number",
+          "description": "最大半径（像素）",
+          "default": 14
+        },
+        "rotation": {
+          "type": "number",
+          "description": "旋转（度）",
+          "default": 0
+        },
+        "taper": {
+          "type": "number",
+          "description": "尖刺收窄程度",
+          "default": 0.6
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "core"
+        },
+        "ease": {
+          "description": "扩张缓动曲线",
+          "default": "ease_out_expo"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "雷电弧",
+      "description": "from/to（相对锚点）之间生成中点位移折线主干与分支，输出 core/glow 双角色。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "lightning"
+        },
+        "from": {
+          "$ref": "#/$defs/vec2",
+          "description": "起点（相对锚点）",
+          "default": {
+            "x": -10,
+            "y": 0
+          }
+        },
+        "to": {
+          "$ref": "#/$defs/vec2",
+          "description": "终点（相对锚点）",
+          "default": {
+            "x": 10,
+            "y": 0
+          }
+        },
+        "displacement": {
+          "type": "number",
+          "description": "折线扰动幅度（像素）",
+          "default": 10
+        },
+        "branches": {
+          "type": "integer",
+          "description": "分支数",
+          "default": 3
+        },
+        "branch_length": {
+          "type": "number",
+          "description": "分支长度（像素）",
+          "default": 14
+        },
+        "width": {
+          "type": "number",
+          "description": "主干宽度（像素）",
+          "default": 2
+        },
+        "flicker": {
+          "type": "integer",
+          "description": "每隔几帧重新生成形态",
+          "default": 3
+        },
+        "core_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "亮芯角色",
+          "default": "core"
+        },
+        "glow_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "外发光角色",
+          "default": "glow"
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "激光束",
+      "description": "从 origin 沿 angle 射出的持续/瞬态射线，支持宽度变化、扫掠与脉冲，输出 core/glow 双角色。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "beam"
+        },
+        "origin": {
+          "$ref": "#/$defs/vec2",
+          "description": "发射点（相对锚点）",
+          "default": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "angle": {
+          "type": "number",
+          "description": "发射方向（度）",
+          "default": 0
+        },
+        "length": {
+          "type": "number",
+          "description": "长度（像素）",
+          "default": 96
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 32
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止宽度（像素）",
+          "default": [
+            6,
+            2
+          ]
+        },
+        "taper": {
+          "type": "number",
+          "description": "沿长度衰减程度",
+          "default": 0.6
+        },
+        "sweep": {
+          "type": "number",
+          "description": "整个时长内扫掠角度（度）",
+          "default": 0
+        },
+        "pulse": {
+          "type": "string",
+          "enum": [
+            "steady",
+            "ease_out_quad",
+            "ease_in_out_sine",
+            "pulse"
+          ],
+          "description": "强度曲线",
+          "default": "steady"
+        },
+        "flicker": {
+          "type": "integer",
+          "description": "每隔几帧做强度抖动（0 关闭）",
+          "default": 0
+        },
+        "core_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "亮芯角色",
+          "default": "core"
+        },
+        "glow_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "外发光角色",
+          "default": "glow"
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "拖尾",
+      "description": "沿运动方向留下渐细残影；follow 指定跟随的图层 id（其 motion 决定轨迹）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "trail"
+        },
+        "length_frames": {
+          "type": "integer",
+          "description": "拖尾长度（帧）",
+          "default": 8
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 32
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 32
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止宽度（像素）",
+          "default": [
+            4,
+            1
+          ]
+        },
+        "taper": {
+          "type": "number",
+          "description": "尾部衰减程度",
+          "default": 0.6
+        },
+        "follow": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：跟随图层 id"
+        },
+        "jitter": {
+          "type": "number",
+          "description": "横向抖动（像素）",
+          "default": 1
+        },
+        "speed": {
+          "type": "number",
+          "description": "自身行进速度（像素/帧）",
+          "default": 6
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "hot"
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "碎片/烟尘",
+      "description": "像素块/烟团；烟尘用 role=smoke、负重力、慢速。spin 让方块来回翻转。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "debris"
+        },
+        "count": {
+          "type": "integer",
+          "description": "数量",
+          "default": 8
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "px1",
+            "px2",
+            "px3",
+            "rect"
+          ],
+          "description": "像素块尺寸",
+          "default": "px2"
+        },
+        "speed": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 600
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 600
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "初速度（像素/秒）",
+          "default": [
+            30,
+            90
+          ]
+        },
+        "angle": {
+          "type": "number",
+          "description": "基准方向（度）",
+          "default": 0
+        },
+        "spread": {
+          "type": "number",
+          "description": "锥角（度）",
+          "default": 90
+        },
+        "gravity": {
+          "type": "number",
+          "description": "重力（负值上飘，烟尘常用）",
+          "default": 120
+        },
+        "drag": {
+          "type": "number",
+          "description": "阻力系数",
+          "default": 1
+        },
+        "life": {
+          "oneOf": [
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 128
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "寿命（帧）",
+          "default": [
+            8,
+            16
+          ]
+        },
+        "spin": {
+          "type": "boolean",
+          "description": "是否翻转",
+          "default": false
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "dark"
+        },
+        "ease": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "linear",
+                "ease_in_quad",
+                "ease_out_quad",
+                "ease_out_cubic",
+                "ease_out_expo",
+                "ease_in_out_sine",
+                "elastic_out",
+                "bounce_out",
+                "hold"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "进度缓动曲线"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "受击弧光",
+      "description": "以锚点为中心的月牙弧光，rotation 定方向、arc 定张角；适合受击方向提示与斩击残光（C-01）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "hit_arc"
+        },
+        "radius": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 256
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 256
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止半径（像素）",
+          "default": [
+            10,
+            22
+          ]
+        },
+        "thickness": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 32
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 32
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "起止弧宽（像素）",
+          "default": [
+            4,
+            1
+          ]
+        },
+        "arc": {
+          "type": "number",
+          "description": "弧光张角（度）",
+          "default": 120
+        },
+        "rotation": {
+          "type": "number",
+          "description": "弧光中心方向（度，0=右）",
+          "default": 0
+        },
+        "taper": {
+          "type": "number",
+          "description": "两端收窄程度",
+          "default": 0.7
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "core"
+        },
+        "ease": {
+          "description": "扩散缓动曲线",
+          "default": "ease_out_quad"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "眩晕星",
+      "description": "绕锚点椭圆轨道旋转的小星星；轻击 2 颗、重击/破防 3–4 颗（C-01）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "hit_star"
+        },
+        "count": {
+          "type": "integer",
+          "description": "星星数量",
+          "default": 3
+        },
+        "radius": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 128
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 128
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "轨道半径（像素，起止）",
+          "default": [
+            7,
+            11
+          ]
+        },
+        "size": {
+          "type": "integer",
+          "description": "星星像素尺寸",
+          "default": 2
+        },
+        "spin": {
+          "type": "number",
+          "description": "每帧旋转角度（度）",
+          "default": 18
+        },
+        "squash": {
+          "type": "number",
+          "description": "轨道压扁比",
+          "default": 0.55
+        },
+        "phase": {
+          "type": "number",
+          "description": "初始相位（度）",
+          "default": 0
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "spark"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "发射口闪光",
+      "description": "沿 angle 方向喷出的锥形枪口/炮口焰，持续 2–3 帧（C-06 cast 阶段）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "muzzle_flash"
+        },
+        "length": {
+          "type": "number",
+          "description": "喷焰长度（像素）",
+          "default": 12
+        },
+        "spread": {
+          "type": "number",
+          "description": "喷焰张角（度）",
+          "default": 55
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 24
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 24
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "根部宽度（像素，起止）",
+          "default": [
+            5,
+            1
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "亮芯角色",
+          "default": "core"
+        },
+        "glow_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：外焰/辉光角色"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "弹体像素",
+      "description": "朝向 angle（默认向右）的程序化像素弹体，按 speed 像素/帧前进；锚点即弹体中心（C-06）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "bullet_core"
+        },
+        "shape": {
+          "type": "string",
+          "enum": [
+            "orb",
+            "arrow",
+            "dart",
+            "bullet",
+            "shuriken"
+          ],
+          "description": "弹体造型",
+          "default": "orb"
+        },
+        "size": {
+          "type": "number",
+          "description": "弹体尺寸（像素）",
+          "default": 5
+        },
+        "speed": {
+          "type": "number",
+          "description": "每帧前进像素（沿 angle）",
+          "default": 3
+        },
+        "core_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "高光芯角色",
+          "default": "core"
+        },
+        "edge_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体边缘角色",
+          "default": "mid"
+        },
+        "glow_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：外发光角色",
+          "default": "glow"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "拖尾带",
+      "description": "跟随弹体（follow 图层 id）的渐细拖尾带，wobble 产生像素摆动；与弹体分层导出（C-06）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "trail_ribbon"
+        },
+        "length_frames": {
+          "type": "integer",
+          "description": "拖尾回看帧数",
+          "default": 7
+        },
+        "width": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 24
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 24
+              },
+              "minItems": 2,
+              "maxItems": 2
+            }
+          ],
+          "description": "头部/尾部宽度（像素）",
+          "default": [
+            5,
+            1
+          ]
+        },
+        "taper": {
+          "type": "number",
+          "description": "尾部衰减",
+          "default": 0.7
+        },
+        "speed": {
+          "type": "number",
+          "description": "无 follow 时自身每帧速度（像素）",
+          "default": 3
+        },
+        "follow": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：跟随的弹体图层 id"
+        },
+        "wobble": {
+          "type": "number",
+          "description": "拖尾边缘摆动幅度（像素）",
+          "default": 1.2
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "主体角色",
+          "default": "hot"
+        },
+        "glow_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：外辉光角色"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "连击数字",
+      "description": "内置 3×5 像素字体的可商用程序化数字，带弹出缩放与硬阴影；与底板/脉冲环分层导出（C-09）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "combo_number"
+        },
+        "value": {
+          "type": "integer",
+          "description": "显示的数字（1–9999）",
+          "default": 1
+        },
+        "pixel_size": {
+          "type": "integer",
+          "description": "每个字模像素的屏幕尺寸",
+          "default": 2
+        },
+        "scale_from": {
+          "type": "number",
+          "description": "弹出起始缩放",
+          "default": 1.6
+        },
+        "scale_to": {
+          "type": "number",
+          "description": "稳定缩放",
+          "default": 1.0
+        },
+        "pop_frames": {
+          "type": "integer",
+          "description": "弹出缩放持续帧数",
+          "default": 3
+        },
+        "tracking": {
+          "type": "integer",
+          "description": "字距（字模像素）",
+          "default": 1
+        },
+        "jitter": {
+          "type": "number",
+          "description": "命中瞬间抖动幅度（像素）",
+          "default": 0
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "数字主体角色",
+          "default": "core"
+        },
+        "shadow_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：硬阴影/描边角色",
+          "default": "outline"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "用户素材槽（换皮）",
+      "description": "把本地素材库用户素材（asset_id 形如 local:a_xxx）放进特效槽位；只读引用不复制，系统特效仍可叠加（C-26）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "local_asset"
+        },
+        "asset_id": {
+          "type": "string",
+          "description": "用户素材 id：local:a_xxx 或 a_xxx",
+          "default": ""
+        },
+        "fit": {
+          "type": "string",
+          "enum": [
+            "contain",
+            "native",
+            "stretch"
+          ],
+          "description": "适配方式：contain 等比缩入画布 / native 原尺寸 / stretch 拉伸",
+          "default": "contain"
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "none",
+            "silhouette",
+            "tint"
+          ],
+          "description": "none 保留原画 / silhouette 剪影 / tint 用色板角色染色",
+          "default": "none"
+        },
+        "tint_role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "description": "tone=tint/silhouette 时使用的色板角色",
+          "default": "core"
+        },
+        "tint_strength": {
+          "type": "number",
+          "description": "染色强度",
+          "default": 0.5
+        },
+        "anchor": {
+          "type": "string",
+          "enum": [
+            "center",
+            "bottom",
+            "top"
+          ],
+          "description": "垂直锚点",
+          "default": "center"
+        }
+      },
+      "required": [
+        "type",
+        "asset_id"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "像素部件",
+      "description": "引用 Stencil 部件库中的 ASCII 像素网格，按字符映射到调色板角色。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "stencil"
+        },
+        "name": {
+          "type": "string",
+          "description": "Stencil 部件 id"
+        },
+        "x": {
+          "type": "integer",
+          "description": "左上角 x",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "description": "左上角 y",
+          "default": 0
+        },
+        "mirror": {
+          "type": "string",
+          "enum": [
+            "none",
+            "x",
+            "y",
+            "xy"
+          ],
+          "description": "镜像方向",
+          "default": "none"
+        },
+        "role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：统一覆盖为非透明角色"
+        }
+      },
+      "required": [
+        "type",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "内联像素格",
+      "description": "在图层内直接写 ASCII 像素网格（rows + chars），用于一次性细节或覆盖。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "pixel_grid"
+        },
+        "rows": {
+          "description": "像素行字符串数组"
+        },
+        "chars": {
+          "description": "字符到角色映射"
+        },
+        "x": {
+          "type": "integer",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "default": 0
+        },
+        "mirror": {
+          "type": "string",
+          "enum": [
+            "none",
+            "x",
+            "y",
+            "xy"
+          ],
+          "default": "none"
+        }
+      },
+      "required": [
+        "type",
+        "rows"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "矩形",
+      "description": "填充矩形或带描边矩形，用于 UI 面板/条/按钮底。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "rect"
+        },
+        "x": {
+          "type": "integer",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "default": 0
+        },
+        "w": {
+          "type": "integer",
+          "default": 16
+        },
+        "h": {
+          "type": "integer",
+          "default": 16
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "mid"
+        },
+        "stroke": {
+          "type": "integer",
+          "description": "描边像素；0=实心",
+          "default": 0
+        },
+        "stroke_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fill": {
+          "type": "boolean",
+          "default": true
+        },
+        "shade": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "椭圆",
+      "description": "椭圆/圆填充或环形描边。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ellipse"
+        },
+        "cx": {
+          "type": "number",
+          "default": 8
+        },
+        "cy": {
+          "type": "number",
+          "default": 8
+        },
+        "rx": {
+          "type": "number",
+          "default": 6
+        },
+        "ry": {
+          "type": "number",
+          "default": 6
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "mid"
+        },
+        "stroke": {
+          "type": "integer",
+          "default": 0
+        },
+        "stroke_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fill": {
+          "type": "boolean",
+          "default": true
+        },
+        "shade": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "多边形",
+      "description": "由点集描述的多边形（像素中心检测），适合菱形水晶/斜切面板。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "polygon"
+        },
+        "points": {
+          "description": "[[x,y], ...] 顶点数组"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "mid"
+        },
+        "stroke": {
+          "type": "integer",
+          "default": 0
+        },
+        "stroke_role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "fill": {
+          "type": "boolean",
+          "default": true
+        },
+        "shade": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "type",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "线段",
+      "description": "Bresenham 像素线段，可加粗。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "line"
+        },
+        "x1": {
+          "type": "integer",
+          "default": 0
+        },
+        "y1": {
+          "type": "integer",
+          "default": 0
+        },
+        "x2": {
+          "type": "integer",
+          "default": 16
+        },
+        "y2": {
+          "type": "integer",
+          "default": 16
+        },
+        "width": {
+          "type": "integer",
+          "default": 1
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "mid"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "图案填充",
+      "description": "可平铺周期图案填充区域（tileable=true）；autotile=true 时按 16 帧 mask 渲染 16-tile 自动地砖。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "pattern_fill"
+        },
+        "x": {
+          "type": "integer",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "default": 0
+        },
+        "w": {
+          "type": "integer",
+          "description": "0=画布宽",
+          "default": 0
+        },
+        "h": {
+          "type": "integer",
+          "description": "0=画布高",
+          "default": 0
+        },
+        "pattern": {
+          "type": "string",
+          "enum": [
+            "bricks",
+            "cobble",
+            "planks",
+            "grass",
+            "water",
+            "dots",
+            "checker",
+            "noise",
+            "lava",
+            "moss"
+          ],
+          "default": "bricks"
+        },
+        "role_light": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "hot"
+        },
+        "role_mid": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "mid"
+        },
+        "role_dark": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "dark"
+        },
+        "seed": {
+          "type": "integer",
+          "default": 0
+        },
+        "scale": {
+          "type": "integer",
+          "default": 2
+        },
+        "tileable": {
+          "type": "boolean",
+          "default": true
+        },
+        "autotile": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "装饰件",
+      "description": "引用 Stencil 作为装饰部件；corners=true 时按四角镜像摆放。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ornament"
+        },
+        "ref": {
+          "type": "string",
+          "description": "Stencil 部件 id"
+        },
+        "x": {
+          "type": "integer",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "default": 0
+        },
+        "w": {
+          "type": "integer",
+          "description": "corners=true 时的区域宽",
+          "default": 0
+        },
+        "h": {
+          "type": "integer",
+          "description": "corners=true 时的区域高",
+          "default": 0
+        },
+        "corners": {
+          "type": "boolean",
+          "description": "四角摆放",
+          "default": false
+        },
+        "role": {
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "core",
+                "hot",
+                "mid",
+                "edge",
+                "dark",
+                "glow",
+                "smoke",
+                "spark",
+                "outline"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "可选：覆盖角色"
+        }
+      },
+      "required": [
+        "type",
+        "ref"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "像素文字",
+      "description": "内置 3x5 像素字体的数字/大写字母，可缩放（原生像素块，非平滑缩放）。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "text_glyph"
+        },
+        "text": {
+          "type": "string",
+          "description": "文字（A-Z 0-9 及常见符号）",
+          "default": "A"
+        },
+        "x": {
+          "type": "integer",
+          "default": 0
+        },
+        "y": {
+          "type": "integer",
+          "default": 0
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "core",
+            "hot",
+            "mid",
+            "edge",
+            "dark",
+            "glow",
+            "smoke",
+            "spark",
+            "outline"
+          ],
+          "default": "hot"
+        },
+        "scale": {
+          "type": "integer",
+          "default": 1
+        },
+        "spacing": {
+          "type": "integer",
+          "default": 1
+        }
+      },
+      "required": [
+        "type",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "title": "对称（图层属性）",
+      "description": "非独立渲染原子：对图层内容做镜像；等价于图层声明 mirror: x|y|xy。",
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "symmetry"
+        },
+        "mirror": {
+          "type": "string",
+          "enum": [
+            "none",
+            "x",
+            "y",
+            "xy"
+          ],
+          "default": "x"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  ],
+  "$defs": {
+    "vec2": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "y": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

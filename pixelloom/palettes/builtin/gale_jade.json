@@ -1,0 +1,53 @@
+{
+  "id": "gale_jade",
+  "name": "疾风翠",
+  "version": 1,
+  "element": "wind",
+  "accent": "#eaffd0",
+  "intent": [
+    "风",
+    "疾风",
+    "翠绿",
+    "速度",
+    "自然",
+    "元素"
+  ],
+  "tags": [
+    "wind",
+    "gale",
+    "jade",
+    "green",
+    "speed",
+    "element"
+  ],
+  "roles": {
+    "core": "#f4ffe6",
+    "hot": "#c8ffb0",
+    "mid": "#5fe08a",
+    "edge": "#1f9e6e",
+    "dark": "#0d4a3c",
+    "glow": "#6cf0a8",
+    "smoke": "#2a3f38",
+    "spark": "#eaffd0",
+    "outline": "#06231d"
+  },
+  "ramp": [
+    "#f4ffe6",
+    "#c8ffb0",
+    "#5fe08a",
+    "#1f9e6e",
+    "#0d4a3c"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "元素主题矩阵（C-22）中的「风」变体：疾风弹道、旋风斩、速度线与风系命中；与火/冰/雷/毒/圣/暗/霓虹组成 8 元素。"
+}

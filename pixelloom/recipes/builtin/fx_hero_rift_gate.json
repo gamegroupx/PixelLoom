@@ -1,0 +1,474 @@
+{
+  "id": "fx_hero_rift_gate",
+  "name": "虚空裂隙门",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "裂隙展开/闭合",
+    "Boss 房间转场",
+    "裂隙传送门",
+    "场景切换"
+  ],
+  "tags": [
+    "rift",
+    "gate",
+    "transition",
+    "hero",
+    "factory_v1",
+    "skill:transition",
+    "skill:boss",
+    "skill:environment",
+    "skill:combat"
+  ],
+  "description": "虚空裂隙门：rift 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "void_crimson",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.72,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 26,
+        "y": 32
+      },
+      "target": {
+        "x": 38,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "transition_rift",
+      "hitstop_ms": 0,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "transition",
+        "boss",
+        "environment",
+        "combat"
+      ],
+      "use_cases": [
+        "Boss 房间转场",
+        "裂隙传送门",
+        "场景切换"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "rift_open",
+        "freq_bias": "low_high",
+        "duration_ms": 520,
+        "loop": false,
+        "sfx_tags": [
+          "rift",
+          "void",
+          "tear"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 5
+      },
+      {
+        "name": "impact",
+        "frame": 6
+      },
+      {
+        "name": "fade_start",
+        "frame": 17
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_rune_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            5,
+            0.9
+          ],
+          [
+            6,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_rune_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 3,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.45
+          ]
+        ]
+      },
+      {
+        "id": "rift_crack",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -16
+          },
+          "to": {
+            "x": 0,
+            "y": 16
+          },
+          "displacement": 3,
+          "branches": 2,
+          "branch_length": 4,
+          "width": 2,
+          "flicker": 2,
+          "core_role": "core",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "rift_crack_echo",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -12
+          },
+          "to": {
+            "x": 0,
+            "y": 12
+          },
+          "displacement": 3,
+          "branches": 1,
+          "branch_length": 3,
+          "width": 1,
+          "flicker": 2,
+          "core_role": "hot",
+          "glow_role": "glow"
+        },
+        "opacity": [
+          [
+            0,
+            1.0
+          ],
+          [
+            3,
+            0.7
+          ],
+          [
+            11,
+            0.22
+          ]
+        ]
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "rift_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            5,
+            13
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 2.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "inner_ring",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            10
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 2.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "rift_star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 9,
+          "rotation": 0,
+          "taper": 0.68,
+          "role": "core"
+        }
+      },
+      {
+        "id": "pull_motes",
+        "at": "release",
+        "origin": "target",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            5,
+            12
+          ],
+          "angle": 180,
+          "spread": 40,
+          "gravity": 0,
+          "drag": 1.2,
+          "life": [
+            8,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "arc_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 14,
+          "speed": [
+            18,
+            40
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            6,
+            10
+          ],
+          "gravity": 15,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "rift_debris",
+        "at": {
+          "cue": "fade_start",
+          "offset": -3
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 5,
+          "shape": "px2",
+          "speed": [
+            8,
+            18
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 40,
+          "drag": 1.2,
+          "life": [
+            8,
+            11
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.48
+          ],
+          [
+            8,
+            0.34
+          ],
+          [
+            16,
+            0.25
+          ],
+          [
+            17,
+            0.2
+          ]
+        ]
+      }
+    ]
+  }
+}

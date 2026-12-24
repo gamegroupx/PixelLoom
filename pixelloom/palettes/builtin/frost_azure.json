@@ -1,0 +1,51 @@
+{
+  "id": "frost_azure",
+  "name": "霜蓝冰",
+  "version": 1,
+  "element": "ice",
+  "accent": "#e6fbff",
+  "intent": [
+    "冰",
+    "霜",
+    "寒冷",
+    "爆炸",
+    "冷色"
+  ],
+  "tags": [
+    "ice",
+    "frost",
+    "cold",
+    "azure",
+    "explosion"
+  ],
+  "roles": {
+    "core": "#f4fdff",
+    "hot": "#c9f0ff",
+    "mid": "#6fc7ff",
+    "edge": "#2f8fe0",
+    "dark": "#163e7a",
+    "glow": "#7fd8ff",
+    "smoke": "#33475e",
+    "spark": "#e6fbff",
+    "outline": "#0b1a33"
+  },
+  "ramp": [
+    "#f4fdff",
+    "#c9f0ff",
+    "#6fc7ff",
+    "#2f8fe0",
+    "#163e7a"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "冰霜爆炸、寒气弹丸、冻结命中；碎冰用 hot/mid，寒气用 smoke。"
+}

@@ -1,0 +1,252 @@
+{
+  "id": "heal_bloom",
+  "name": "圣光治疗绽放",
+  "kind": "glow",
+  "recipe_version": 1,
+  "intent": [
+    "治疗",
+    "回复",
+    "圣光",
+    "祝福",
+    "绽放",
+    "增益"
+  ],
+  "tags": [
+    "heal",
+    "holy",
+    "buff",
+    "bloom",
+    "glow"
+  ],
+  "description": "单体/范围治疗反馈：暖光自脚下升起并绽放十字星芒，光粒缓缓上浮，适合治疗技能与回复道具。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "holy_gold",
+      "intent": "治疗/增益色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {
+    "aura_r": "round(lerp(9, 13, power) * size)",
+    "ring_r": "round(lerp(12, 18, power) * size)",
+    "mote_count": "round(lerp(6, 12, power))",
+    "star_count": "round(lerp(2, 4, power))"
+  },
+  "template": {
+    "kind": "glow",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_particle_burst",
+      "trait_sustain"
+    ],
+    "engine_hints": {
+      "body": "heal",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 15
+      }
+    ],
+    "layers": [
+      {
+        "id": "aura",
+        "at": 0,
+        "origin": "origin",
+        "duration": 24,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.32
+          ],
+          [
+            4,
+            0.55
+          ],
+          [
+            12,
+            0.45
+          ],
+          [
+            23,
+            0.28
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${aura_r}",
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "cross",
+        "at": "release",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 7,
+          "intensity": 0.75,
+          "role": "core"
+        }
+      },
+      {
+        "id": "bloom_ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "stars",
+        "at": "release",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": "${star_count}",
+          "radius": [
+            4,
+            8
+          ],
+          "size": 1,
+          "spin": 18,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 15,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${mote_count}",
+          "speed": [
+            10,
+            24
+          ],
+          "angle": -90,
+          "spread": 130,
+          "gravity": -8,
+          "drag": 1.2,
+          "life": [
+            10,
+            15
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            6,
+            0.4
+          ],
+          [
+            13,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 9,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      }
+    ]
+  }
+}

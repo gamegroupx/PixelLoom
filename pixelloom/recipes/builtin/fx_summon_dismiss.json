@@ -1,0 +1,350 @@
+{
+  "id": "fx_summon_dismiss",
+  "name": "召唤物消失·标准",
+  "kind": "glow",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "召唤物",
+    "消失",
+    "友方",
+    "召唤物消失",
+    "召唤到期",
+    "召唤退场"
+  ],
+  "tags": [
+    "support",
+    "summon",
+    "dismiss",
+    "ally",
+    "factory_v1",
+    "skill:status",
+    "skill:transition",
+    "skill:feedback"
+  ],
+  "description": "召唤物消失·标准：summon_dismiss 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "frost_azure",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.56,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(14, 16, power) * min(size, 1.05))",
+    "star_r": "round(lerp(10, 12, power) * min(size, 1.05))",
+    "mote_count": "round(lerp(9, 12, power))"
+  },
+  "template": {
+    "kind": "glow",
+    "canvas": {
+      "width": 48,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 18
+    },
+    "pivot": {
+      "x": 24,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 24,
+        "y": 24
+      },
+      "target": {
+        "x": 24,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "ally_summon_dismiss",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "transition",
+        "feedback"
+      ],
+      "use_cases": [
+        "召唤物消失",
+        "召唤到期",
+        "召唤退场"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "summon_dismiss",
+        "freq_bias": "mid_high",
+        "duration_ms": 320,
+        "loop": false,
+        "sfx_tags": [
+          "ally",
+          "summon",
+          "dismiss"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": "",
+      "ownership": "ally"
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "impact",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 12
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.42,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.65
+          ],
+          [
+            4,
+            0.9
+          ],
+          [
+            5,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "dismiss_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 8,
+          "intensity": 0.8,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "dismiss_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            "${ring_r}",
+            3
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "dismiss_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            10,
+            2
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "dismiss_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 22.5,
+          "taper": 0.68,
+          "role": "core"
+        }
+      },
+      {
+        "id": "dismiss_motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${mote_count}",
+          "speed": [
+            8,
+            16
+          ],
+          "angle": -90,
+          "spread": 150,
+          "gravity": -4,
+          "drag": 1.3,
+          "life": [
+            9,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "dismiss_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 8,
+          "speed": [
+            12,
+            24
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            7
+          ],
+          "gravity": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 8,
+          "falloff": "quad",
+          "intensity": 0.46,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.42
+          ],
+          [
+            5,
+            0.3
+          ],
+          [
+            13,
+            0.24
+          ]
+        ]
+      }
+    ]
+  }
+}

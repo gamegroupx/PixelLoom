@@ -1,0 +1,29 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.DS_Store
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.tmp
+
+# 生成产物与本地数据（可随时重新生成）
+output/
+pixelloom/factory_v1/
+pixelloom/factory_v2/
+*.db
+*.db-shm
+*.db-wal
+*.zip
+*.tar.gz
+*.whl
+*.lic
+
+# 本机工具状态
+.workbuddy/

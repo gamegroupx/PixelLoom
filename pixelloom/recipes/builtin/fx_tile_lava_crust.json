@@ -1,0 +1,137 @@
+{
+  "id": "fx_tile_lava_crust",
+  "name": "熔岩地壳地砖",
+  "kind": "art.tileset",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "地砖",
+    "地形",
+    "自动地砖",
+    "熔岩地形地面",
+    "火山关卡地砖",
+    "灼烧区域"
+  ],
+  "tags": [
+    "tileset",
+    "lava",
+    "autotile",
+    "art",
+    "factory_v1",
+    "skill:environment",
+    "skill:combat",
+    "skill:status"
+  ],
+  "description": "熔岩地壳地砖：art.tileset 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "fire_ember",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 71,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.tileset",
+    "canvas": {
+      "width": 16,
+      "height": 16
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 16,
+      "loop": false
+    },
+    "pivot": {
+      "x": 8,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 8,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "tileset",
+      "tile": {
+        "size": 16,
+        "columns": 4,
+        "rows": 4,
+        "frames": 16,
+        "tileable": true
+      },
+      "autotile": {
+        "scheme": "bitmask4",
+        "bits": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "bit_order": "LSB",
+        "interior_mask": 15
+      }
+    },
+    "engine_hints": {
+      "body": "tileset",
+      "skill_tags": [
+        "environment",
+        "combat",
+        "status"
+      ],
+      "use_cases": [
+        "熔岩地形地面",
+        "火山关卡地砖",
+        "灼烧区域"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "tileable": true,
+      "tile_size": 16
+    },
+    "layers": [
+      {
+        "id": "ground",
+        "atom": {
+          "type": "pattern_fill",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "pattern": "lava",
+          "role_light": "hot",
+          "role_mid": "mid",
+          "role_dark": "dark",
+          "seed": "${seed}",
+          "scale": 2,
+          "tileable": true,
+          "autotile": true
+        }
+      }
+    ]
+  }
+}

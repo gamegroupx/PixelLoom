@@ -1,0 +1,84 @@
+{
+  "id": "ui_cursor_pointer",
+  "name": "指针光标",
+  "kind": "art.ui_cursor",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "光标",
+    "指针"
+  ],
+  "tags": [
+    "cursor",
+    "pointer",
+    "ui",
+    "art"
+  ],
+  "description": "16×16 像素指针光标，hotspot=(2,2)，带 1px 描边。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_ui_neutral",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_cursor",
+    "canvas": {
+      "width": 16,
+      "height": 16
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 8,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 8,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "hotspot": {
+        "x": 2,
+        "y": 2
+      },
+      "usage": "cursor"
+    },
+    "engine_hints": {
+      "body": "ui_cursor"
+    },
+    "layers": [
+      {
+        "id": "arrow",
+        "atom": {
+          "type": "stencil",
+          "name": "ui_cursor",
+          "x": 2,
+          "y": 2
+        }
+      }
+    ]
+  }
+}

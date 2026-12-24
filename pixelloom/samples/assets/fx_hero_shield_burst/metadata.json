@@ -1,0 +1,580 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "6",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "7",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "8",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "9",
+      "frame": {
+        "x": 256,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "10",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "11",
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "12",
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "13",
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "14",
+      "frame": {
+        "x": 256,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "15",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "16",
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "17",
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "18",
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "19",
+      "frame": {
+        "x": 256,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "20",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "21",
+      "frame": {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "22",
+      "frame": {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "23",
+      "frame": {
+        "x": 192,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 320,
+      "h": 320
+    },
+    "scale": 1,
+    "frameTags": [
+      {
+        "name": "windup",
+        "from": 0,
+        "to": 4,
+        "direction": "forward"
+      },
+      {
+        "name": "release",
+        "from": 5,
+        "to": 5,
+        "direction": "forward"
+      },
+      {
+        "name": "impact",
+        "from": 6,
+        "to": 16,
+        "direction": "forward"
+      },
+      {
+        "name": "fade_start",
+        "from": 17,
+        "to": 23,
+        "direction": "forward"
+      }
+    ],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "04bd7a61e87657ee2f19d2717c8fe694ecb83eeee0c2df7399631bd7123a4136",
+      "cache_key": "50010200ffe740b112e5dac95215c123c1d4f28b73c1b2da29bb0303537e9470",
+      "asset_id": "fx_db3e6f4025eb",
+      "kind": "glow",
+      "fps": 24,
+      "frame_count": 24,
+      "loop": false,
+      "canvas": {
+        "width": 64,
+        "height": 64
+      },
+      "pivot": {
+        "x": 32,
+        "y": 32
+      },
+      "anchors": {
+        "origin": {
+          "x": 32,
+          "y": 32
+        },
+        "target": {
+          "x": 32,
+          "y": 32
+        }
+      },
+      "palette": {
+        "id": "arcane_violet",
+        "version": 1,
+        "ramp": [
+          "#fbf0ff",
+          "#e0b3ff",
+          "#b466ff",
+          "#7a34d6",
+          "#36175f"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#fbf0ff",
+          "hot": "#e0b3ff",
+          "mid": "#b466ff",
+          "edge": "#7a34d6",
+          "dark": "#36175f",
+          "glow": "#c98bff",
+          "smoke": "#3f3357",
+          "spark": "#f3dcff",
+          "outline": "#160a26"
+        }
+      },
+      "events": [
+        {
+          "frame": 0,
+          "name": "windup"
+        },
+        {
+          "frame": 5,
+          "name": "release"
+        },
+        {
+          "frame": 6,
+          "name": "impact"
+        },
+        {
+          "frame": 17,
+          "name": "fade_start"
+        }
+      ],
+      "columns": 5,
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "source": "generated",
+      "act": {
+        "fps": 24,
+        "total_frames": 24,
+        "duration_ms": 1000.0,
+        "loop": false,
+        "windup_frames": 5,
+        "windup_ms": 208.3,
+        "recovery_frames": 17,
+        "recovery_ms": 708.3,
+        "hit_frames": [
+          6
+        ],
+        "hits": [
+          {
+            "frame": 6,
+            "t_ms": 250.0,
+            "freeze_ms": 0,
+            "shake_ms": 0,
+            "shake_px": 0,
+            "push_px": 0,
+            "target": true
+          }
+        ],
+        "on_body": false,
+        "targets": [
+          {
+            "x": 32,
+            "y": 32
+          }
+        ],
+        "phases": [
+          {
+            "name": "windup",
+            "from_frame": 0,
+            "to_frame": 4,
+            "ms": 208.3
+          },
+          {
+            "name": "active",
+            "from_frame": 5,
+            "to_frame": 6,
+            "ms": 83.3
+          },
+          {
+            "name": "recovery",
+            "from_frame": 7,
+            "to_frame": 23,
+            "ms": 708.3
+          }
+        ]
+      },
+      "recipe": {
+        "id": "fx_hero_shield_burst",
+        "name": "圣盾庇护",
+        "recipe_version": 1,
+        "slots": {
+          "palette": "arcane_violet",
+          "direction_deg": 0.0,
+          "power": 0.68,
+          "size": 1.0,
+          "seed": 0
+        }
+      },
+      "engine_hints": {
+        "audio_hints": {
+          "duration_ms": 420,
+          "freq_bias": "mid_high",
+          "impact_type": "status_shield",
+          "loop": false,
+          "sfx_tags": [
+            "status",
+            "shield",
+            "buff"
+          ]
+        },
+        "body": "status_shield_apply",
+        "event_frames": {
+          "fade_start": 17,
+          "impact": 6,
+          "release": 5,
+          "windup": 0
+        },
+        "flash_max_per_second": 3,
+        "genre": [
+          "fantasy",
+          "action"
+        ],
+        "hitstop_ms": 0,
+        "impact_frame": 6,
+        "local_asset_slot": "",
+        "phase": [
+          "windup",
+          "impact",
+          "fade"
+        ],
+        "play_mode": "once",
+        "reskin_supported": true,
+        "screen_shake_px": 0,
+        "skill_tags": [
+          "status",
+          "combat",
+          "feedback",
+          "tutorial"
+        ],
+        "source_asset_id": "",
+        "use_cases": [
+          "护盾施加",
+          "圣盾爆发",
+          "状态教学"
+        ]
+      },
+      "license_id": "PX-OPEN-1.0",
+      "license_file": "LICENSE.txt",
+      "godot_tres": "fx_hero_shield_burst.tres",
+      "license": "system",
+      "audio": [
+        {
+          "id": "cast",
+          "file": "audio/fx_hero_shield_burst_cast.wav",
+          "event": "release",
+          "frame": 5,
+          "event_time_ms": 208.33,
+          "peak_ms": 4.31,
+          "peak_time_ms": 212.64,
+          "peak_offset_ms": 4.31,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 160.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 7100,
+          "synth": "rising sweep + noise burst",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        },
+        {
+          "id": "impact",
+          "file": "audio/fx_hero_shield_burst_impact.wav",
+          "event": "impact",
+          "frame": 6,
+          "event_time_ms": 250.0,
+          "peak_ms": 2.09,
+          "peak_time_ms": 252.09,
+          "peak_offset_ms": 2.09,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 200.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 8864,
+          "synth": "low thump + transient noise",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        },
+        {
+          "id": "tail",
+          "file": "audio/fx_hero_shield_burst_tail.wav",
+          "event": "fade_start",
+          "frame": 17,
+          "event_time_ms": 708.33,
+          "peak_ms": 5.9,
+          "peak_time_ms": 714.23,
+          "peak_offset_ms": 5.9,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 140.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 6218,
+          "synth": "falling shimmer tail",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        }
+      ],
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "procedural synthesized PCM (no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

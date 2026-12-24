@@ -1,0 +1,448 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 36,
+      "y": 24
+    },
+    "plate": {
+      "x": 36,
+      "y": 24
+    }
+  },
+  "canvas": {
+    "height": 48,
+    "scale": 1,
+    "width": 72
+  },
+  "description": "连击狂潮：combo 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 190,
+      "freq_bias": "mid",
+      "impact_type": "ui_tick",
+      "loop": false,
+      "sfx_tags": [
+        "combo",
+        "tick",
+        "counter"
+      ]
+    },
+    "body": "ui_combo",
+    "event_frames": {
+      "fade_start": 11,
+      "impact": 3,
+      "release": 2,
+      "tick": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 20,
+    "impact_frame": 3,
+    "local_asset_slot": "",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 2,
+    "skill_tags": [
+      "ui",
+      "feedback",
+      "combat"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "连击爆发反馈",
+      "连击计数",
+      "战斗节奏提示"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "tick"
+    },
+    {
+      "frame": 2,
+      "name": "release"
+    },
+    {
+      "frame": 3,
+      "name": "impact"
+    },
+    {
+      "frame": 11,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1,
+    "parts": [
+      {
+        "name": "plate",
+        "layers": [
+          "plate_glow",
+          "plate",
+          "plate_hold",
+          "plate_ring",
+          "flash_burst",
+          "impact_star",
+          "combo_sparks",
+          "surge_afterglow"
+        ]
+      },
+      {
+        "name": "digits",
+        "layers": [
+          "digits"
+        ]
+      }
+    ]
+  },
+  "kind": "ui",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": "tick",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.8,
+        "pulse": "steady",
+        "radius": 16,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 4,
+      "id": "plate_glow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.85
+        ],
+        [
+          2,
+          0.65
+        ],
+        [
+          3,
+          0.25
+        ]
+      ],
+      "origin": "plate",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.85,
+        "radius": 23,
+        "role": "outline",
+        "shape": "rect",
+        "type": "flash"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "plate",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "plate",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.8,
+        "pulse": "steady",
+        "radius": 15,
+        "role": "outline",
+        "type": "glow"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "plate_hold",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.5
+        ],
+        [
+          5,
+          0.46
+        ],
+        [
+          12,
+          0.38
+        ],
+        [
+          16,
+          0.34
+        ]
+      ],
+      "origin": "plate",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 0.6,
+        "ease": "ease_out_quad",
+        "radius": [
+          6,
+          18
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          3,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "plate_ring",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "plate",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.9,
+        "radius": 18,
+        "role": "hot",
+        "shape": "star",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 3,
+      "id": "flash_burst",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 2,
+        "outer_radius": 17,
+        "rays": 8,
+        "role": "hot",
+        "rotation": 0,
+        "taper": 0.65,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "impact_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "count": 14,
+        "drag": 1,
+        "gravity": 30,
+        "length": [
+          3,
+          1
+        ],
+        "life": [
+          3,
+          7
+        ],
+        "role": "spark",
+        "speed": [
+          20,
+          40
+        ],
+        "spread": 360,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "combo_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.5,
+        "pulse": "steady",
+        "radius": 12,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "surge_afterglow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.45
+        ],
+        [
+          6,
+          0.38
+        ],
+        [
+          14,
+          0.34
+        ],
+        [
+          16,
+          0.34
+        ]
+      ],
+      "origin": "origin",
+      "part": "plate"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "jitter": 1.5,
+        "pixel_size": 2,
+        "pop_frames": 4,
+        "role": "core",
+        "scale_from": 1.5,
+        "scale_to": 1,
+        "shadow_role": "outline",
+        "tracking": 1,
+        "type": "combo_number",
+        "value": 25
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "digits",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin",
+      "part": "digits"
+    }
+  ],
+  "name": "fx_hero_combo_surge",
+  "palette": "pal_ui_neutral",
+  "pivot": {
+    "x": 36,
+    "y": 24
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "连击计数",
+    "连击爆发反馈",
+    "战斗节奏提示",
+    "combo",
+    "surge",
+    "counter",
+    "hero",
+    "factory_v1",
+    "skill:ui",
+    "skill:feedback",
+    "skill:combat"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 20,
+    "loop": false
+  },
+  "title": "连击狂潮",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 20,
+    "duration_ms": 833.3,
+    "loop": false,
+    "windup_frames": 2,
+    "windup_ms": 83.3,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      3
+    ],
+    "hits": [
+      {
+        "frame": 3,
+        "t_ms": 125.0,
+        "freeze_ms": 20,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": false
+      }
+    ],
+    "on_body": false,
+    "targets": [],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 1,
+        "ms": 83.3
+      },
+      {
+        "name": "active",
+        "from_frame": 2,
+        "to_frame": 3,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 4,
+        "to_frame": 19,
+        "ms": 666.7
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_combo_surge"
+}

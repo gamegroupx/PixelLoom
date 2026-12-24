@@ -1,0 +1,286 @@
+{
+  "id": "laser_beam_burst",
+  "name": "激光炮蓄力发射",
+  "kind": "laser",
+  "recipe_version": 1,
+  "intent": [
+    "激光",
+    "光束",
+    "蓄力",
+    "炮击",
+    "射线"
+  ],
+  "tags": [
+    "laser",
+    "beam",
+    "charge",
+    "cannon"
+  ],
+  "description": "先蓄力聚焦再射出一道亮芯+外辉光激光束，带枪口闪光、星芒与环状气浪。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "neon_magenta",
+      "intent": "伤害属性/情绪"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "朝向角度（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    },
+    "charge_frames": {
+      "type": "integer",
+      "default": 6,
+      "min": 1,
+      "max": 12,
+      "intent": "蓄力帧数"
+    }
+  },
+  "derived": {
+    "beam_start": "charge_frames",
+    "charge_dur": "charge_frames + 2",
+    "beam_length": "round(lerp(40, 62, power) * min(size, 1.3))",
+    "beam_width_0": "round(lerp(5, 9, power))",
+    "beam_width_1": "round(lerp(1, 3, power))",
+    "charge_radius": "round(lerp(8, 14, power) * size)",
+    "charge_core_radius": "round(lerp(3, 6, power) * size)",
+    "flash_radius": "round(lerp(8, 16, power) * size)",
+    "spark_count": "round(lerp(10, 26, power))"
+  },
+  "template": {
+    "kind": "laser",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 8,
+        "y": 32
+      },
+      "target": {
+        "x": 56,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": "${beam_start}"
+      },
+      {
+        "name": "impact",
+        "frame": "${beam_start}"
+      },
+      {
+        "name": "fade_start",
+        "frame": 18
+      }
+    ],
+    "layers": [
+      {
+        "id": "charge_glow",
+        "at": "windup",
+        "origin": "origin",
+        "duration": "${charge_dur}",
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": "${charge_radius}",
+          "falloff": "quad",
+          "intensity": 0.9,
+          "pulse": "ease_in_out_sine",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "charge_core",
+        "at": "windup",
+        "origin": "origin",
+        "duration": "${charge_dur}",
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": "${charge_core_radius}",
+          "falloff": "linear",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "beam",
+        "at": "release",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "beam",
+          "origin": {
+            "x": 4,
+            "y": 0
+          },
+          "angle": 0,
+          "length": "${beam_length}",
+          "width": [
+            "${beam_width_0}",
+            "${beam_width_1}"
+          ],
+          "taper": 0.5,
+          "pulse": "steady",
+          "flicker": 2,
+          "core_role": "core",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "muzzle_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${flash_radius}",
+          "role": "core"
+        }
+      },
+      {
+        "id": "muzzle_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "impact_star",
+          "rays": 6,
+          "inner_radius": 1,
+          "outer_radius": "${charge_radius}",
+          "rotation": 15,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "sparks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            70,
+            190
+          ],
+          "angle": 0,
+          "spread": 35,
+          "length": [
+            5,
+            2
+          ],
+          "life": [
+            12,
+            18
+          ],
+          "role": "hot"
+        }
+      },
+      {
+        "id": "ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${charge_radius}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.5
+          ],
+          [
+            9,
+            0.35
+          ],
+          [
+            17,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      }
+    ],
+    "engine_hints": {
+      "body": "laser",
+      "hitstop_ms": 50,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3
+    }
+  }
+}

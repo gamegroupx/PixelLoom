@@ -1,0 +1,241 @@
+{
+  "id": "shockwave_ring",
+  "name": "冲击波环",
+  "kind": "ambient",
+  "recipe_version": 1,
+  "intent": [
+    "冲击波",
+    "波纹",
+    "扩散",
+    "气浪",
+    "环境"
+  ],
+  "tags": [
+    "shockwave",
+    "ring",
+    "wave",
+    "ambient"
+  ],
+  "description": "双层扩散的冲击波环，可叠加到任意命中/爆炸上作为打击感填充。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "伤害属性/情绪"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(16, 28, power) * size)",
+    "inner_r": "round(lerp(3, 6, power) * size)",
+    "spark_count": "round(lerp(4, 12, power))",
+    "glow_r": "round(lerp(8, 14, power) * size)"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 18
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "impact",
+        "frame": 2
+      },
+      {
+        "name": "fade_start",
+        "frame": 12
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            "${inner_r}",
+            "${ring_r}"
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "aspect": 0.8,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "ring2",
+        "at": {
+          "cue": "impact",
+          "offset": 2
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            "${inner_r}",
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.8,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.0
+          ],
+          [
+            2,
+            0.7
+          ],
+          [
+            8,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${glow_r}",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            40,
+            120
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            4,
+            2
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.5
+          ],
+          [
+            8,
+            0.35
+          ],
+          [
+            15,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 8,
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      }
+    ],
+    "engine_hints": {
+      "body": "shockwave",
+      "hitstop_ms": 20,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3
+    }
+  }
+}

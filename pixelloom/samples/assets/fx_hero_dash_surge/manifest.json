@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_f7e0626c0c30",
+  "spec_hash": "0cf0c57445f88fec7a98fc4dc5f5c5f3bd176b0b97feabb42e059bd83b184c97",
+  "cache_key": "55837ed2e9aadc56d9e5d840bcb44f72246633434492266a63f8fb1b2d1729e4",
+  "engine_version": "loom-3",
+  "kind": "trail",
+  "name": "fx_hero_dash_surge",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 4,
+    "windup_ms": 166.7,
+    "recovery_frames": 18,
+    "recovery_ms": 750.0,
+    "hit_frames": [
+      5
+    ],
+    "hits": [
+      {
+        "frame": 5,
+        "t_ms": 208.3,
+        "freeze_ms": 0,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 44,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 3,
+        "ms": 166.7
+      },
+      {
+        "name": "active",
+        "from_frame": 4,
+        "to_frame": 5,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 6,
+        "to_frame": 23,
+        "ms": 750.0
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_dash_surge_cast.wav",
+      "event": "release",
+      "frame": 4,
+      "event_time_ms": 166.67,
+      "peak_ms": 4.26,
+      "peak_time_ms": 170.93,
+      "peak_offset_ms": 4.26,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_dash_surge_impact.wav",
+      "event": "impact",
+      "frame": 5,
+      "event_time_ms": 208.33,
+      "peak_ms": 2.09,
+      "peak_time_ms": 210.42,
+      "peak_offset_ms": 2.09,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_dash_surge_tail.wav",
+      "event": "fade_start",
+      "frame": 17,
+      "event_time_ms": 708.33,
+      "peak_ms": 5.94,
+      "peak_time_ms": 714.27,
+      "peak_offset_ms": 5.94,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_dash_surge.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2834
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_dash_surge_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_dash_surge_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_dash_surge_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 9218
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 155
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 211
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 224
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 235
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 239
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 504
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 626
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 600
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 718
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 748
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 756
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 804
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 749
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 744
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 723
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 565
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 224
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 224
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 230
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 233
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 221
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 224
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 222
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 153
+    },
+    {
+      "rel": "fx_hero_dash_surge.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11147
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 2739
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 5867
+    }
+  ]
+}

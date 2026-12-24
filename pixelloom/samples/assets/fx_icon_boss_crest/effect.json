@@ -1,0 +1,132 @@
+{
+  "act": {
+    "duration_ms": 41.7,
+    "fps": 24,
+    "hit_frames": [],
+    "hits": [],
+    "loop": false,
+    "on_body": false,
+    "phases": [],
+    "recovery_frames": 0,
+    "recovery_ms": 0.0,
+    "targets": [],
+    "total_frames": 1,
+    "windup_frames": 0,
+    "windup_ms": 0.0
+  },
+  "anchors": {
+    "origin": {
+      "x": 8,
+      "y": 8
+    }
+  },
+  "art": {
+    "content_margin": 2,
+    "quality": "final",
+    "usage": "icon"
+  },
+  "canvas": {
+    "height": 16,
+    "scale": 1,
+    "width": 16
+  },
+  "description": "Boss 纹章：art.icon 美术配方（工厂矩阵生成）。",
+  "domain": "art",
+  "engine_hints": {
+    "body": "icon",
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 0,
+    "impact_frame": null,
+    "local_asset_slot": "",
+    "phase": [
+      "loop"
+    ],
+    "play_mode": "once",
+    "reskin_supported": false,
+    "screen_shake_px": 0,
+    "skill_tags": [
+      "boss",
+      "ui",
+      "combat"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "Boss 标识图标",
+      "Boss 血条徽记",
+      "阶段一提示"
+    ]
+  },
+  "events": [],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "metadata": "pixelloom",
+    "outline": "none",
+    "padding": 0,
+    "scale": 1,
+    "trim": false
+  },
+  "kind": "art.icon",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "mirror": "none",
+        "name": "icon_shield",
+        "type": "stencil",
+        "x": 2,
+        "y": 2
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "id": "glyph",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    }
+  ],
+  "name": "fx_icon_boss_crest",
+  "palette": "void_crimson",
+  "pivot": {
+    "x": 8,
+    "y": 8
+  },
+  "post": {
+    "outline": "outer1",
+    "shade": false
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "style_hash": "s_c39611ce322c",
+  "style_id": "dark_fantasy_16",
+  "tags": [
+    "图标",
+    "道具栏",
+    "背包",
+    "Boss 标识图标",
+    "Boss 血条徽记",
+    "阶段一提示",
+    "icon",
+    "icon_shield",
+    "art",
+    "factory_v1",
+    "skill:boss",
+    "skill:ui",
+    "skill:combat"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 1,
+    "loop": false
+  },
+  "title": "Boss 纹章",
+  "triggers": [],
+  "logical_id": "factory_v1/art/fx_icon_boss_crest"
+}

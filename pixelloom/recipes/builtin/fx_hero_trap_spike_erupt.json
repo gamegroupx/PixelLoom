@@ -1,0 +1,422 @@
+{
+  "id": "fx_hero_trap_spike_erupt",
+  "name": "陷阱尖刺爆发",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "陷阱",
+    "交互反馈",
+    "场景",
+    "陷阱触发",
+    "地刺爆发",
+    "场景伤害反馈"
+  ],
+  "tags": [
+    "explore",
+    "trap",
+    "spike",
+    "hero",
+    "factory_v1",
+    "skill:environment",
+    "skill:combat",
+    "skill:feedback"
+  ],
+  "description": "陷阱尖刺爆发：explore_trap 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "fire_ember",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.72,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "explore_trap_erupt",
+      "hitstop_ms": 20,
+      "screen_shake_px": 4,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "environment",
+        "combat",
+        "feedback"
+      ],
+      "use_cases": [
+        "陷阱触发",
+        "地刺爆发",
+        "场景伤害反馈"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "explore_trap",
+        "freq_bias": "low",
+        "duration_ms": 600,
+        "loop": false,
+        "sfx_tags": [
+          "explore",
+          "trap",
+          "spike"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": "",
+      "ownership": "neutral"
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 5
+      },
+      {
+        "name": "impact",
+        "frame": 6
+      },
+      {
+        "name": "fade_start",
+        "frame": 17
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_halo",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 8,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            5,
+            0.95
+          ],
+          [
+            6,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.45
+          ]
+        ]
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "trap_ring_outer",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            21
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "aspect": 0.8,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "trap_ring_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            15
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.85,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "spike_burst_up",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 16,
+          "speed": [
+            18,
+            36
+          ],
+          "angle": -90,
+          "spread": 70,
+          "gravity": 60,
+          "drag": 1.0,
+          "life": [
+            9,
+            13
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "side_spikes",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            14,
+            28
+          ],
+          "angle": 0,
+          "spread": 50,
+          "gravity": 50,
+          "drag": 1.0,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "trap_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 14,
+          "speed": [
+            16,
+            32
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 60,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "smoke_ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": -2,
+          "drag": 1.3,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.46
+          ],
+          [
+            8,
+            0.34
+          ],
+          [
+            16,
+            0.25
+          ],
+          [
+            17,
+            0.2
+          ]
+        ]
+      }
+    ]
+  }
+}

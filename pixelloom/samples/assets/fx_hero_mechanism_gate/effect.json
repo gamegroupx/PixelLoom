@@ -1,0 +1,449 @@
+{
+  "act": {
+    "duration_ms": 250.0,
+    "fps": 24,
+    "hit_frames": [],
+    "hits": [],
+    "loop": true,
+    "on_body": false,
+    "phases": [],
+    "recovery_frames": 0,
+    "recovery_ms": 0.0,
+    "targets": [],
+    "total_frames": 6,
+    "windup_frames": 0,
+    "windup_ms": 0.0
+  },
+  "anchors": {
+    "base": {
+      "x": 12,
+      "y": 22
+    },
+    "origin": {
+      "x": 12,
+      "y": 20
+    }
+  },
+  "art": {
+    "quality": "final",
+    "usage": "prop"
+  },
+  "canvas": {
+    "height": 24,
+    "scale": 1,
+    "width": 24
+  },
+  "description": "机关闸门：art.prop 美术配方（工厂矩阵生成）。",
+  "domain": "art",
+  "engine_hints": {
+    "body": "hero_prop",
+    "flash_max_per_second": 3,
+    "frames": 6,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hero_art": true,
+    "hitstop_ms": 0,
+    "impact_frame": null,
+    "local_asset_slot": "",
+    "phase": [
+      "loop"
+    ],
+    "play_mode": "loop",
+    "prop_anchor": "base",
+    "reskin_supported": false,
+    "screen_shake_px": 0,
+    "skill_tags": [
+      "environment",
+      "tutorial",
+      "feedback",
+      "boss"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "机关地牢闸门",
+      "地形机关教学",
+      "Boss 房间门扉"
+    ]
+  },
+  "events": [],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "metadata": "pixelloom",
+    "outline": "none",
+    "padding": 0,
+    "scale": 1,
+    "trim": false
+  },
+  "kind": "art.prop",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_0",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_a",
+        "type": "stencil",
+        "x": 8,
+        "y": 2
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_0",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_spark",
+        "type": "stencil",
+        "x": 2,
+        "y": 8
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_0",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 1,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_1",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 1,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_b",
+        "type": "stencil",
+        "x": 8,
+        "y": 2
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_1",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 1,
+      "atom": {
+        "mirror": "none",
+        "name": "ui_bolt",
+        "type": "stencil",
+        "x": 14,
+        "y": 8
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_1",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 2,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_2",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 2,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_a",
+        "type": "stencil",
+        "x": 8,
+        "y": 3
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_2",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 2,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_spark",
+        "type": "stencil",
+        "x": 14,
+        "y": 13
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_2",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 3,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_3",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 3,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_b",
+        "type": "stencil",
+        "x": 8,
+        "y": 3
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_3",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 3,
+      "atom": {
+        "mirror": "none",
+        "name": "ui_bolt",
+        "type": "stencil",
+        "x": 2,
+        "y": 10
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_3",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 4,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_4",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 4,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_a",
+        "type": "stencil",
+        "x": 8,
+        "y": 2
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_4",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 4,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_spark",
+        "type": "stencil",
+        "x": 14,
+        "y": 3
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_4",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 5,
+      "atom": {
+        "mirror": "none",
+        "name": "prop_door",
+        "type": "stencil",
+        "x": 4,
+        "y": 5
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "gate_base_5",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 5,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_rune_a",
+        "type": "stencil",
+        "x": 8,
+        "y": 2
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_0_5",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 5,
+      "atom": {
+        "mirror": "none",
+        "name": "orn_spark",
+        "type": "stencil",
+        "x": 2,
+        "y": 8
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 1,
+      "id": "wind_1_5",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    }
+  ],
+  "name": "fx_hero_mechanism_gate",
+  "palette": "steel_ash",
+  "pivot": {
+    "x": 12,
+    "y": 12
+  },
+  "post": {
+    "outline": "outer1",
+    "shade": false
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "style_hash": "s_c39611ce322c",
+  "style_id": "dark_fantasy_16",
+  "tags": [
+    "道具",
+    "机关闸门",
+    "地形机关",
+    "机关地牢闸门",
+    "地形机关教学",
+    "Boss 房间门扉",
+    "prop",
+    "hero",
+    "mechanism_gate",
+    "environment",
+    "art",
+    "factory_v1",
+    "skill:environment",
+    "skill:tutorial",
+    "skill:feedback",
+    "skill:boss"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 6,
+    "loop": true
+  },
+  "title": "机关闸门",
+  "triggers": [],
+  "logical_id": "factory_v1/art/fx_hero_mechanism_gate"
+}

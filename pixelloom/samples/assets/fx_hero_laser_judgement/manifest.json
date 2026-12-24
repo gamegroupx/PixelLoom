@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_e554422611cd",
+  "spec_hash": "28324340aa7be010102f6803edea37e756941ff9e282aaac09c9c53438cfcdbc",
+  "cache_key": "d1769965d20be431251a48886fdf7f5ffb67e5a95d304769c1d3de8ef78cc95b",
+  "engine_version": "loom-3",
+  "kind": "laser",
+  "name": "fx_hero_laser_judgement",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 17,
+    "recovery_ms": 708.3,
+    "hit_frames": [
+      6
+    ],
+    "hits": [
+      {
+        "frame": 6,
+        "t_ms": 250.0,
+        "freeze_ms": 30,
+        "shake_ms": 80,
+        "shake_px": 3,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 52,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 6,
+        "ms": 41.7
+      },
+      {
+        "name": "recovery",
+        "from_frame": 7,
+        "to_frame": 23,
+        "ms": 708.3
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_laser_judgement_cast.wav",
+      "event": "release",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 4.04,
+      "peak_time_ms": 254.04,
+      "peak_offset_ms": 4.04,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_laser_judgement_impact.wav",
+      "event": "impact",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 1.95,
+      "peak_time_ms": 251.95,
+      "peak_offset_ms": 1.95,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_laser_judgement_tail.wav",
+      "event": "fade_start",
+      "frame": 18,
+      "event_time_ms": 750.0,
+      "peak_ms": 5.9,
+      "peak_time_ms": 755.9,
+      "peak_offset_ms": 5.9,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_laser_judgement.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2865
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_laser_judgement_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_laser_judgement_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_laser_judgement_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 7282
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 185
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 210
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 269
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 277
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 298
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 247
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 368
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 479
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 557
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 656
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 600
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 571
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 564
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 573
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 334
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 345
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 278
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 278
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 261
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 246
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 216
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 216
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 216
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 216
+    },
+    {
+      "rel": "fx_hero_laser_judgement.tres",
+      "bytes": 7060
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11111
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 1916
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 4413
+    }
+  ]
+}

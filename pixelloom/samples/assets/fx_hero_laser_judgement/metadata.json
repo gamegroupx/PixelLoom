@@ -1,0 +1,579 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 64,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 128,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 192,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 256,
+        "y": 0,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 0,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "6",
+      "frame": {
+        "x": 64,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "7",
+      "frame": {
+        "x": 128,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "8",
+      "frame": {
+        "x": 192,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "9",
+      "frame": {
+        "x": 256,
+        "y": 64,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "10",
+      "frame": {
+        "x": 0,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "11",
+      "frame": {
+        "x": 64,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "12",
+      "frame": {
+        "x": 128,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "13",
+      "frame": {
+        "x": 192,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "14",
+      "frame": {
+        "x": 256,
+        "y": 128,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "15",
+      "frame": {
+        "x": 0,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "16",
+      "frame": {
+        "x": 64,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "17",
+      "frame": {
+        "x": 128,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "18",
+      "frame": {
+        "x": 192,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "19",
+      "frame": {
+        "x": 256,
+        "y": 192,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "20",
+      "frame": {
+        "x": 0,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "21",
+      "frame": {
+        "x": 64,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "22",
+      "frame": {
+        "x": 128,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "23",
+      "frame": {
+        "x": 192,
+        "y": 256,
+        "w": 64,
+        "h": 64
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 320,
+      "h": 320
+    },
+    "scale": 1,
+    "frameTags": [
+      {
+        "name": "windup",
+        "from": 0,
+        "to": 5,
+        "direction": "forward"
+      },
+      {
+        "name": "release",
+        "from": 6,
+        "to": 6,
+        "direction": "forward"
+      },
+      {
+        "name": "impact",
+        "from": 6,
+        "to": 17,
+        "direction": "forward"
+      },
+      {
+        "name": "fade_start",
+        "from": 18,
+        "to": 23,
+        "direction": "forward"
+      }
+    ],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "28324340aa7be010102f6803edea37e756941ff9e282aaac09c9c53438cfcdbc",
+      "cache_key": "d1769965d20be431251a48886fdf7f5ffb67e5a95d304769c1d3de8ef78cc95b",
+      "asset_id": "fx_e554422611cd",
+      "kind": "laser",
+      "fps": 24,
+      "frame_count": 24,
+      "loop": false,
+      "canvas": {
+        "width": 64,
+        "height": 64
+      },
+      "pivot": {
+        "x": 32,
+        "y": 32
+      },
+      "anchors": {
+        "origin": {
+          "x": 16,
+          "y": 32
+        },
+        "target": {
+          "x": 52,
+          "y": 32
+        }
+      },
+      "palette": {
+        "id": "neon_magenta",
+        "version": 1,
+        "ramp": [
+          "#fff0fb",
+          "#ff9fe8",
+          "#ff4fd8",
+          "#c41ca5",
+          "#5a0a50"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#fff0fb",
+          "hot": "#ff9fe8",
+          "mid": "#ff4fd8",
+          "edge": "#c41ca5",
+          "dark": "#5a0a50",
+          "glow": "#ff6ee4",
+          "smoke": "#44304a",
+          "spark": "#ffd6f7",
+          "outline": "#21041d"
+        }
+      },
+      "events": [
+        {
+          "frame": 0,
+          "name": "windup"
+        },
+        {
+          "frame": 6,
+          "name": "release"
+        },
+        {
+          "frame": 6,
+          "name": "impact"
+        },
+        {
+          "frame": 18,
+          "name": "fade_start"
+        }
+      ],
+      "columns": 5,
+      "frame_size": {
+        "w": 64,
+        "h": 64
+      },
+      "source": "generated",
+      "act": {
+        "fps": 24,
+        "total_frames": 24,
+        "duration_ms": 1000.0,
+        "loop": false,
+        "windup_frames": 6,
+        "windup_ms": 250.0,
+        "recovery_frames": 17,
+        "recovery_ms": 708.3,
+        "hit_frames": [
+          6
+        ],
+        "hits": [
+          {
+            "frame": 6,
+            "t_ms": 250.0,
+            "freeze_ms": 30,
+            "shake_ms": 80,
+            "shake_px": 3,
+            "push_px": 0,
+            "target": true
+          }
+        ],
+        "on_body": false,
+        "targets": [
+          {
+            "x": 52,
+            "y": 32
+          }
+        ],
+        "phases": [
+          {
+            "name": "windup",
+            "from_frame": 0,
+            "to_frame": 5,
+            "ms": 250.0
+          },
+          {
+            "name": "active",
+            "from_frame": 6,
+            "to_frame": 6,
+            "ms": 41.7
+          },
+          {
+            "name": "recovery",
+            "from_frame": 7,
+            "to_frame": 23,
+            "ms": 708.3
+          }
+        ]
+      },
+      "recipe": {
+        "id": "fx_hero_laser_judgement",
+        "name": "终焉光束",
+        "recipe_version": 1,
+        "slots": {
+          "palette": "neon_magenta",
+          "direction_deg": 0.0,
+          "power": 0.6,
+          "size": 1.0,
+          "seed": 0
+        }
+      },
+      "engine_hints": {
+        "audio_hints": {
+          "duration_ms": 520,
+          "freq_bias": "high",
+          "impact_type": "beam",
+          "loop": false,
+          "sfx_tags": [
+            "laser",
+            "beam",
+            "zap"
+          ]
+        },
+        "body": "beam",
+        "event_frames": {
+          "fade_start": 18,
+          "impact": 6,
+          "release": 6,
+          "windup": 0
+        },
+        "flash_max_per_second": 3,
+        "genre": [
+          "fantasy",
+          "action"
+        ],
+        "hitstop_ms": 30,
+        "impact_frame": 6,
+        "local_asset_slot": "",
+        "phase": [
+          "windup",
+          "impact",
+          "fade"
+        ],
+        "play_mode": "once",
+        "reskin_supported": true,
+        "screen_shake_px": 3,
+        "skill_tags": [
+          "boss",
+          "combat",
+          "feedback"
+        ],
+        "source_asset_id": "",
+        "use_cases": [
+          "Boss 光束审判",
+          "远程弹道",
+          "技能预警"
+        ]
+      },
+      "license_id": "PX-OPEN-1.0",
+      "license_file": "LICENSE.txt",
+      "godot_tres": "fx_hero_laser_judgement.tres",
+      "license": "system",
+      "audio": [
+        {
+          "id": "cast",
+          "file": "audio/fx_hero_laser_judgement_cast.wav",
+          "event": "release",
+          "frame": 6,
+          "event_time_ms": 250.0,
+          "peak_ms": 4.04,
+          "peak_time_ms": 254.04,
+          "peak_offset_ms": 4.04,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 160.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 7100,
+          "synth": "rising sweep + noise burst",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        },
+        {
+          "id": "impact",
+          "file": "audio/fx_hero_laser_judgement_impact.wav",
+          "event": "impact",
+          "frame": 6,
+          "event_time_ms": 250.0,
+          "peak_ms": 1.95,
+          "peak_time_ms": 251.95,
+          "peak_offset_ms": 1.95,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 200.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 8864,
+          "synth": "low thump + transient noise",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        },
+        {
+          "id": "tail",
+          "file": "audio/fx_hero_laser_judgement_tail.wav",
+          "event": "fade_start",
+          "frame": 18,
+          "event_time_ms": 750.0,
+          "peak_ms": 5.9,
+          "peak_time_ms": 755.9,
+          "peak_offset_ms": 5.9,
+          "align_tolerance_ms": 16,
+          "aligned": true,
+          "duration_ms": 140.0,
+          "sample_rate": 22050,
+          "channels": 1,
+          "bits": 16,
+          "bytes": 6218,
+          "synth": "falling shimmer tail",
+          "variant": "generic",
+          "license": "system",
+          "source": "procedural"
+        }
+      ],
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "procedural synthesized PCM (no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

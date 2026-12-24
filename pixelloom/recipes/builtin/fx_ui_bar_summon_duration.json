@@ -1,0 +1,157 @@
+{
+  "id": "fx_ui_bar_summon_duration",
+  "name": "召唤持续时间条",
+  "kind": "art.ui_bar",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "血条",
+    "能量条",
+    "技能冷却",
+    "召唤持续时间条",
+    "召唤物存续提示",
+    "召唤到期预警"
+  ],
+  "tags": [
+    "bar",
+    "fill",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:status",
+    "skill:ui",
+    "skill:feedback",
+    "skill:transition"
+  ],
+  "description": "召唤持续时间条：art.ui_bar 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "frost_azure",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "fill_pct": {
+      "type": "integer",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "intent": "填充百分比"
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_bar",
+    "canvas": {
+      "width": 48,
+      "height": 16
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 24,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 24,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 6,
+        "top": 4,
+        "right": 6,
+        "bottom": 4
+      },
+      "content_margin": 2,
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_bar",
+      "skill_tags": [
+        "status",
+        "ui",
+        "feedback",
+        "transition"
+      ],
+      "use_cases": [
+        "召唤持续时间条",
+        "召唤物存续提示",
+        "召唤到期预警"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "ally",
+      "nine_slice": true
+    },
+    "layers": [
+      {
+        "id": "fill",
+        "atom": {
+          "type": "rect",
+          "x": 3,
+          "y": 4,
+          "w": 42,
+          "h": 8,
+          "role": "mid",
+          "stroke": 1,
+          "stroke_role": "hot",
+          "fill": true
+        }
+      },
+      {
+        "id": "gloss",
+        "atom": {
+          "type": "line",
+          "x1": 5,
+          "y1": 6,
+          "x2": 42,
+          "y2": 6,
+          "width": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "shade_line",
+        "atom": {
+          "type": "line",
+          "x1": 5,
+          "y1": 10,
+          "x2": 42,
+          "y2": 10,
+          "width": 1,
+          "role": "edge"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "id": "projectile_arrow",
+  "name": "箭矢弹道",
+  "kind": "projectile",
+  "pattern": "projectile",
+  "recipe_version": 1,
+  "intent": [
+    "弹道",
+    "拖尾",
+    "箭矢",
+    "弩箭",
+    "投射物",
+    "projectile"
+  ],
+  "tags": [
+    "projectile",
+    "arrow",
+    "physical",
+    "trail",
+    "cast",
+    "impact"
+  ],
+  "description": "箭矢弹道：弓弩发射口闪光 → 箭矢弹体高速直线飞行 + 短促拖尾 → 命中星芒火花；body/cast/trail/impact 四段分离导出，direction=right 可翻转。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "物理/金属或元素色板"
+    },
+    "bullet_speed": {
+      "type": "integer",
+      "default": 8,
+      "min": 4,
+      "max": 10,
+      "intent": "箭矢每帧前进像素（像素/帧）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制弹体/拖尾/命中尺寸与粒子数"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "bullet_size": "round(lerp(6, 10, power) * size)",
+    "cast_len": "round(lerp(8, 13, power) * size)",
+    "cast_w": "round(lerp(3, 5, power) * size)",
+    "glow_r": "round(lerp(7, 11, power) * size)",
+    "trail_width_head": "round(lerp(2, 4, power) * size)",
+    "trail_len": "round(lerp(4, 7, power))",
+    "impact_r": "round(lerp(8, 13, power) * size)",
+    "star_r": "round(lerp(10, 15, power) * size)",
+    "ring_r": "round(lerp(8, 13, power) * size)",
+    "spark_count": "round(lerp(5, 11, power))",
+    "smoke_count": "round(lerp(2, 5, power))",
+    "impact_at": "round(clamp(64 / bullet_speed, 3, 11))",
+    "fly_duration": "impact_at + 1",
+    "trail_duration": "min(frames - 1, impact_at + 2)",
+    "fade_start_frame": "min(frames - 1, impact_at + 4)"
+  },
+  "template": {
+    "kind": "projectile",
+    "pattern": "projectile",
+    "license": "system",
+    "canvas": {
+      "width": 96,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 18
+    },
+    "pivot": {
+      "x": 16,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 16,
+        "y": 24
+      },
+      "muzzle": {
+        "x": 16,
+        "y": 24
+      },
+      "target": {
+        "x": 80,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_afterimage",
+      "trait_trail_glow",
+      "trait_impact_frame",
+      "trait_flip_x"
+    ],
+    "engine_hints": {
+      "body": "projectile",
+      "direction": "right",
+      "flip_x": true,
+      "anchor": "body_center",
+      "path_mode": "engine_driven",
+      "shape": "arrow",
+      "speed_px": "${bullet_speed}",
+      "cast_frames": 2,
+      "parts": [
+        "body",
+        "cast",
+        "trail",
+        "impact"
+      ],
+      "rule": "抛物线/追踪只改引擎侧路径，不改素材；拖尾与弹体分离导出",
+      "hitstop_ms": 15,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3
+    },
+    "events": [
+      {
+        "name": "release",
+        "frame": 0
+      },
+      {
+        "name": "impact",
+        "frame": "${impact_at}"
+      },
+      {
+        "name": "fade_start",
+        "frame": "${fade_start_frame}"
+      }
+    ],
+    "layers": [
+      {
+        "id": "cast_flash",
+        "part": "cast",
+        "at": "release",
+        "origin": "origin",
+        "duration": 2,
+        "blend": "add",
+        "angle_deg": 0,
+        "atom": {
+          "type": "muzzle_flash",
+          "length": "${cast_len}",
+          "spread": 40,
+          "width": [
+            "${cast_w}",
+            1
+          ],
+          "role": "core",
+          "glow_role": "hot"
+        }
+      },
+      {
+        "id": "cast_glow",
+        "part": "cast",
+        "at": "release",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.0
+          ],
+          [
+            1,
+            0.8
+          ],
+          [
+            3,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${glow_r}",
+          "falloff": "quad",
+          "intensity": 0.75,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "fly_body",
+        "part": "body",
+        "at": "release",
+        "origin": "origin",
+        "duration": "${fly_duration}",
+        "blend": "normal",
+        "angle_deg": 0,
+        "atom": {
+          "type": "bullet_core",
+          "shape": "arrow",
+          "size": "${bullet_size}",
+          "speed": "${bullet_speed}",
+          "core_role": "core",
+          "edge_role": "mid",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "trail_glow",
+        "part": "trail",
+        "at": "release",
+        "origin": "origin",
+        "duration": "${trail_duration}",
+        "blend": "add",
+        "angle_deg": 0,
+        "atom": {
+          "type": "trail_ribbon",
+          "length_frames": "${trail_len}",
+          "width": [
+            "${trail_width_head}",
+            1
+          ],
+          "taper": 0.8,
+          "speed": "${bullet_speed}",
+          "wobble": 0.8,
+          "role": "hot",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "impact_flash",
+        "part": "impact",
+        "at": "impact",
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${impact_r}",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "impact_star",
+        "part": "impact",
+        "at": "impact",
+        "origin": "target",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 4,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 45,
+          "taper": 0.7,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "impact_ring",
+        "part": "impact",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "impact_sparks",
+        "part": "impact",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            70,
+            160
+          ],
+          "angle": 0,
+          "spread": 90,
+          "length": [
+            4,
+            1
+          ],
+          "life": [
+            3,
+            8
+          ],
+          "gravity": 70,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "impact_smoke",
+        "part": "impact",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "normal",
+        "role_map": {
+          "dark": "smoke"
+        },
+        "atom": {
+          "type": "debris",
+          "count": "${smoke_count}",
+          "shape": "px2",
+          "speed": [
+            8,
+            20
+          ],
+          "angle": 0,
+          "spread": 70,
+          "gravity": -4,
+          "drag": 1.4,
+          "life": [
+            5,
+            8
+          ],
+          "role": "dark"
+        }
+      },
+      {
+        "id": "impact_afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.55
+          ],
+          [
+            5,
+            0.35
+          ],
+          [
+            9,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 8,
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      }
+    ],
+    "export": {
+      "formats": [
+        "spritesheet",
+        "png_sequence"
+      ],
+      "trim": false,
+      "parts": [
+        {
+          "name": "body",
+          "layers": [
+            "fly_body"
+          ],
+          "frames": [
+            0
+          ]
+        },
+        {
+          "name": "cast",
+          "layers": [
+            "cast_flash",
+            "cast_glow"
+          ]
+        },
+        {
+          "name": "trail",
+          "layers": [
+            "trail_glow"
+          ]
+        },
+        {
+          "name": "impact",
+          "layers": [
+            "impact_flash",
+            "impact_star",
+            "impact_ring",
+            "impact_sparks",
+            "impact_smoke"
+          ]
+        }
+      ]
+    }
+  }
+}

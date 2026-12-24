@@ -1,0 +1,429 @@
+{
+  "asset_id": "fx_cbfd04adc48d",
+  "spec_hash": "fd319a2c5855fc990b1b6c8ca1e5b649839fb42fe51fb4caf4812d984d7a8507",
+  "cache_key": "11b80765f997428edcd65f74c4ff5114f02827d78f22adec135823f059633d4e",
+  "engine_version": "loom-3",
+  "kind": "ui",
+  "name": "fx_hero_combo_surge",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 20,
+    "duration_ms": 833.3,
+    "loop": false,
+    "windup_frames": 2,
+    "windup_ms": 83.3,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      3
+    ],
+    "hits": [
+      {
+        "frame": 3,
+        "t_ms": 125.0,
+        "freeze_ms": 20,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": false
+      }
+    ],
+    "on_body": false,
+    "targets": [],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 1,
+        "ms": 83.3
+      },
+      {
+        "name": "active",
+        "from_frame": 2,
+        "to_frame": 3,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 4,
+        "to_frame": 19,
+        "ms": 666.7
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 20,
+  "parts": [
+    "plate",
+    "digits"
+  ],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_combo_surge_cast.wav",
+      "event": "release",
+      "frame": 2,
+      "event_time_ms": 83.33,
+      "peak_ms": 3.95,
+      "peak_time_ms": 87.28,
+      "peak_offset_ms": 3.95,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_combo_surge_impact.wav",
+      "event": "impact",
+      "frame": 3,
+      "event_time_ms": 125.0,
+      "peak_ms": 1.81,
+      "peak_time_ms": 126.81,
+      "peak_offset_ms": 1.81,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_combo_surge_tail.wav",
+      "event": "fade_start",
+      "frame": 11,
+      "event_time_ms": 458.33,
+      "peak_ms": 5.9,
+      "peak_time_ms": 464.23,
+      "peak_offset_ms": 5.9,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_combo_surge.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2835
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_combo_surge_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_combo_surge_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_combo_surge_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 8155
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 367
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 339
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 528
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 469
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 615
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 886
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 895
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 989
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 672
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 652
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 694
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 300
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 301
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 364
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 288
+    },
+    {
+      "rel": "fx_hero_combo_surge.tres",
+      "bytes": 5895
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11871
+    },
+    {
+      "rel": "parts/digits/frames/frame_000.png",
+      "bytes": 222
+    },
+    {
+      "rel": "parts/digits/frames/frame_001.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_002.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_003.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_004.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_005.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_006.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_007.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_008.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_009.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_010.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_011.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_012.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_013.png",
+      "bytes": 205
+    },
+    {
+      "rel": "parts/digits/frames/frame_014.png",
+      "bytes": 212
+    },
+    {
+      "rel": "parts/digits/frames/frame_015.png",
+      "bytes": 213
+    },
+    {
+      "rel": "parts/digits/metadata.json",
+      "bytes": 6412
+    },
+    {
+      "rel": "parts/digits/spritesheet.png",
+      "bytes": 1102
+    },
+    {
+      "rel": "parts/plate/frames/frame_000.png",
+      "bytes": 367
+    },
+    {
+      "rel": "parts/plate/frames/frame_001.png",
+      "bytes": 339
+    },
+    {
+      "rel": "parts/plate/frames/frame_002.png",
+      "bytes": 528
+    },
+    {
+      "rel": "parts/plate/frames/frame_003.png",
+      "bytes": 510
+    },
+    {
+      "rel": "parts/plate/frames/frame_004.png",
+      "bytes": 639
+    },
+    {
+      "rel": "parts/plate/frames/frame_005.png",
+      "bytes": 942
+    },
+    {
+      "rel": "parts/plate/frames/frame_006.png",
+      "bytes": 919
+    },
+    {
+      "rel": "parts/plate/frames/frame_007.png",
+      "bytes": 968
+    },
+    {
+      "rel": "parts/plate/frames/frame_008.png",
+      "bytes": 668
+    },
+    {
+      "rel": "parts/plate/frames/frame_009.png",
+      "bytes": 636
+    },
+    {
+      "rel": "parts/plate/frames/frame_010.png",
+      "bytes": 643
+    },
+    {
+      "rel": "parts/plate/frames/frame_011.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_012.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_013.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_014.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_015.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_016.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_017.png",
+      "bytes": 282
+    },
+    {
+      "rel": "parts/plate/frames/frame_018.png",
+      "bytes": 288
+    },
+    {
+      "rel": "parts/plate/frames/frame_019.png",
+      "bytes": 288
+    },
+    {
+      "rel": "parts/plate/metadata.json",
+      "bytes": 7344
+    },
+    {
+      "rel": "parts/plate/spritesheet.png",
+      "bytes": 5979
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 3022
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 5950
+    }
+  ]
+}

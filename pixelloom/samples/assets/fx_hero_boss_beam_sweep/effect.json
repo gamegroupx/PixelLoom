@@ -1,0 +1,473 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 16,
+      "y": 32
+    },
+    "target": {
+      "x": 52,
+      "y": 32
+    }
+  },
+  "canvas": {
+    "height": 64,
+    "scale": 1,
+    "width": 64
+  },
+  "description": "Boss 横扫光束：boss_beam 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 560,
+      "freq_bias": "high_mid",
+      "impact_type": "boss_beam",
+      "loop": false,
+      "sfx_tags": [
+        "boss",
+        "beam",
+        "laser"
+      ]
+    },
+    "body": "boss_beam",
+    "event_frames": {
+      "fade_start": 17,
+      "impact": 7,
+      "release": 6,
+      "windup": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 25,
+    "impact_frame": 7,
+    "local_asset_slot": "",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 3,
+    "skill_tags": [
+      "boss",
+      "combat",
+      "feedback",
+      "tutorial"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "Boss 扇形光束扫射",
+      "阶段一远程技能",
+      "预警走位教学"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "windup"
+    },
+    {
+      "frame": 6,
+      "name": "release"
+    },
+    {
+      "frame": 7,
+      "name": "impact"
+    },
+    {
+      "frame": 17,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1
+  },
+  "kind": "laser",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.7,
+        "pulse": "ease_in_out_sine",
+        "radius": 9,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "charge_halo",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.2
+        ],
+        [
+          4,
+          0.7
+        ],
+        [
+          6,
+          0.95
+        ],
+        [
+          7,
+          0.4
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.95,
+        "pulse": "steady",
+        "radius": 4.5,
+        "role": "core",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 7,
+      "id": "charge_core",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.25
+        ],
+        [
+          4,
+          0.9
+        ],
+        [
+          6,
+          0.55
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "core_role": "core",
+        "flicker": 2,
+        "glow_role": "glow",
+        "length": 39,
+        "origin": {
+          "x": 2,
+          "y": 0
+        },
+        "pulse": "steady",
+        "sweep": 18,
+        "taper": 0.4,
+        "type": "beam",
+        "width": [
+          5,
+          2
+        ]
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 12,
+      "id": "beam_main",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.85,
+        "radius": 9,
+        "role": "core",
+        "shape": "star",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 3,
+      "id": "muzzle_flash",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "arc": 360,
+        "aspect": 1,
+        "ease": "ease_out_quad",
+        "radius": [
+          2,
+          12
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "muzzle_ring",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 1,
+        "outer_radius": 10,
+        "rays": 6,
+        "role": "core",
+        "rotation": 15,
+        "taper": 0.7,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 5,
+      "id": "muzzle_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "count": 14,
+        "drag": 1,
+        "gravity": 0,
+        "length": [
+          4,
+          1
+        ],
+        "life": [
+          8,
+          13
+        ],
+        "role": "hot",
+        "speed": [
+          24,
+          44
+        ],
+        "spread": 28,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 13,
+      "id": "sweep_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 1,
+        "ease": "ease_out_quad",
+        "radius": [
+          2,
+          9
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 10,
+      "id": "target_scorch",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.5,
+        "pulse": "steady",
+        "radius": 7,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 13,
+      "id": "target_glow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.45
+        ],
+        [
+          6,
+          0.32
+        ],
+        [
+          12,
+          0.22
+        ]
+      ],
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.52,
+        "pulse": "steady",
+        "radius": 8,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "afterglow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.5
+        ],
+        [
+          9,
+          0.34
+        ],
+        [
+          15,
+          0.24
+        ],
+        [
+          16,
+          0.18
+        ]
+      ],
+      "origin": "origin"
+    }
+  ],
+  "name": "fx_hero_boss_beam_sweep",
+  "palette": "neon_magenta",
+  "pivot": {
+    "x": 32,
+    "y": 32
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "Boss 光束炮",
+    "Boss 扇形光束扫射",
+    "阶段一远程技能",
+    "预警走位教学",
+    "boss",
+    "beam",
+    "sweep",
+    "hero",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:feedback",
+    "skill:tutorial"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 24,
+    "loop": false
+  },
+  "title": "Boss 横扫光束",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      7
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "t_ms": 291.7,
+        "freeze_ms": 25,
+        "shake_ms": 80,
+        "shake_px": 3,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 52,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 7,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 8,
+        "to_frame": 23,
+        "ms": 666.7
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_boss_beam_sweep"
+}

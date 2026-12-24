@@ -1,0 +1,477 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 32,
+      "y": 32
+    },
+    "target": {
+      "x": 32,
+      "y": 34
+    }
+  },
+  "canvas": {
+    "height": 64,
+    "scale": 1,
+    "width": 64
+  },
+  "description": "Boss 震地裂隙：explosion 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 600,
+      "freq_bias": "low",
+      "impact_type": "explosion",
+      "loop": false,
+      "sfx_tags": [
+        "explosion",
+        "boom",
+        "impact"
+      ]
+    },
+    "body": "explosion",
+    "event_frames": {
+      "fade_start": 16,
+      "impact": 7,
+      "release": 6,
+      "windup": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 55,
+    "impact_frame": 7,
+    "local_asset_slot": "",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 6,
+    "skill_tags": [
+      "boss",
+      "combat",
+      "environment"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "Boss 震地预警",
+      "范围爆炸",
+      "场景破坏"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "windup"
+    },
+    {
+      "frame": 6,
+      "name": "release"
+    },
+    {
+      "frame": 7,
+      "name": "impact"
+    },
+    {
+      "frame": 16,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1
+  },
+  "kind": "explosion",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.4,
+        "pulse": "steady",
+        "radius": 6,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "charge_rumble",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.35
+        ],
+        [
+          3,
+          0.55
+        ],
+        [
+          6,
+          0.8
+        ],
+        [
+          7,
+          0.35
+        ]
+      ],
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": 2,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.85,
+        "pulse": "steady",
+        "radius": 4,
+        "role": "core",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "charge_core",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.35
+        ],
+        [
+          3,
+          0.9
+        ],
+        [
+          5,
+          0.38
+        ]
+      ],
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.85,
+        "radius": 9,
+        "role": "core",
+        "shape": "circle",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 4,
+      "id": "ground_flash",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 0.55,
+        "ease": "ease_out_quad",
+        "radius": [
+          4,
+          24
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          4,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 14,
+      "id": "ground_wave",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 0.95,
+        "ease": "ease_out_quad",
+        "radius": [
+          3,
+          18
+        ],
+        "role": "hot",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "air_wave",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 2,
+        "outer_radius": 15,
+        "rays": 8,
+        "role": "core",
+        "rotation": 22.5,
+        "taper": 0.7,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "roll_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "count": 14,
+        "drag": 1,
+        "gravity": 60,
+        "length": [
+          3,
+          1
+        ],
+        "life": [
+          5,
+          9
+        ],
+        "role": "spark",
+        "speed": [
+          22,
+          48
+        ],
+        "spread": 360,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 13,
+      "id": "rock_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "angle": 0,
+        "count": 7,
+        "drag": 1.2,
+        "gravity": 75,
+        "life": [
+          8,
+          12
+        ],
+        "role": "dark",
+        "shape": "px2",
+        "speed": [
+          12,
+          28
+        ],
+        "spin": true,
+        "spread": 360,
+        "type": "debris"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 15,
+      "id": "rock_debris",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target",
+      "role_map": {
+        "dark": "smoke"
+      }
+    },
+    {
+      "angle_deg": 0,
+      "at": {
+        "cue": "fade_start",
+        "offset": -3
+      },
+      "atom": {
+        "angle": -90,
+        "count": 5,
+        "drag": 1.4,
+        "gravity": -6,
+        "life": [
+          7,
+          10
+        ],
+        "role": "dark",
+        "shape": "px3",
+        "speed": [
+          6,
+          16
+        ],
+        "spin": false,
+        "spread": 140,
+        "type": "debris"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "dust_plume",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target",
+      "role_map": {
+        "dark": "smoke"
+      }
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.5,
+        "pulse": "steady",
+        "radius": 10,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 17,
+      "id": "afterglow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.48
+        ],
+        [
+          8,
+          0.4
+        ],
+        [
+          15,
+          0.35
+        ],
+        [
+          16,
+          0.34
+        ]
+      ],
+      "origin": "target"
+    }
+  ],
+  "name": "fx_hero_boss_quake",
+  "palette": "void_crimson",
+  "pivot": {
+    "x": 32,
+    "y": 32
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "范围爆炸",
+    "Boss 震地预警",
+    "场景破坏",
+    "explosion",
+    "boss",
+    "quake",
+    "hero",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:environment"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 24,
+    "loop": false
+  },
+  "title": "Boss 震地裂隙",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      7
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "t_ms": 291.7,
+        "freeze_ms": 55,
+        "shake_ms": 110,
+        "shake_px": 6,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 32,
+        "y": 34
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 7,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 8,
+        "to_frame": 23,
+        "ms": 666.7
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_boss_quake"
+}

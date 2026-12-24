@@ -1,0 +1,360 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 72,
+        "y": 0,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 144,
+        "y": 0,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 216,
+        "y": 0,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 0,
+        "y": 48,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 72,
+        "y": 48,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "6",
+      "frame": {
+        "x": 144,
+        "y": 48,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "7",
+      "frame": {
+        "x": 216,
+        "y": 48,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "8",
+      "frame": {
+        "x": 0,
+        "y": 96,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "9",
+      "frame": {
+        "x": 72,
+        "y": 96,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "10",
+      "frame": {
+        "x": 144,
+        "y": 96,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "11",
+      "frame": {
+        "x": 216,
+        "y": 96,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "12",
+      "frame": {
+        "x": 0,
+        "y": 144,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "13",
+      "frame": {
+        "x": 72,
+        "y": 144,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "14",
+      "frame": {
+        "x": 144,
+        "y": 144,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "15",
+      "frame": {
+        "x": 216,
+        "y": 144,
+        "w": 72,
+        "h": 48
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 288,
+      "h": 192
+    },
+    "scale": 1,
+    "frameTags": [],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "fd319a2c5855fc990b1b6c8ca1e5b649839fb42fe51fb4caf4812d984d7a8507",
+      "cache_key": "11b80765f997428edcd65f74c4ff5114f02827d78f22adec135823f059633d4e",
+      "asset_id": "fx_cbfd04adc48d",
+      "kind": "ui",
+      "fps": 24,
+      "frame_count": 16,
+      "loop": false,
+      "canvas": {
+        "width": 72,
+        "height": 48
+      },
+      "pivot": {
+        "x": 36,
+        "y": 24
+      },
+      "anchors": {
+        "origin": {
+          "x": 36,
+          "y": 24
+        },
+        "plate": {
+          "x": 36,
+          "y": 24
+        }
+      },
+      "palette": {
+        "id": "pal_ui_neutral",
+        "version": 1,
+        "ramp": [
+          "#f4f7fb",
+          "#ffd166",
+          "#aeb9cc",
+          "#5d6b82",
+          "#1b2230"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#f4f7fb",
+          "hot": "#ffd166",
+          "mid": "#aeb9cc",
+          "edge": "#5d6b82",
+          "dark": "#1b2230",
+          "glow": "#ffd166",
+          "smoke": "#3a4354",
+          "spark": "#fff1c2",
+          "outline": "#0b0f16"
+        }
+      },
+      "events": [],
+      "columns": 4,
+      "frame_size": {
+        "w": 72,
+        "h": 48
+      },
+      "source": "generated",
+      "recipe": {
+        "id": "fx_hero_combo_surge",
+        "name": "连击狂潮",
+        "recipe_version": 1,
+        "slots": {
+          "palette": "pal_ui_neutral",
+          "direction_deg": 0.0,
+          "power": 0.6,
+          "size": 1.0,
+          "seed": 0
+        }
+      },
+      "engine_hints": {
+        "audio_hints": {
+          "duration_ms": 190,
+          "freq_bias": "mid",
+          "impact_type": "ui_tick",
+          "loop": false,
+          "sfx_tags": [
+            "combo",
+            "tick",
+            "counter"
+          ]
+        },
+        "body": "ui_combo",
+        "event_frames": {
+          "fade_start": 11,
+          "impact": 3,
+          "release": 2,
+          "tick": 0
+        },
+        "flash_max_per_second": 3,
+        "genre": [
+          "fantasy",
+          "action"
+        ],
+        "hitstop_ms": 20,
+        "impact_frame": 3,
+        "local_asset_slot": "",
+        "phase": [
+          "windup",
+          "impact",
+          "fade"
+        ],
+        "play_mode": "once",
+        "reskin_supported": true,
+        "screen_shake_px": 2,
+        "skill_tags": [
+          "ui",
+          "feedback",
+          "combat"
+        ],
+        "source_asset_id": "",
+        "use_cases": [
+          "连击爆发反馈",
+          "连击计数",
+          "战斗节奏提示"
+        ]
+      },
+      "license_id": "PX-OPEN-1.0",
+      "license_file": "LICENSE.txt",
+      "godot_tres": "fx_hero_combo_surge.tres",
+      "license": "system",
+      "part": {
+        "name": "digits",
+        "source_layers": [
+          "digits"
+        ],
+        "source_frames": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18
+        ],
+        "anchor": "full_canvas",
+        "trimmed": false,
+        "of": "fx_hero_combo_surge"
+      },
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "procedural synthesized PCM (no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

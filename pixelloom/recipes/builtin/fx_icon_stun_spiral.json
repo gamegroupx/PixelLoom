@@ -1,0 +1,132 @@
+{
+  "id": "fx_icon_stun_spiral",
+  "name": "眩晕星标",
+  "kind": "art.icon",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "图标",
+    "道具栏",
+    "背包",
+    "眩晕状态图标",
+    "控制减益提示",
+    "减益栏图标"
+  ],
+  "tags": [
+    "icon",
+    "icon_star",
+    "art",
+    "factory_v1",
+    "skill:status",
+    "skill:combat",
+    "skill:ui"
+  ],
+  "description": "眩晕星标：art.icon 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "volt_cyan",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "size": {
+      "type": "integer",
+      "default": 16,
+      "min": 16,
+      "max": 24,
+      "intent": "图标尺寸 16/24"
+    }
+  },
+  "derived": {
+    "center": "round(size / 2)",
+    "ox": "round((size - 12) / 2)",
+    "oy": "round((size - 12) / 2)"
+  },
+  "template": {
+    "domain": "art",
+    "kind": "art.icon",
+    "canvas": {
+      "width": "${size}",
+      "height": "${size}"
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": "${center}",
+      "y": "${center}"
+    },
+    "anchors": {
+      "origin": {
+        "x": "${center}",
+        "y": "${center}"
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "icon",
+      "content_margin": 2
+    },
+    "engine_hints": {
+      "body": "icon",
+      "skill_tags": [
+        "status",
+        "combat",
+        "ui"
+      ],
+      "use_cases": [
+        "眩晕状态图标",
+        "控制减益提示",
+        "减益栏图标"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {}
+    },
+    "layers": [
+      {
+        "id": "glyph",
+        "origin": "pivot",
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": "${ox}",
+          "y": "${oy}"
+        }
+      },
+      {
+        "id": "label",
+        "atom": {
+          "type": "text_glyph",
+          "text": "Z",
+          "x": 10,
+          "y": 2,
+          "role": "core",
+          "scale": 1,
+          "spacing": 1
+        }
+      }
+    ]
+  }
+}

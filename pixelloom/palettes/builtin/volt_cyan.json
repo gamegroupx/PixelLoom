@@ -1,0 +1,51 @@
+{
+  "id": "volt_cyan",
+  "name": "高压电青",
+  "version": 1,
+  "element": "thunder",
+  "accent": "#fff7a8",
+  "intent": [
+    "雷电",
+    "闪电",
+    "电击",
+    "高能",
+    "青色"
+  ],
+  "tags": [
+    "lightning",
+    "electric",
+    "volt",
+    "cyan",
+    "shock"
+  ],
+  "roles": {
+    "core": "#f2ffff",
+    "hot": "#b8fbff",
+    "mid": "#4ff0ff",
+    "edge": "#18a9d8",
+    "dark": "#0b4c70",
+    "glow": "#63f7ff",
+    "smoke": "#2b4751",
+    "spark": "#ffffff",
+    "outline": "#04202b"
+  },
+  "ramp": [
+    "#f2ffff",
+    "#b8fbff",
+    "#4ff0ff",
+    "#18a9d8",
+    "#0b4c70"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "雷电、电弧、电击命中与能量武器；亮芯用 core，外发光用 glow。"
+}

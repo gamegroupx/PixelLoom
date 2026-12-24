@@ -1,0 +1,51 @@
+{
+  "id": "neon_magenta",
+  "name": "霓虹品红",
+  "version": 1,
+  "element": "neon",
+  "accent": "#7df9ff",
+  "intent": [
+    "科技",
+    "霓虹",
+    "激光",
+    "赛博",
+    "品红"
+  ],
+  "tags": [
+    "neon",
+    "tech",
+    "laser",
+    "cyber",
+    "magenta"
+  ],
+  "roles": {
+    "core": "#fff0fb",
+    "hot": "#ff9fe8",
+    "mid": "#ff4fd8",
+    "edge": "#c41ca5",
+    "dark": "#5a0a50",
+    "glow": "#ff6ee4",
+    "smoke": "#44304a",
+    "spark": "#ffd6f7",
+    "outline": "#21041d"
+  },
+  "ramp": [
+    "#fff0fb",
+    "#ff9fe8",
+    "#ff4fd8",
+    "#c41ca5",
+    "#5a0a50"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "科技激光、霓虹能量束、赛博命中与全息特效。"
+}

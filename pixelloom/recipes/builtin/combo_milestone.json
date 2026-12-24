@@ -1,0 +1,334 @@
+{
+  "id": "combo_milestone",
+  "name": "连击里程碑（10 连）",
+  "kind": "ui",
+  "pattern": "combo",
+  "recipe_version": 1,
+  "intent": [
+    "连击",
+    "里程碑",
+    "计数",
+    "HUD",
+    "爆点",
+    "combo"
+  ],
+  "tags": [
+    "combo",
+    "milestone",
+    "ui",
+    "burst",
+    "digits",
+    "plate"
+  ],
+  "description": "每 10 连触发的里程碑反馈：更大字号数字弹出 + 星芒/冲击环/粒子爆点 + 震屏提示；数字与底板分层导出，闪光频次 ≤3 次/秒。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_ui_neutral",
+      "intent": "UI 中性色板或元素强调色板"
+    },
+    "combo_value": {
+      "type": "integer",
+      "default": 10,
+      "min": 1,
+      "max": 9999,
+      "intent": "里程碑连击数（默认 10，可传 50/100）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.8,
+      "min": 0,
+      "max": 1,
+      "intent": "强度：控制字号/爆点尺寸与粒子数"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（抖动确定性）"
+    }
+  },
+  "derived": {
+    "digit_px": "round(lerp(3, 5, power) * size)",
+    "plate_r": "round(lerp(24, 32, power) * size)",
+    "ring_r": "round(lerp(20, 28, power) * size)",
+    "star_r": "round(lerp(14, 22, power) * size)",
+    "glow_r": "round(lerp(14, 20, power) * size)",
+    "spark_count": "round(lerp(10, 20, power))",
+    "pop_frames": "round(lerp(3, 5, power))"
+  },
+  "template": {
+    "kind": "ui",
+    "pattern": "combo",
+    "license": "system",
+    "canvas": {
+      "width": 72,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 12
+    },
+    "pivot": {
+      "x": 36,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 36,
+        "y": 24
+      },
+      "plate": {
+        "x": 36,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_particle_burst",
+      "trait_screen_shake",
+      "trait_combo_milestone"
+    ],
+    "engine_hints": {
+      "body": "combo_feedback",
+      "tick_frames": 4,
+      "milestone_every": 10,
+      "flash_max_per_second": 3,
+      "screen_shake_px": 2,
+      "shake_by_combo": "0→2px 随连击递进并封顶",
+      "layers": "parts=plate/digits；底板不烘焙数字",
+      "digits_font": "pixelloom-3×5（自研可商用像素字模）",
+      "hit_target_safety": "光效集中在数字底板外扩范围内，不遮挡战斗判定区",
+      "hitstop_ms": 0,
+      "impact_frame": null
+    },
+    "events": [
+      {
+        "name": "milestone",
+        "frame": 0
+      },
+      {
+        "name": "burst",
+        "frame": 2
+      },
+      {
+        "name": "fade_start",
+        "frame": 8
+      }
+    ],
+    "layers": [
+      {
+        "id": "plate_glow",
+        "part": "plate",
+        "at": "milestone",
+        "origin": "plate",
+        "duration": 7,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.95
+          ],
+          [
+            3,
+            0.7
+          ],
+          [
+            7,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${glow_r}",
+          "falloff": "quad",
+          "intensity": 0.85,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "plate",
+        "part": "plate",
+        "at": "milestone",
+        "origin": "plate",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "flash",
+          "shape": "rect",
+          "radius": "${plate_r}",
+          "intensity": 0.95,
+          "role": "outline",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "plate_hold",
+        "part": "plate",
+        "at": "milestone",
+        "origin": "plate",
+        "duration": 12,
+        "blend": "normal",
+        "opacity": [
+          [
+            0,
+            0.55
+          ],
+          [
+            5,
+            0.5
+          ],
+          [
+            11,
+            0.35
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${plate_r}",
+          "falloff": "quad",
+          "intensity": 0.9,
+          "role": "outline"
+        }
+      },
+      {
+        "id": "plate_ring",
+        "part": "plate",
+        "at": "milestone",
+        "origin": "plate",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            8,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.6,
+          "role": "edge",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "flash_burst",
+        "part": "plate",
+        "at": "burst",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": "${star_r}",
+          "intensity": 0.9,
+          "role": "hot",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "impact_star",
+        "part": "plate",
+        "at": "milestone",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 3,
+          "outer_radius": "${star_r}",
+          "rotation": 0,
+          "taper": 0.65,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "sparks",
+        "part": "plate",
+        "at": "burst",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            70,
+            180
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            4,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 60,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "digits",
+        "part": "digits",
+        "at": "milestone",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "combo_number",
+          "value": "${combo_value}",
+          "pixel_size": "${digit_px}",
+          "scale_from": 1.45,
+          "scale_to": 1.0,
+          "pop_frames": "${pop_frames}",
+          "tracking": 1,
+          "jitter": 2.0,
+          "role": "core",
+          "shadow_role": "outline"
+        }
+      }
+    ],
+    "export": {
+      "formats": [
+        "spritesheet",
+        "png_sequence"
+      ],
+      "trim": false,
+      "parts": [
+        {
+          "name": "plate",
+          "layers": [
+            "plate_glow",
+            "plate",
+            "plate_ring",
+            "flash_burst",
+            "impact_star",
+            "sparks"
+          ]
+        },
+        {
+          "name": "digits",
+          "layers": [
+            "digits"
+          ]
+        }
+      ]
+    }
+  }
+}

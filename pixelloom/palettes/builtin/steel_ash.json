@@ -1,0 +1,51 @@
+{
+  "id": "steel_ash",
+  "name": "钢铁灰烬",
+  "version": 1,
+  "element": "steel",
+  "accent": "#e8eef5",
+  "intent": [
+    "物理",
+    "钢铁",
+    "烟尘",
+    "打击",
+    "灰色"
+  ],
+  "tags": [
+    "steel",
+    "physical",
+    "ash",
+    "smoke",
+    "neutral"
+  ],
+  "roles": {
+    "core": "#f4f7fb",
+    "hot": "#dfe8f2",
+    "mid": "#9fb1c7",
+    "edge": "#61758f",
+    "dark": "#2f3c4e",
+    "glow": "#c5d6ea",
+    "smoke": "#474e58",
+    "spark": "#f4f7fb",
+    "outline": "#141a22"
+  },
+  "ramp": [
+    "#f4f7fb",
+    "#dfe8f2",
+    "#9fb1c7",
+    "#61758f",
+    "#2f3c4e"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "钝器命中、钢铁碰撞、尘土与机械烟尘；低饱和通用色盘。"
+}

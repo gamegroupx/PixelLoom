@@ -1,0 +1,228 @@
+{
+  "id": "fx_weather_sand_loop",
+  "name": "沙尘循环·标准",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "沙尘环境循环",
+    "沙漠关卡铺底",
+    "风沙移动提示"
+  ],
+  "tags": [
+    "weather",
+    "sand",
+    "loop",
+    "factory_v1",
+    "skill:weather",
+    "skill:environment",
+    "skill:movement"
+  ],
+  "description": "沙尘循环·标准：sand_loop 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "holy_gold",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.58,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24,
+      "loop": true
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "weather_sand_loop",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "weather",
+        "environment",
+        "movement"
+      ],
+      "use_cases": [
+        "沙尘环境循环",
+        "沙漠关卡铺底",
+        "风沙移动提示"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "audio_hints": {
+        "impact_type": "sand_loop",
+        "freq_bias": "mid",
+        "duration_ms": 1200,
+        "loop": true,
+        "sfx_tags": [
+          "sand",
+          "loop",
+          "weather"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "sustain",
+        "frame": 12
+      },
+      {
+        "name": "fade_start",
+        "frame": 21
+      }
+    ],
+    "layers": [
+      {
+        "id": "dust_haze",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 14,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "pulse",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "sand_glow",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 9,
+          "falloff": "quad",
+          "intensity": 0.52,
+          "pulse": "pulse",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "sand_stream",
+        "at": 2,
+        "origin": "target",
+        "duration": 20,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 16,
+          "speed": [
+            18,
+            36
+          ],
+          "angle": 0,
+          "spread": 26,
+          "gravity": 10,
+          "drag": 0.9,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "back_sand",
+        "at": 3,
+        "origin": "target",
+        "duration": 19,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            12,
+            22
+          ],
+          "angle": 180,
+          "spread": 22,
+          "gravity": 4,
+          "drag": 0.9,
+          "life": [
+            9,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

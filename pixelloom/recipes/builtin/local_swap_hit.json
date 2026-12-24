@@ -1,0 +1,285 @@
+{
+  "id": "local_swap_hit",
+  "name": "用户素材换皮·受击",
+  "kind": "hit",
+  "pattern": "local_swap",
+  "recipe_version": 1,
+  "intent": [
+    "换皮",
+    "用户素材",
+    "本地素材",
+    "受击",
+    "风格锚定",
+    "local_swap"
+  ],
+  "tags": [
+    "local_swap",
+    "user_asset",
+    "hit_react",
+    "overlay",
+    "library"
+  ],
+  "description": "用本地素材库用户素材（local:a_xxx）替换受击主体槽位，仅只读引用不复制；系统闪白/星芒/冲击环/火花/烟尘仍叠加在用户素材之上，导出标记 license=user_owned 与 external_refs。",
+  "slots": {
+    "user_asset": {
+      "type": "string",
+      "default": "",
+      "intent": "用户素材 id：local:a_xxx 或 a_xxx（必填，通常由 swap_user_asset 自动绑定）"
+    },
+    "palette": {
+      "type": "palette",
+      "default": "pal_hit_danger_red",
+      "intent": "系统叠层色板（可绑定用户色板做风格锚定）"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "受击/击退方向（0=右，180 翻转）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制系统叠层尺寸与粒子数"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "fit": {
+      "type": "enum",
+      "default": "contain",
+      "enum": [
+        "contain",
+        "native",
+        "stretch"
+      ],
+      "intent": "用户素材适配方式"
+    },
+    "tone": {
+      "type": "enum",
+      "default": "none",
+      "enum": [
+        "none",
+        "silhouette",
+        "tint"
+      ],
+      "intent": "用户素材色调：none 保留原画 / silhouette 剪影 / tint 用色板角色染色"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "flash_r": "round(lerp(8, 12, power) * size)",
+    "star_r": "round(lerp(12, 20, power) * size)",
+    "ring_r": "round(lerp(14, 22, power) * size)",
+    "spark_count": "round(lerp(6, 14, power))",
+    "smoke_count": "round(lerp(3, 6, power))"
+  },
+  "template": {
+    "kind": "hit",
+    "pattern": "local_swap",
+    "license": "user_owned",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 16
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_user_owned",
+      "trait_impact_frame",
+      "trait_system_overlay"
+    ],
+    "engine_hints": {
+      "body": "local_swap_overlay",
+      "license": "user_owned",
+      "replaces_visual": true,
+      "system_overlay": [
+        "flash",
+        "impact_star",
+        "spark",
+        "shockwave",
+        "smoke"
+      ],
+      "hitstop_ms": 40,
+      "screen_shake_px": 1,
+      "user_asset_fit": "${fit}",
+      "user_asset_tone": "${tone}",
+      "external_refs": "local:a_xxx（只读路径引用，不复制、不进入官方包）",
+      "flash_max_per_second": 3
+    },
+    "events": [
+      {
+        "name": "impact",
+        "frame": 1
+      },
+      {
+        "name": "settle",
+        "frame": 3
+      },
+      {
+        "name": "fade_start",
+        "frame": 10
+      }
+    ],
+    "layers": [
+      {
+        "id": "user_sprite",
+        "part": "user",
+        "at": 0,
+        "origin": "target",
+        "duration": 16,
+        "blend": "normal",
+        "atom": {
+          "type": "local_asset",
+          "asset_id": "${user_asset}",
+          "fit": "${fit}",
+          "tone": "${tone}",
+          "tint_role": "core",
+          "tint_strength": 0.45,
+          "anchor": "center"
+        }
+      },
+      {
+        "id": "flash",
+        "part": "overlay",
+        "at": "impact",
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${flash_r}",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "impact_star",
+        "part": "overlay",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 6,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 0,
+          "taper": 0.65,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "shockwave",
+        "part": "overlay",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.9,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "sparks",
+        "part": "overlay",
+        "at": "impact",
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            50,
+            140
+          ],
+          "angle": "${direction_deg}",
+          "spread": 140,
+          "length": [
+            4,
+            1
+          ],
+          "life": [
+            4,
+            9
+          ],
+          "gravity": 60,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "smoke",
+        "part": "overlay",
+        "at": "settle",
+        "origin": "target",
+        "duration": 10,
+        "blend": "normal",
+        "role_map": {
+          "dark": "smoke"
+        },
+        "atom": {
+          "type": "debris",
+          "count": "${smoke_count}",
+          "shape": "px2",
+          "speed": [
+            10,
+            28
+          ],
+          "angle": "${direction_deg}",
+          "spread": 90,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            6,
+            10
+          ],
+          "role": "dark"
+        }
+      }
+    ]
+  }
+}

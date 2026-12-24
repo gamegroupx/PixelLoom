@@ -1,0 +1,269 @@
+{
+  "id": "trail_projectile",
+  "name": "拖尾弹道",
+  "kind": "trail",
+  "recipe_version": 1,
+  "intent": [
+    "拖尾",
+    "弹道",
+    "飞行",
+    "残影",
+    "尾迹"
+  ],
+  "tags": [
+    "trail",
+    "projectile",
+    "comet",
+    "motion"
+  ],
+  "description": "沿 direction_deg 飞行的发光弹丸，身后拖出双层残影并在末端爆散火星。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "fire_ember",
+      "intent": "伤害属性/情绪"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "飞行方向"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {
+    "trail_width": "round(lerp(3, 6, power) * size)",
+    "head_r": "round(lerp(4, 8, power) * size)",
+    "spark_count": "round(lerp(6, 16, power))",
+    "glow_r": "round(lerp(8, 14, power) * size)",
+    "trail_speed": "round(lerp(4, 8, power))"
+  },
+  "template": {
+    "kind": "trail",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 10,
+        "y": 32
+      },
+      "target": {
+        "x": 54,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 1
+      },
+      {
+        "name": "fade_start",
+        "frame": 13
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 1,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "head_glow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.0
+          ],
+          [
+            2,
+            0.9
+          ],
+          [
+            16,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${glow_r}",
+          "falloff": "quad",
+          "intensity": 0.85,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "projectile",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "motion": {
+          "x": "${trail_speed}",
+          "y": 0
+        },
+        "atom": {
+          "type": "glow",
+          "radius": "${head_r}",
+          "falloff": "linear",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "comet",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "trail",
+          "follow": "projectile",
+          "length_frames": 10,
+          "width": [
+            "${trail_width}",
+            1
+          ],
+          "taper": 0.75,
+          "jitter": 1.2,
+          "speed": "${trail_speed}",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "trail_glow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "trail",
+          "follow": "projectile",
+          "length_frames": 10,
+          "width": [
+            "${trail_width}",
+            1
+          ],
+          "taper": 0.85,
+          "jitter": 2,
+          "speed": "${trail_speed}",
+          "role": "glow"
+        }
+      },
+      {
+        "id": "burst",
+        "at": {
+          "cue": "fade_start",
+          "offset": -8
+        },
+        "origin": "target",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${spark_count}",
+          "speed": [
+            30,
+            100
+          ],
+          "angle": 0,
+          "spread": 360,
+          "life": [
+            6,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 19,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            8,
+            0.35
+          ],
+          [
+            18,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      }
+    ],
+    "engine_hints": {
+      "body": "trail",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3
+    }
+  }
+}

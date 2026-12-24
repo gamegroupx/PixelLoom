@@ -1,0 +1,388 @@
+{
+  "id": "fx_hero_curtain_wipe",
+  "name": "星幕擦除",
+  "kind": "ui",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "屏幕擦除转场",
+    "Boss 阶段切换",
+    "章节过渡"
+  ],
+  "tags": [
+    "wipe",
+    "curtain",
+    "screen",
+    "hero",
+    "factory_v1",
+    "skill:transition",
+    "skill:ui",
+    "skill:feedback",
+    "skill:boss"
+  ],
+  "description": "星幕擦除：wipe 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "neon_magenta",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.72,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ui",
+    "canvas": {
+      "width": 96,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 48,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 48,
+        "y": 24
+      },
+      "target": {
+        "x": 48,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "transition_wipe",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "transition",
+        "ui",
+        "feedback",
+        "boss"
+      ],
+      "use_cases": [
+        "屏幕擦除转场",
+        "Boss 阶段切换",
+        "章节过渡"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "wipe_sweep",
+        "freq_bias": "mid_high",
+        "duration_ms": 300,
+        "loop": false,
+        "sfx_tags": [
+          "wipe",
+          "sweep",
+          "transition"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 5
+      },
+      {
+        "name": "impact",
+        "frame": 6
+      },
+      {
+        "name": "fade_start",
+        "frame": 17
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            5,
+            0.9
+          ],
+          [
+            6,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.45
+          ]
+        ]
+      },
+      {
+        "id": "curtain_outer",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            6,
+            42
+          ],
+          "thickness": [
+            6,
+            2
+          ],
+          "aspect": 0.5,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "curtain_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            34
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.5,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "curtain_glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 16,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            8,
+            0.34
+          ],
+          [
+            16,
+            0.28
+          ],
+          [
+            17,
+            0.24
+          ]
+        ]
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "sweep_sparks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 14,
+          "speed": [
+            22,
+            44
+          ],
+          "angle": 0,
+          "spread": 30,
+          "length": [
+            4,
+            1
+          ],
+          "life": [
+            7,
+            12
+          ],
+          "gravity": 0,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "smooth_motes",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            6,
+            14
+          ],
+          "angle": -90,
+          "spread": 150,
+          "gravity": -4,
+          "drag": 1.4,
+          "life": [
+            9,
+            13
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "back_glints",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 8,
+          "speed": [
+            10,
+            22
+          ],
+          "angle": 180,
+          "spread": 30,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            5,
+            8
+          ],
+          "gravity": 0,
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

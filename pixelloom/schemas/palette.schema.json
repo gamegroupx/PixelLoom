@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pixelloom.local/schemas/palette.schema.json",
+  "title": "PixelLoom PaletteUnit",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "intent": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "roles": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      },
+      "required": [
+        "core",
+        "hot",
+        "mid",
+        "edge",
+        "dark"
+      ]
+    },
+    "ramp": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "pattern": "^#[0-9a-fA-F]{6}$"
+      }
+    },
+    "ramp_roles": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string",
+        "enum": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark",
+          "glow",
+          "smoke",
+          "spark",
+          "outline"
+        ]
+      }
+    },
+    "blend_hints": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "add"
+        ]
+      }
+    },
+    "usage": {
+      "type": "string"
+    },
+    "element": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "accent": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "version",
+    "intent",
+    "tags",
+    "roles",
+    "ramp",
+    "ramp_roles",
+    "usage"
+  ],
+  "additionalProperties": false
+}

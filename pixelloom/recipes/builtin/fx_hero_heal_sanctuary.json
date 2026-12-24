@@ -1,0 +1,377 @@
+{
+  "id": "fx_hero_heal_sanctuary",
+  "name": "圣愈领域",
+  "kind": "glow",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "治疗回复",
+    "群体治疗",
+    "技能回复",
+    "状态提示"
+  ],
+  "tags": [
+    "heal",
+    "sanctuary",
+    "hero",
+    "factory_v1",
+    "skill:status",
+    "skill:feedback",
+    "skill:ui"
+  ],
+  "description": "圣愈领域：heal 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "holy_gold",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "glow",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "heal",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "feedback",
+        "ui"
+      ],
+      "use_cases": [
+        "群体治疗",
+        "技能回复",
+        "状态提示"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "chime",
+        "freq_bias": "high",
+        "duration_ms": 650,
+        "loop": false,
+        "sfx_tags": [
+          "heal",
+          "chime",
+          "buff"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 6
+      },
+      {
+        "name": "impact",
+        "frame": 7
+      },
+      {
+        "name": "fade_start",
+        "frame": 16
+      }
+    ],
+    "layers": [
+      {
+        "id": "sanctuary_aura",
+        "at": 0,
+        "origin": "origin",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.58,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            4,
+            0.55
+          ],
+          [
+            12,
+            0.45
+          ],
+          [
+            23,
+            0.25
+          ]
+        ]
+      },
+      {
+        "id": "prayer_glow",
+        "at": 2,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.7,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.65
+          ],
+          [
+            5,
+            0.35
+          ]
+        ]
+      },
+      {
+        "id": "release_flash",
+        "at": "release",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 8,
+          "intensity": 0.75,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "soft_impact_glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.35,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            2,
+            0.32
+          ],
+          [
+            4,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "sanctuary_ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            18
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "blessing_stars",
+        "at": "release",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": 4,
+          "radius": [
+            4,
+            8
+          ],
+          "size": 1,
+          "spin": 18,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "rising_motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 15,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            8,
+            18
+          ],
+          "angle": -90,
+          "spread": 130,
+          "gravity": -8,
+          "drag": 1.2,
+          "life": [
+            10,
+            15
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "leaf_sparks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 8,
+          "speed": [
+            10,
+            24
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            2,
+            1
+          ],
+          "life": [
+            5,
+            10
+          ],
+          "gravity": -4,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 9,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.48
+          ],
+          [
+            7,
+            0.4
+          ],
+          [
+            15,
+            0.28
+          ],
+          [
+            17,
+            0.18
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "act": {
+    "duration_ms": 41.7,
+    "fps": 24,
+    "hit_frames": [],
+    "hits": [],
+    "loop": false,
+    "on_body": false,
+    "phases": [],
+    "recovery_frames": 0,
+    "recovery_ms": 0.0,
+    "targets": [],
+    "total_frames": 1,
+    "windup_frames": 0,
+    "windup_ms": 0.0
+  },
+  "anchors": {
+    "origin": {
+      "x": 24,
+      "y": 8
+    }
+  },
+  "art": {
+    "content_margin": 2,
+    "nine_slice": {
+      "bottom": 4,
+      "left": 6,
+      "right": 6,
+      "top": 4
+    },
+    "quality": "final",
+    "usage": "nine_patch"
+  },
+  "canvas": {
+    "height": 16,
+    "scale": 1,
+    "width": 48
+  },
+  "description": "Boss 施法条：art.ui_bar 美术配方（工厂矩阵生成）。",
+  "domain": "art",
+  "engine_hints": {
+    "body": "ui_bar",
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 0,
+    "impact_frame": null,
+    "local_asset_slot": "",
+    "nine_slice": true,
+    "phase": [
+      "loop"
+    ],
+    "play_mode": "once",
+    "reskin_supported": false,
+    "screen_shake_px": 0,
+    "skill_tags": [
+      "boss",
+      "ui",
+      "feedback"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "Boss 施法读条",
+      "技能预警进度条",
+      "阶段一蓄力提示"
+    ]
+  },
+  "events": [],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "metadata": "pixelloom",
+    "outline": "none",
+    "padding": 0,
+    "scale": 1,
+    "trim": false
+  },
+  "kind": "art.ui_bar",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "fill": true,
+        "h": 8,
+        "role": "mid",
+        "shade": false,
+        "stroke": 1,
+        "stroke_role": "hot",
+        "type": "rect",
+        "w": 42,
+        "x": 3,
+        "y": 4
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "id": "fill",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "role": "core",
+        "type": "line",
+        "width": 1,
+        "x1": 5,
+        "x2": 42,
+        "y1": 6,
+        "y2": 6
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "id": "gloss",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "role": "edge",
+        "type": "line",
+        "width": 1,
+        "x1": 5,
+        "x2": 42,
+        "y1": 10,
+        "y2": 10
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "id": "shade_line",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    }
+  ],
+  "name": "fx_ui_bar_boss_cast",
+  "palette": "void_crimson",
+  "pivot": {
+    "x": 24,
+    "y": 8
+  },
+  "post": {
+    "outline": "outer1",
+    "shade": false
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "style_hash": "s_c39611ce322c",
+  "style_id": "dark_fantasy_16",
+  "tags": [
+    "UI",
+    "血条",
+    "能量条",
+    "技能冷却",
+    "Boss 施法读条",
+    "技能预警进度条",
+    "阶段一蓄力提示",
+    "bar",
+    "fill",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:boss",
+    "skill:ui",
+    "skill:feedback"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 1,
+    "loop": false
+  },
+  "title": "Boss 施法条",
+  "triggers": [],
+  "logical_id": "factory_v1/art/fx_ui_bar_boss_cast"
+}

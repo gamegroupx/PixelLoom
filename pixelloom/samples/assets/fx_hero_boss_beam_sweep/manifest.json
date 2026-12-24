@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_c809198155f7",
+  "spec_hash": "2764ac786cd24672ac75da1462d216090d968d2255010c60147d43b3ad2f3373",
+  "cache_key": "2f2ecaaf7076418d9e86f8e1dc4fcf1f3b0d86866614cd981ac5c5849d89a0a3",
+  "engine_version": "loom-3",
+  "kind": "laser",
+  "name": "fx_hero_boss_beam_sweep",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      7
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "t_ms": 291.7,
+        "freeze_ms": 25,
+        "shake_ms": 80,
+        "shake_px": 3,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 52,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 7,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 8,
+        "to_frame": 23,
+        "ms": 666.7
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_boss_beam_sweep_cast.wav",
+      "event": "release",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 4.04,
+      "peak_time_ms": 254.04,
+      "peak_offset_ms": 4.04,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_boss_beam_sweep_impact.wav",
+      "event": "impact",
+      "frame": 7,
+      "event_time_ms": 291.67,
+      "peak_ms": 1.95,
+      "peak_time_ms": 293.62,
+      "peak_offset_ms": 1.95,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_boss_beam_sweep_tail.wav",
+      "event": "fade_start",
+      "frame": 17,
+      "event_time_ms": 708.33,
+      "peak_ms": 5.9,
+      "peak_time_ms": 714.23,
+      "peak_offset_ms": 5.9,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_boss_beam_sweep.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2867
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_boss_beam_sweep_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_boss_beam_sweep_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_boss_beam_sweep_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 8478
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 185
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 205
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 260
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 302
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 277
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 252
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 329
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 608
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 785
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 891
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 981
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 992
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 949
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 913
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 751
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 781
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 701
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 299
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 242
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 204
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 186
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 186
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 176
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 176
+    },
+    {
+      "rel": "fx_hero_boss_beam_sweep.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11178
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 2750
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 7225
+    }
+  ]
+}

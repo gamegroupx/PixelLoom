@@ -1,0 +1,53 @@
+{
+  "id": "pal_ui_neutral",
+  "name": "UI 中性高对比",
+  "version": 1,
+  "element": "ui",
+  "accent": "#ffd166",
+  "intent": [
+    "界面",
+    "HUD",
+    "中性",
+    "高对比",
+    "连击",
+    "计数"
+  ],
+  "tags": [
+    "ui",
+    "hud",
+    "neutral",
+    "contrast",
+    "combo",
+    "counter"
+  ],
+  "roles": {
+    "core": "#f4f7fb",
+    "hot": "#ffd166",
+    "mid": "#aeb9cc",
+    "edge": "#5d6b82",
+    "dark": "#1b2230",
+    "glow": "#ffd166",
+    "smoke": "#3a4354",
+    "spark": "#fff1c2",
+    "outline": "#0b0f16"
+  },
+  "ramp": [
+    "#f4f7fb",
+    "#ffd166",
+    "#aeb9cc",
+    "#5d6b82",
+    "#1b2230"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "连击计数（C-09）与 UI 反馈：白字 + 深色底板 + 单一暖黄强调色，在任何战斗底色上都保持清晰；高连击可切 hot/accent。"
+}

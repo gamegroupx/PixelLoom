@@ -1,0 +1,117 @@
+{
+  "id": "ui_panel_tab",
+  "name": "标签页",
+  "kind": "art.ui_panel",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "标签页",
+    "九宫格"
+  ],
+  "tags": [
+    "tab",
+    "panel",
+    "nine_slice",
+    "ui",
+    "art"
+  ],
+  "description": "标签页/页签：48×16，九宫格边距 6/6，内容边距 4。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_panel",
+    "canvas": {
+      "width": 48,
+      "height": 16
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 24,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 24,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 6,
+        "top": 6,
+        "right": 6,
+        "bottom": 6
+      },
+      "content_margin": 4,
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_panel"
+    },
+    "layers": [
+      {
+        "id": "bg",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 44,
+          "h": 12,
+          "role": "mid",
+          "stroke": 1,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "hl",
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 3,
+          "x2": 43,
+          "y2": 3,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "corner",
+        "atom": {
+          "type": "ornament",
+          "ref": "orn_rivet",
+          "x": 2,
+          "y": 2,
+          "w": 44,
+          "h": 12,
+          "corners": true
+        }
+      }
+    ]
+  }
+}

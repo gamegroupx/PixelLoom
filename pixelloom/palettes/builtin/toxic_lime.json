@@ -1,0 +1,50 @@
+{
+  "id": "toxic_lime",
+  "name": "剧毒酸绿",
+  "version": 1,
+  "element": "poison",
+  "accent": "#f2ff9e",
+  "intent": [
+    "毒",
+    "酸",
+    "腐蚀",
+    "爆炸",
+    "绿色"
+  ],
+  "tags": [
+    "poison",
+    "toxic",
+    "acid",
+    "lime"
+  ],
+  "roles": {
+    "core": "#f8ffe0",
+    "hot": "#d6ff7a",
+    "mid": "#8be63a",
+    "edge": "#3f9b22",
+    "dark": "#1c4d14",
+    "glow": "#b4ff4d",
+    "smoke": "#3d4a2e",
+    "spark": "#f0ffc2",
+    "outline": "#0d2208"
+  },
+  "ramp": [
+    "#f8ffe0",
+    "#d6ff7a",
+    "#8be63a",
+    "#3f9b22",
+    "#1c4d14"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "毒爆、酸液爆炸、腐蚀命中与毒雾；烟雾偏绿用 smoke。"
+}

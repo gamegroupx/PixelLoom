@@ -1,0 +1,35 @@
+"""EffectSpec / PaletteUnit / Recipe 数据模型、校验器、规范化与 schema 导出。"""
+from .model import (  # noqa: F401
+    ATOM_SPECS,
+    ATOM_TYPES,
+    BLEND_MODES,
+    EASES,
+    SPEC_VERSION,
+    EXPORT_FORMATS,
+    HARD_LIMITS,
+    KIND_LABELS,
+    KINDS,
+    PULSES,
+    ROLE_NAMES,
+    STANDARD_EVENTS,
+    atom_defaults,
+    atom_particle_count,
+    canonical_json,
+    normalize,
+    normalize_atom,
+    palette_digest,
+    spec_hash,
+)
+from .validate import (  # noqa: F401
+    atom_roles,
+    diag,
+    event_frames,
+    ptr,
+    resolve_at,
+    validate_palette,
+    validate_recipe,
+    validate_semantics,
+    validate_spec,
+    validate_structure,
+)
+from .schema import build_schemas, write_schemas  # noqa: F401

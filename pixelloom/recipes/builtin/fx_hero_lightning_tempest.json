@@ -1,0 +1,414 @@
+{
+  "id": "fx_hero_lightning_tempest",
+  "name": "雷暴落雷",
+  "kind": "lightning",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "落雷命中",
+    "雷暴天气",
+    "Boss 落雷",
+    "技能命中"
+  ],
+  "tags": [
+    "lightning",
+    "tempest",
+    "hero",
+    "factory_v1",
+    "skill:weather",
+    "skill:combat",
+    "skill:boss"
+  ],
+  "description": "雷暴落雷：lightning 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "volt_cyan",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "lightning",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 22
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 8
+      },
+      "target": {
+        "x": 32,
+        "y": 34
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "lightning",
+      "hitstop_ms": 35,
+      "screen_shake_px": 4,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "weather",
+        "combat",
+        "boss"
+      ],
+      "use_cases": [
+        "雷暴天气",
+        "Boss 落雷",
+        "技能命中"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "thunder",
+        "freq_bias": "high_low",
+        "duration_ms": 560,
+        "loop": false,
+        "sfx_tags": [
+          "thunder",
+          "zap",
+          "impact"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 3
+      },
+      {
+        "name": "impact",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 13
+      }
+    ],
+    "layers": [
+      {
+        "id": "storm_charge",
+        "at": 0,
+        "origin": "target",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            2,
+            0.7
+          ],
+          [
+            4,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "bolt_primary",
+        "at": "impact",
+        "origin": "target",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -26
+          },
+          "to": {
+            "x": 0,
+            "y": 0
+          },
+          "displacement": 6,
+          "branches": 3,
+          "branch_length": 6,
+          "width": 2,
+          "flicker": 2,
+          "core_role": "core",
+          "glow_role": "glow"
+        },
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "bolt_branch",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -22
+          },
+          "to": {
+            "x": 0,
+            "y": -3
+          },
+          "displacement": 5,
+          "branches": 2,
+          "branch_length": 5,
+          "width": 1,
+          "flicker": 2,
+          "core_role": "hot",
+          "glow_role": "glow"
+        },
+        "opacity": [
+          [
+            0,
+            1.0
+          ],
+          [
+            2,
+            0.7
+          ],
+          [
+            7,
+            0.25
+          ]
+        ],
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 10,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "storm_glow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.55,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.8
+          ],
+          [
+            4,
+            0.5
+          ],
+          [
+            10,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "impact_star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 17,
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "shock_ring",
+        "at": "impact",
+        "origin": "target",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            19
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.9,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "arc_sparks",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 16,
+          "speed": [
+            20,
+            45
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 40,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "smoke_debris",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 6,
+          "shape": "px2",
+          "speed": [
+            10,
+            25
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 80,
+          "drag": 1.2,
+          "life": [
+            6,
+            10
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            8,
+            0.38
+          ],
+          [
+            16,
+            0.34
+          ],
+          [
+            17,
+            0.34
+          ]
+        ]
+      }
+    ]
+  }
+}

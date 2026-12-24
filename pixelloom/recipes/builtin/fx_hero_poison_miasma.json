@@ -1,0 +1,356 @@
+{
+  "id": "fx_hero_poison_miasma",
+  "name": "剧毒瘴气",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "毒雾区域",
+    "Boss 毒池",
+    "场景氛围"
+  ],
+  "tags": [
+    "poison",
+    "miasma",
+    "hero",
+    "factory_v1",
+    "skill:status",
+    "skill:environment",
+    "skill:combat"
+  ],
+  "description": "剧毒瘴气：poison 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "toxic_lime",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "poison",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "environment",
+        "combat"
+      ],
+      "use_cases": [
+        "毒雾区域",
+        "Boss 毒池",
+        "场景氛围"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "gas",
+        "freq_bias": "low_mid",
+        "duration_ms": 720,
+        "loop": true,
+        "sfx_tags": [
+          "poison",
+          "bubble",
+          "hiss"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 4
+      },
+      {
+        "name": "impact",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 15
+      }
+    ],
+    "layers": [
+      {
+        "id": "miasma_charge",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.42,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            5,
+            0.78
+          ],
+          [
+            6,
+            0.36
+          ]
+        ]
+      },
+      {
+        "id": "toxic_cloud",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 19,
+        "blend": "normal",
+        "atom": {
+          "type": "particle_burst",
+          "count": 14,
+          "speed": [
+            6,
+            14
+          ],
+          "angle": -90,
+          "spread": 140,
+          "gravity": -3,
+          "drag": 1.3,
+          "life": [
+            16,
+            22
+          ],
+          "size": [
+            3,
+            2
+          ],
+          "shape": "dot",
+          "role": "smoke"
+        }
+      },
+      {
+        "id": "bubble_pop",
+        "at": "release",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 9,
+          "speed": [
+            5,
+            12
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -3,
+          "drag": 1.5,
+          "life": [
+            10,
+            16
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "cloud_glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 19,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 14,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.38
+          ],
+          [
+            6,
+            0.52
+          ],
+          [
+            14,
+            0.42
+          ],
+          [
+            18,
+            0.34
+          ]
+        ]
+      },
+      {
+        "id": "acid_drips",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 6,
+          "shape": "px2",
+          "speed": [
+            6,
+            14
+          ],
+          "angle": 90,
+          "spread": 80,
+          "gravity": 40,
+          "drag": 1.0,
+          "life": [
+            8,
+            12
+          ],
+          "spin": false,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "edge"
+        }
+      },
+      {
+        "id": "spore_spray",
+        "at": "release",
+        "origin": "origin",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 9,
+          "speed": [
+            8,
+            20
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            2,
+            1
+          ],
+          "life": [
+            4,
+            9
+          ],
+          "gravity": -2,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "fade_spores",
+        "at": {
+          "cue": "fade_start",
+          "offset": -3
+        },
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 6,
+          "speed": [
+            4,
+            10
+          ],
+          "angle": -90,
+          "spread": 120,
+          "gravity": -4,
+          "drag": 1.4,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            1,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

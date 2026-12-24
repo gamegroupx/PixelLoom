@@ -1,0 +1,51 @@
+{
+  "id": "void_crimson",
+  "name": "虚空绯红",
+  "version": 1,
+  "element": "dark",
+  "accent": "#ff9db5",
+  "intent": [
+    "暗影",
+    "虚空",
+    "血",
+    "暴击",
+    "红色"
+  ],
+  "tags": [
+    "void",
+    "shadow",
+    "crimson",
+    "dark",
+    "blood"
+  ],
+  "roles": {
+    "core": "#fff0f0",
+    "hot": "#ff9aa2",
+    "mid": "#f2394f",
+    "edge": "#a80f2e",
+    "dark": "#4a0716",
+    "glow": "#ff4d6a",
+    "smoke": "#3a2a2f",
+    "spark": "#ffd1d5",
+    "outline": "#1d0309"
+  },
+  "ramp": [
+    "#fff0f0",
+    "#ff9aa2",
+    "#f2394f",
+    "#a80f2e",
+    "#4a0716"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "暗影爆发、虚空斩击、暴击命中与血色能量；暗部用 dark/smoke。"
+}

@@ -1,0 +1,225 @@
+{
+  "id": "fx_local_portal_overlay",
+  "name": "本机素材传送叠加（占位）",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "用户自有传送特效叠加",
+    "本地素材二次创作"
+  ],
+  "tags": [
+    "factory_v1",
+    "local_asset",
+    "placeholder",
+    "skill:transition",
+    "skill:movement"
+  ],
+  "description": "本机素材传送叠加（占位）：引用 本地素材库用户素材（local_asset），不复制原图；需绑定 user_asset 后渲染。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    },
+    "user_asset": {
+      "type": "string",
+      "default": "local:a_placeholder",
+      "intent": "本地素材库素材 id（local:a_xxx）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "license": "user_owned",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 16,
+      "loop": false
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "ambient",
+      "skill_tags": [
+        "transition",
+        "movement"
+      ],
+      "use_cases": [
+        "用户自有传送特效叠加",
+        "本地素材二次创作"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {},
+      "source_asset_id": "local:a_placeholder",
+      "local_asset_slot": "user_asset",
+      "reskin_supported": true,
+      "requires_user_asset": true
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "impact",
+        "frame": 3
+      },
+      {
+        "name": "fade_start",
+        "frame": 12
+      }
+    ],
+    "layers": [
+      {
+        "id": "user_sprite",
+        "at": 0,
+        "origin": "origin",
+        "duration": 16,
+        "blend": "normal",
+        "atom": {
+          "type": "local_asset",
+          "asset_id": "${user_asset}",
+          "fit": "contain",
+          "tone": "none",
+          "anchor": "center"
+        }
+      },
+      {
+        "id": "ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            16
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "ease_in_out_sine",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            5,
+            0.35
+          ],
+          [
+            11,
+            0.2
+          ]
+        ]
+      },
+      {
+        "id": "sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 10,
+          "speed": [
+            20,
+            42
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 40,
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

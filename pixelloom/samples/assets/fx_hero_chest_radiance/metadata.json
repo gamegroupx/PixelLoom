@@ -1,0 +1,286 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 24,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 48,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 72,
+        "y": 0,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 0,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 24,
+        "y": 24,
+        "w": 24,
+        "h": 24
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 96,
+      "h": 48
+    },
+    "scale": 1,
+    "frameTags": [],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "13be4bde51394a881dc3de26673e3beebe3f1db76a51886022e0d6cab8ddbc67",
+      "cache_key": "79e63734b806e77e7009c09421ee1dd8e5be03407b554f6c8958756a9a2de1a4",
+      "asset_id": "fx_03cac834c26a",
+      "kind": "art.prop",
+      "domain": "art",
+      "fps": 24.0,
+      "frame_count": 6,
+      "loop": true,
+      "canvas": {
+        "width": 24,
+        "height": 24
+      },
+      "pivot": {
+        "x": 12,
+        "y": 12
+      },
+      "anchors": {
+        "base": {
+          "x": 12,
+          "y": 22
+        },
+        "origin": {
+          "x": 12,
+          "y": 20
+        }
+      },
+      "palette": {
+        "id": "holy_gold",
+        "version": 1,
+        "ramp": [
+          "#fffdf0",
+          "#fff2a8",
+          "#ffd34d",
+          "#d69a1c",
+          "#6b4a0f"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#fffdf0",
+          "hot": "#fff2a8",
+          "mid": "#ffd34d",
+          "edge": "#d69a1c",
+          "dark": "#6b4a0f",
+          "glow": "#ffe37a",
+          "smoke": "#4b4130",
+          "spark": "#ffffff",
+          "outline": "#291c05"
+        }
+      },
+      "events": [],
+      "columns": 4,
+      "frame_size": {
+        "w": 24,
+        "h": 24
+      },
+      "source": "generated",
+      "art": {
+        "kind": "art.prop",
+        "canvas": {
+          "width": 24,
+          "height": 24
+        },
+        "frames": 6,
+        "frame_size": {
+          "w": 24,
+          "h": 24
+        },
+        "colors": 4,
+        "palette_id": "holy_gold",
+        "outline": "outer1",
+        "outline_role": "outline",
+        "outline_pixels": 161,
+        "alpha": "crisp",
+        "shade": false,
+        "post": {
+          "outline": "outer1",
+          "shade": false
+        },
+        "bbox": {
+          "x": 1,
+          "y": 1,
+          "w": 22,
+          "h": 18
+        },
+        "quality": "final",
+        "usage": "prop",
+        "columns": 4,
+        "godot": {
+          "usage": "sprite_frames",
+          "texture_filter": "nearest",
+          "pivot": [
+            12,
+            12
+          ],
+          "size": [
+            24,
+            24
+          ],
+          "fps": 24.0,
+          "loop": true,
+          "frame_count": 6,
+          "frame_size": [
+            24,
+            24
+          ],
+          "columns": 4
+        }
+      },
+      "style_id": "dark_fantasy_16",
+      "style_hash": "s_c39611ce322c",
+      "logical_id": "factory_v1/art/fx_hero_chest_radiance",
+      "project_id": "",
+      "engine_hints": {
+        "texture_filter": "nearest",
+        "pixel_scale": 4,
+        "play_mode": "loop"
+      },
+      "license": "system",
+      "license_id": "loom-art-original",
+      "license_file": "LICENSE.txt",
+      "style": {
+        "id": "dark_fantasy_16",
+        "name": "暗黑奇幻 16",
+        "version": 1,
+        "hash": "s_c39611ce322c",
+        "base_unit": 16,
+        "pixel_scale": 4,
+        "master_palette": "steel_ash",
+        "reference_resolution": {
+          "width": 640,
+          "height": 360
+        },
+        "palette_family": {
+          "ui": [
+            "pal_ui_neutral",
+            "steel_ash",
+            "holy_gold"
+          ],
+          "fire": [
+            "fire_ember",
+            "void_crimson",
+            "pal_hit_danger_red"
+          ],
+          "ice": [
+            "frost_azure"
+          ],
+          "lightning": [
+            "volt_cyan"
+          ],
+          "magic": [
+            "arcane_violet",
+            "toxic_lime",
+            "neon_magenta"
+          ],
+          "nature": [
+            "gale_jade"
+          ]
+        },
+        "outline": "outer1",
+        "max_colors_per_asset": 12,
+        "sizes": {
+          "icon": [
+            16,
+            24
+          ],
+          "prop": [
+            16,
+            24
+          ],
+          "tile": [
+            16
+          ],
+          "ui": [
+            16,
+            24,
+            32,
+            48,
+            64
+          ]
+        }
+      },
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "none (procedural sprite; no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_d00f3beac41a",
+  "spec_hash": "0407c839b7a17e0d335706839fb2d07601d315a7302983c6683c04466cc0c8c3",
+  "cache_key": "94d3a09422ac7687499bccbde6eefbe9d10a630b167cfa3280873097e9fe11c6",
+  "engine_version": "loom-3",
+  "kind": "explosion",
+  "name": "fx_hero_boss_quake",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      7
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "t_ms": 291.7,
+        "freeze_ms": 55,
+        "shake_ms": 110,
+        "shake_px": 6,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 32,
+        "y": 34
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 7,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 8,
+        "to_frame": 23,
+        "ms": 666.7
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_boss_quake_cast.wav",
+      "event": "release",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 4.08,
+      "peak_time_ms": 254.08,
+      "peak_offset_ms": 4.08,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_boss_quake_impact.wav",
+      "event": "impact",
+      "frame": 7,
+      "event_time_ms": 291.67,
+      "peak_ms": 1.86,
+      "peak_time_ms": 293.53,
+      "peak_offset_ms": 1.86,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_boss_quake_tail.wav",
+      "event": "fade_start",
+      "frame": 16,
+      "event_time_ms": 666.67,
+      "peak_ms": 5.94,
+      "peak_time_ms": 672.61,
+      "peak_offset_ms": 5.94,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_boss_quake.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2837
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_boss_quake_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_boss_quake_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_boss_quake_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 8530
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 183
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 183
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 191
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 224
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 220
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 210
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 203
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 430
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 442
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 607
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 658
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 775
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 720
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 910
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 874
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 859
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 845
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 796
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 553
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 576
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 598
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 272
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 240
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 228
+    },
+    {
+      "rel": "fx_hero_boss_quake.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11120
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 2945
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 7136
+    }
+  ]
+}

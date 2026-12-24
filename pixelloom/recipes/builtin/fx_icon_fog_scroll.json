@@ -1,0 +1,120 @@
+{
+  "id": "fx_icon_fog_scroll",
+  "name": "雾隐卷轴",
+  "kind": "art.icon",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "图标",
+    "道具栏",
+    "背包",
+    "雾天提示图标",
+    "天气教学",
+    "任务卷轴"
+  ],
+  "tags": [
+    "icon",
+    "icon_scroll",
+    "art",
+    "factory_v1",
+    "skill:weather",
+    "skill:tutorial",
+    "skill:ui"
+  ],
+  "description": "雾隐卷轴：art.icon 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "size": {
+      "type": "integer",
+      "default": 16,
+      "min": 16,
+      "max": 24,
+      "intent": "图标尺寸 16/24"
+    }
+  },
+  "derived": {
+    "center": "round(size / 2)",
+    "ox": "round((size - 12) / 2)",
+    "oy": "round((size - 12) / 2)"
+  },
+  "template": {
+    "domain": "art",
+    "kind": "art.icon",
+    "canvas": {
+      "width": "${size}",
+      "height": "${size}"
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": "${center}",
+      "y": "${center}"
+    },
+    "anchors": {
+      "origin": {
+        "x": "${center}",
+        "y": "${center}"
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "icon",
+      "content_margin": 2
+    },
+    "engine_hints": {
+      "body": "icon",
+      "skill_tags": [
+        "weather",
+        "tutorial",
+        "ui"
+      ],
+      "use_cases": [
+        "雾天提示图标",
+        "天气教学",
+        "任务卷轴"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {}
+    },
+    "layers": [
+      {
+        "id": "glyph",
+        "origin": "pivot",
+        "atom": {
+          "type": "stencil",
+          "name": "icon_scroll",
+          "x": "${ox}",
+          "y": "${oy}"
+        }
+      }
+    ]
+  }
+}

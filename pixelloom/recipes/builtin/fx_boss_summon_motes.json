@@ -1,0 +1,412 @@
+{
+  "id": "fx_boss_summon_motes",
+  "name": "召唤魂火·标准",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "Boss 召唤",
+    "Boss 召唤小怪魂火",
+    "召唤特效",
+    "阶段一召唤"
+  ],
+  "tags": [
+    "boss",
+    "summon",
+    "motes",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:feedback"
+  ],
+  "description": "召唤魂火·标准：boss_summon 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(16, 18, power) * min(size, 1.04))",
+    "star_r": "round(lerp(12, 14, power) * min(size, 1.04))",
+    "mote_count": "round(lerp(9, 12, power))",
+    "spark_count": "round(lerp(8, 11, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 22
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "boss_summon",
+      "hitstop_ms": 0,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "boss",
+        "combat",
+        "feedback"
+      ],
+      "use_cases": [
+        "Boss 召唤小怪魂火",
+        "召唤特效",
+        "阶段一召唤"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "boss_summon",
+        "freq_bias": "low_high",
+        "duration_ms": 520,
+        "loop": false,
+        "sfx_tags": [
+          "boss",
+          "summon",
+          "portal"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 4
+      },
+      {
+        "name": "impact",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 15
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.65
+          ],
+          [
+            4,
+            0.95
+          ],
+          [
+            5,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.45
+          ]
+        ]
+      },
+      {
+        "id": "rising_embers",
+        "at": "release",
+        "origin": "origin",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            6,
+            14
+          ],
+          "angle": -90,
+          "spread": 120,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            9,
+            13
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "summon_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "inner_ring",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            13
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "summon_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 22.5,
+          "taper": 0.68,
+          "role": "core"
+        }
+      },
+      {
+        "id": "summon_motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${mote_count}",
+          "speed": [
+            8,
+            18
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -4,
+          "drag": 1.3,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "summon_swirl",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${spark_count}",
+          "speed": [
+            12,
+            26
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 0,
+          "drag": 1.2,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 17,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            7,
+            0.33
+          ],
+          [
+            15,
+            0.24
+          ],
+          [
+            16,
+            0.18
+          ]
+        ]
+      }
+    ]
+  }
+}

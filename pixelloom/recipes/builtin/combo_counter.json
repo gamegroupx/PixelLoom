@@ -1,0 +1,285 @@
+{
+  "id": "combo_counter",
+  "name": "连击计数·普通击",
+  "kind": "ui",
+  "pattern": "combo",
+  "recipe_version": 1,
+  "intent": [
+    "连击",
+    "计数",
+    "HUD",
+    "数字",
+    "combo",
+    "counter"
+  ],
+  "tags": [
+    "combo",
+    "counter",
+    "ui",
+    "digits",
+    "plate"
+  ],
+  "description": "每击一次的连击计数反馈：深色底板脉冲 + 强调色脉冲环 + 程序化 3×5 像素数字缩放弹出；数字与底板分层导出（parts=plate/digits），单次 8 帧。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_ui_neutral",
+      "intent": "UI 中性色板（白字 + 深底 + 单一强调色）"
+    },
+    "combo_value": {
+      "type": "integer",
+      "default": 12,
+      "min": 1,
+      "max": 9999,
+      "intent": "当前连击数（1–9999）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "intent": "强度：控制字号/底板/脉冲环尺寸"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（抖动确定性）"
+    }
+  },
+  "derived": {
+    "digit_px": "round(lerp(2, 4, power) * size)",
+    "plate_r": "round(lerp(18, 26, power) * size)",
+    "ring_r": "round(lerp(12, 20, power) * size)",
+    "pop_frames": "round(lerp(2, 4, power))",
+    "glow_r": "round(lerp(10, 16, power) * size)"
+  },
+  "template": {
+    "kind": "ui",
+    "pattern": "combo",
+    "license": "system",
+    "canvas": {
+      "width": 64,
+      "height": 40
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 8
+    },
+    "pivot": {
+      "x": 32,
+      "y": 20
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 20
+      },
+      "plate": {
+        "x": 32,
+        "y": 20
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_combo_tick",
+      "trait_ui_layer",
+      "trait_flash_cap"
+    ],
+    "engine_hints": {
+      "body": "combo_feedback",
+      "tick_frames": 4,
+      "flash_max_per_second": 3,
+      "layers": "parts=plate/digits；底板不烘焙数字",
+      "digits_font": "pixelloom-3×5（自研可商用像素字模）",
+      "combo_value_mode": "每击更新数字并重播弹出",
+      "hit_target_safety": "光效集中在数字底板范围内，不遮挡战斗判定区",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "impact_frame": null
+    },
+    "events": [
+      {
+        "name": "tick",
+        "frame": 0
+      },
+      {
+        "name": "pulse",
+        "frame": 1
+      }
+    ],
+    "layers": [
+      {
+        "id": "plate_glow",
+        "part": "plate",
+        "at": "tick",
+        "origin": "plate",
+        "duration": 5,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.9
+          ],
+          [
+            2,
+            0.6
+          ],
+          [
+            5,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${glow_r}",
+          "falloff": "quad",
+          "intensity": 0.75,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "plate",
+        "part": "plate",
+        "at": "tick",
+        "origin": "plate",
+        "duration": 8,
+        "blend": "normal",
+        "atom": {
+          "type": "flash",
+          "shape": "rect",
+          "radius": "${plate_r}",
+          "intensity": 0.9,
+          "role": "outline",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "plate_hold",
+        "part": "plate",
+        "at": "tick",
+        "origin": "plate",
+        "duration": 8,
+        "blend": "normal",
+        "opacity": [
+          [
+            0,
+            0.55
+          ],
+          [
+            4,
+            0.5
+          ],
+          [
+            7,
+            0.35
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${plate_r}",
+          "falloff": "quad",
+          "intensity": 0.9,
+          "role": "outline"
+        }
+      },
+      {
+        "id": "plate_ring",
+        "part": "plate",
+        "at": "tick",
+        "origin": "plate",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            6,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.55,
+          "role": "edge",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "pulse_ring",
+        "part": "plate",
+        "at": "pulse",
+        "origin": "plate",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.6,
+          "role": "hot",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "digits",
+        "part": "digits",
+        "at": "tick",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "normal",
+        "atom": {
+          "type": "combo_number",
+          "value": "${combo_value}",
+          "pixel_size": "${digit_px}",
+          "scale_from": 1.4,
+          "scale_to": 1.0,
+          "pop_frames": "${pop_frames}",
+          "tracking": 1,
+          "jitter": 1.2,
+          "role": "core",
+          "shadow_role": "outline"
+        }
+      }
+    ],
+    "export": {
+      "formats": [
+        "spritesheet",
+        "png_sequence"
+      ],
+      "trim": false,
+      "parts": [
+        {
+          "name": "plate",
+          "layers": [
+            "plate_glow",
+            "plate",
+            "plate_ring",
+            "pulse_ring"
+          ]
+        },
+        {
+          "name": "digits",
+          "layers": [
+            "digits"
+          ]
+        }
+      ]
+    }
+  }
+}

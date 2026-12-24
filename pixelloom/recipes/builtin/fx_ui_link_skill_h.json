@@ -1,0 +1,174 @@
+{
+  "id": "fx_ui_link_skill_h",
+  "name": "技能树连接线·横",
+  "kind": "art.ui_panel",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "连接线",
+    "九宫格",
+    "技能树节点连接线",
+    "节点横向拉伸连线",
+    "技能树拼装"
+  ],
+  "tags": [
+    "connector",
+    "skill_tree",
+    "composable",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:ui",
+    "skill:tutorial",
+    "skill:feedback"
+  ],
+  "description": "技能树连接线·横：art.ui_panel 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_panel",
+    "canvas": {
+      "width": 16,
+      "height": 8
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 8,
+      "y": 4
+    },
+    "anchors": {
+      "origin": {
+        "x": 1,
+        "y": 4
+      },
+      "target": {
+        "x": 14,
+        "y": 4
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 2
+      },
+      "content_margin": 2,
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_connector",
+      "skill_tags": [
+        "ui",
+        "tutorial",
+        "feedback"
+      ],
+      "use_cases": [
+        "技能树节点连接线",
+        "节点横向拉伸连线",
+        "技能树拼装"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "nine_slice": true,
+      "nine_slice_margins": {
+        "left": 4,
+        "top": 2,
+        "right": 4,
+        "bottom": 2
+      },
+      "connector": "horizontal",
+      "composable": true,
+      "stretch_axis": "x"
+    },
+    "layers": [
+      {
+        "id": "rail",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 3,
+          "w": 12,
+          "h": 2,
+          "role": "dark",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "core",
+        "atom": {
+          "type": "line",
+          "x1": 3,
+          "y1": 4,
+          "x2": 12,
+          "y2": 4,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "cap_l",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "role": "hot",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "cap_r",
+        "atom": {
+          "type": "rect",
+          "x": 12,
+          "y": 3,
+          "w": 2,
+          "h": 2,
+          "role": "hot",
+          "stroke": 0,
+          "fill": true
+        }
+      }
+    ]
+  }
+}

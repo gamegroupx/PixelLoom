@@ -1,0 +1,341 @@
+{
+  "id": "fx_weather_hail_impact",
+  "name": "冰雹砸落·标准",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "冰雹砸落",
+    "冰雹命中",
+    "冰雹砸地",
+    "寒冷伤害反馈"
+  ],
+  "tags": [
+    "weather",
+    "hail",
+    "impact",
+    "factory_v1",
+    "skill:weather",
+    "skill:combat",
+    "skill:status"
+  ],
+  "description": "冰雹砸落·标准：hail 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "frost_azure",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.62,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(11, 13, power) * min(size, 1.1))",
+    "debris_count": "round(lerp(4, 6, power))",
+    "spark_count": "round(lerp(7, 10, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 48,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 18
+    },
+    "pivot": {
+      "x": 24,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 24,
+        "y": 24
+      },
+      "target": {
+        "x": 24,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "weather_hail",
+      "hitstop_ms": 8,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "weather",
+        "combat",
+        "status"
+      ],
+      "use_cases": [
+        "冰雹命中",
+        "冰雹砸地",
+        "寒冷伤害反馈"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "hail_impact",
+        "freq_bias": "high_mid",
+        "duration_ms": 240,
+        "loop": false,
+        "sfx_tags": [
+          "hail",
+          "impact",
+          "weather"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 1
+      },
+      {
+        "name": "impact",
+        "frame": 3
+      },
+      {
+        "name": "fade_start",
+        "frame": 12
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_hail_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            1,
+            0.7
+          ],
+          [
+            3,
+            0.35
+          ]
+        ]
+      },
+      {
+        "id": "hail_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 7,
+          "intensity": 0.82,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "hail_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "hail_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            9
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "hail_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 10,
+          "rotation": 22.5,
+          "taper": 0.68,
+          "role": "core"
+        }
+      },
+      {
+        "id": "ice_chunks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": "${debris_count}",
+          "shape": "px2",
+          "speed": [
+            10,
+            22
+          ],
+          "angle": -90,
+          "spread": 180,
+          "gravity": 100,
+          "drag": 1.2,
+          "life": [
+            7,
+            10
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "ice_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            14,
+            28
+          ],
+          "angle": -90,
+          "spread": 140,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 80,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 15,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 8,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            5,
+            0.32
+          ],
+          [
+            14,
+            0.22
+          ]
+        ]
+      }
+    ]
+  }
+}

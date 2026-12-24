@@ -1,0 +1,142 @@
+{
+  "id": "ui_button_primary",
+  "name": "主按钮",
+  "kind": "art.ui_button",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "按钮",
+    "九宫格",
+    "状态"
+  ],
+  "tags": [
+    "button",
+    "nine_slice",
+    "state",
+    "ui",
+    "art"
+  ],
+  "description": "主按钮九宫格：32×16，边距 4，state 槽支持 normal/hover/pressed/disabled 四态。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "state": {
+      "type": "enum",
+      "default": "normal",
+      "enum": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled"
+      ],
+      "intent": "按钮状态"
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_button",
+    "canvas": {
+      "width": 32,
+      "height": 16
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 16,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 16,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 4,
+        "top": 4,
+        "right": 4,
+        "bottom": 4
+      },
+      "content_margin": 3,
+      "usage": "nine_patch",
+      "state": "${state}"
+    },
+    "engine_hints": {
+      "body": "ui_button"
+    },
+    "layers": [
+      {
+        "id": "bg",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "role": "mid",
+          "stroke": 1,
+          "stroke_role": "dark",
+          "fill": true
+        }
+      },
+      {
+        "id": "hl",
+        "atom": {
+          "type": "line",
+          "x1": 3,
+          "y1": 3,
+          "x2": 28,
+          "y2": 3,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "sh",
+        "atom": {
+          "type": "line",
+          "x1": 3,
+          "y1": 12,
+          "x2": 28,
+          "y2": 12,
+          "width": 1,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "corner",
+        "atom": {
+          "type": "ornament",
+          "ref": "orn_rivet",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "corners": true
+        }
+      }
+    ]
+  }
+}

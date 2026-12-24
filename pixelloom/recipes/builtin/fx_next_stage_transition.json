@@ -1,0 +1,414 @@
+{
+  "id": "fx_next_stage_transition",
+  "name": "下一关过渡·标准",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "过渡",
+    "下一关",
+    "结算",
+    "下一关过渡",
+    "关卡切换",
+    "继续前进"
+  ],
+  "tags": [
+    "settle",
+    "next_stage",
+    "transition",
+    "factory_v1",
+    "skill:transition",
+    "skill:ui",
+    "skill:feedback",
+    "skill:tutorial"
+  ],
+  "description": "下一关过渡·标准：next_stage 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(20, 22, power) * min(size, 1.04))",
+    "star_r": "round(lerp(17, 19, power) * min(size, 1.04))",
+    "spark_count": "round(lerp(10, 12, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 22
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "next_stage_transition",
+      "hitstop_ms": 0,
+      "screen_shake_px": 1,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "transition",
+        "ui",
+        "feedback",
+        "tutorial"
+      ],
+      "use_cases": [
+        "下一关过渡",
+        "关卡切换",
+        "继续前进"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "next_stage",
+        "freq_bias": "mid",
+        "duration_ms": 620,
+        "loop": false,
+        "sfx_tags": [
+          "settle",
+          "transition",
+          "next_stage"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": "",
+      "ownership": "neutral"
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 3
+      },
+      {
+        "name": "impact",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 16
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            5,
+            0.95
+          ],
+          [
+            6,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "warp_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 10,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "warp_ring_outer",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "aspect": 0.85,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "warp_ring_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            16
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.85,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "warp_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "sweep_streaks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 14,
+          "speed": [
+            18,
+            32
+          ],
+          "angle": 0,
+          "spread": 36,
+          "gravity": 10,
+          "drag": 1.1,
+          "life": [
+            10,
+            12
+          ],
+          "size": [
+            6,
+            8
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "warp_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            14,
+            28
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "warp_motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -4,
+          "drag": 1.4,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 17,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.48,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.46
+          ],
+          [
+            8,
+            0.34
+          ],
+          [
+            15,
+            0.25
+          ],
+          [
+            16,
+            0.2
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PixelLoom · 开源像素美术与特效资产库</title>
+<link rel="icon" href="data:," />
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/" id="brand-link">
+    <span class="brand-mark">◆</span>
+    <span>PixelLoom</span>
+    <span class="ver" id="ver"></span>
+  </a>
+  <nav class="main-nav" id="main-nav" aria-label="主导航">
+    <button class="nav-item active" data-view="assets" type="button">资产库</button>
+    <button class="nav-item" data-view="packs" type="button">套件</button>
+    <a class="nav-item" href="/library/" id="nav-library">素材库</a>
+    <button class="nav-item" data-view="agent" type="button">接入 Agent</button>
+  </nav>
+  <div class="spacer"></div>
+</header>
+
+<div class="notice" id="notice" hidden></div>
+
+<main>
+  <!-- 资产橱窗 -->
+  <section id="view-assets" class="view active">
+    <div class="showcase-hero">
+      <div class="hero-copy">
+        <div class="eyebrow">OPEN SOURCE · PIXEL ART &amp; VFX</div>
+        <h1>让游戏里的每一次闪光，都有现成的像素资产</h1>
+        <p>完全开源、免费使用的像素特效与美术资产库：覆盖战斗反馈、Boss 技能、位移转场、天气地形与完整 UI 的像素素材，配方与生成器全部开放，也可以加入你自己的素材库。</p>
+        <div class="hero-actions">
+          <button class="btn primary" id="hero-agent-btn" data-goto="agent" type="button">接入 Agent</button>
+          <a class="btn ghost" href="/library/">打开素材库</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="资产统计">
+        <div class="stat-card"><b id="stat-assets">—</b><span>资产总数</span></div>
+        <div class="stat-card"><b id="stat-packs">—</b><span>主题套件</span></div>
+        <div class="stat-card"><b id="stat-hero">—</b><span>Hero 资产</span></div>
+      </div>
+    </div>
+
+    <div class="catalog-toolbar">
+      <div class="chips" id="category-chips" aria-label="分类筛选"></div>
+      <div class="filter-row">
+        <label class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input id="q" type="search" placeholder="搜索资产名称、标签或用途，例如：火焰 / Boss / 图标" autocomplete="off" />
+        </label>
+        <select id="filter-domain" aria-label="领域筛选"></select>
+        <select id="filter-style" aria-label="风格筛选"></select>
+      </div>
+    </div>
+
+    <div class="gallery-top">
+      <div class="gallery-count" id="gallery-count">正在加载资产…</div>
+      <div class="active-filter" id="active-pack-filter" hidden></div>
+    </div>
+
+    <div class="asset-grid" id="asset-grid"></div>
+    <div class="empty-state" id="assets-empty" hidden>
+      <b>没有找到匹配的资产</b>
+      <span>试试更换分类、风格或搜索关键词。</span>
+    </div>
+  </section>
+
+  <!-- 套件 -->
+  <section id="view-packs" class="view">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">THEME PACKS</div>
+        <h2>主题套件</h2>
+        <p id="packs-lead">主题套件，按使用场景把相关资产组织在一起，方便整套取用。</p>
+      </div>
+      <div class="section-meta" id="packs-meta"></div>
+    </div>
+    <div class="packs-grid" id="packs-grid"></div>
+  </section>
+
+  <!-- 接入 Agent -->
+  <section id="view-agent" class="view">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">FOR AI AGENTS</div>
+        <h2>接入 Agent，让素材随叫随到</h2>
+        <p>把 PixelLoom 作为本地 MCP Server 接入你的 AI 编程助手，让 Agent 直接检索、组合与渲染像素特效和美术资产。支持 WorkBuddy、Trae、Qoder、Cursor、Claude 等客户端。</p>
+      </div>
+    </div>
+    <div class="agent-grid">
+      <div class="agent-card mcp-card">
+        <div class="card-head">
+          <h3>本地 MCP Server</h3>
+          <span class="status-pill" id="mcp-status">检测中…</span>
+        </div>
+        <div class="mcp-line">
+          <span class="label">HTTP 地址</span>
+          <code id="mcp-endpoint">—</code>
+          <button class="btn small ghost" id="copy-mcp-btn" type="button">复制</button>
+        </div>
+        <div class="mcp-line">
+          <span class="label">stdio 命令</span>
+          <code id="mcp-stdio">python3 -m pixelloom mcp</code>
+          <button class="btn small ghost" id="copy-stdio-btn" type="button">复制</button>
+        </div>
+        <div class="agent-meta" id="agent-meta"></div>
+        <p class="hint">支持 Streamable HTTP 与 stdio 两种连接方式，地址会随本地服务自动生成。</p>
+      </div>
+      <div class="agent-card prompts-card">
+        <h3>让 Agent 做什么</h3>
+        <div id="agent-prompts"></div>
+      </div>
+    </div>
+    <div class="agent-config-section">
+      <div class="config-head">
+        <div>
+          <h3>复制配置到你的 Agent</h3>
+          <p class="hint">选择常用的客户端，直接复制配置到对应的 MCP 设置中。</p>
+        </div>
+        <div class="segmented" id="config-mode" role="group" aria-label="配置方式">
+          <button type="button" data-mode="http" class="active">HTTP</button>
+          <button type="button" data-mode="stdio">stdio</button>
+        </div>
+      </div>
+      <div class="config-grid" id="agent-configs"></div>
+    </div>
+  </section>
+</main>
+
+<!-- 资产详情抽屉 -->
+<aside id="drawer" class="drawer" hidden aria-hidden="true">
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div>
+        <div class="drawer-eyebrow" id="drawer-eyebrow"></div>
+        <h2 id="drawer-title"></h2>
+      </div>
+      <button class="icon-btn" id="drawer-close" type="button" aria-label="关闭详情">✕</button>
+    </div>
+    <div class="drawer-scroll">
+      <div class="drawer-preview">
+        <canvas id="drawer-canvas" width="256" height="256"></canvas>
+        <div class="drawer-player-controls">
+          <button class="btn small" id="btn-play" type="button">暂停</button>
+          <input type="range" id="frame-slider" min="0" value="0" step="1" aria-label="预览帧" />
+          <span class="hint" id="frame-label">0 / 0</span>
+        </div>
+        <div class="drawer-player-options">
+          <label class="check"><input type="checkbox" id="player-flip" /> 水平翻转</label>
+          <label class="check"><input type="checkbox" id="player-act" checked /> 命中停顿 / 震屏</label>
+        </div>
+        <div class="event-marks" id="event-marks"></div>
+      </div>
+      <div class="drawer-info">
+        <div class="detail-badges" id="detail-badges"></div>
+        <p class="detail-desc" id="detail-desc"></p>
+        <div class="detail-section">
+          <h4>标签与用途</h4>
+          <div class="tag-list" id="detail-tags"></div>
+        </div>
+        <div class="detail-section">
+          <h4>所属套件</h4>
+          <div id="detail-pack"></div>
+        </div>
+        <div class="detail-section mcp-example">
+          <h4>在你的 Agent 里这样调用</h4>
+          <p class="hint" id="detail-mcp-hint">把下面的工具调用交给 WorkBuddy、Trae、Qoder、Cursor 或 Claude，即可生成这套资产并落地到你的游戏项目。</p>
+          <pre><code id="detail-mcp-code"></code></pre>
+          <button class="btn small" id="copy-mcp-example" type="button">复制调用示例</button>
+        </div>
+        <div class="detail-section">
+          <h4>基础信息</h4>
+          <div class="meta-grid" id="detail-meta"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_e66e6610d43f",
+  "spec_hash": "ab2b6e54dbc74745a222f93dbc49f5536998a7d4eea2554e1cd9229265a028bf",
+  "cache_key": "b2adeee5addb13934e100858d490c5c043468cfbd787a30bf241dab63d9807e5",
+  "engine_version": "loom-3",
+  "kind": "projectile",
+  "name": "fx_hero_grapple_hook",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 5,
+    "windup_ms": 208.3,
+    "recovery_frames": 17,
+    "recovery_ms": 708.3,
+    "hit_frames": [
+      6
+    ],
+    "hits": [
+      {
+        "frame": 6,
+        "t_ms": 250.0,
+        "freeze_ms": 12,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 50,
+        "y": 34
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 4,
+        "ms": 208.3
+      },
+      {
+        "name": "active",
+        "from_frame": 5,
+        "to_frame": 6,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 7,
+        "to_frame": 23,
+        "ms": 708.3
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_grapple_hook_cast.wav",
+      "event": "release",
+      "frame": 5,
+      "event_time_ms": 208.33,
+      "peak_ms": 3.99,
+      "peak_time_ms": 212.32,
+      "peak_offset_ms": 3.99,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_grapple_hook_impact.wav",
+      "event": "impact",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 2.18,
+      "peak_time_ms": 252.18,
+      "peak_offset_ms": 2.18,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_grapple_hook_tail.wav",
+      "event": "fade_start",
+      "frame": 17,
+      "event_time_ms": 708.33,
+      "peak_ms": 5.94,
+      "peak_time_ms": 714.27,
+      "peak_offset_ms": 5.94,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_grapple_hook.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2852
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_grapple_hook_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_grapple_hook_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_grapple_hook_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 9559
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 155
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 192
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 225
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 232
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 232
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 281
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 496
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 621
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 732
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 855
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 834
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 886
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 830
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 632
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 648
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 591
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 299
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 280
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 287
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 261
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 187
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 187
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 187
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 173
+    },
+    {
+      "rel": "fx_hero_grapple_hook.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11158
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 2545
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 5958
+    }
+  ]
+}

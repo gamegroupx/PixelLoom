@@ -1,0 +1,115 @@
+{
+  "id": "fx_prop_mechanism_off",
+  "name": "机关·关闭",
+  "kind": "art.prop",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "道具",
+    "场景",
+    "机关关闭态",
+    "开关未激活",
+    "探索机关拼接"
+  ],
+  "tags": [
+    "prop",
+    "prop_sign",
+    "art",
+    "factory_v1",
+    "skill:environment",
+    "skill:tutorial",
+    "skill:ui"
+  ],
+  "description": "机关·关闭：art.prop 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "steel_ash",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.prop",
+    "canvas": {
+      "width": 24,
+      "height": 24
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 12,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 12,
+        "y": 20
+      },
+      "base": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "prop"
+    },
+    "engine_hints": {
+      "body": "prop",
+      "skill_tags": [
+        "environment",
+        "tutorial",
+        "ui"
+      ],
+      "use_cases": [
+        "机关关闭态",
+        "开关未激活",
+        "探索机关拼接"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "prop_anchor": "base",
+      "anchor_group": "mechanism",
+      "state": "off",
+      "pair_asset": "fx_prop_mechanism_on"
+    },
+    "layers": [
+      {
+        "id": "base",
+        "atom": {
+          "type": "stencil",
+          "name": "prop_sign",
+          "x": 4,
+          "y": 5
+        }
+      }
+    ]
+  }
+}

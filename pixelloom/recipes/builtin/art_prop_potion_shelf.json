@@ -1,0 +1,92 @@
+{
+  "id": "prop_potion_shelf",
+  "name": "药水架",
+  "kind": "art.prop",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "药水架",
+    "道具",
+    "场景"
+  ],
+  "tags": [
+    "potion",
+    "prop",
+    "art"
+  ],
+  "description": "药水架：24×24 场景道具，底部锚点，适合地图摆放与交互提示。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "gale_jade",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.prop",
+    "canvas": {
+      "width": 24,
+      "height": 24
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 12,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 12,
+        "y": 20
+      },
+      "base": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "prop"
+    },
+    "engine_hints": {
+      "body": "prop"
+    },
+    "layers": [
+      {
+        "id": "base",
+        "atom": {
+          "type": "stencil",
+          "name": "prop_shelf",
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "spark",
+        "atom": {
+          "type": "ornament",
+          "ref": "orn_spark2",
+          "x": 16,
+          "y": 2
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pixelloom": {
+      "command": "python3",
+      "args": ["-m", "pixelloom", "mcp"]
+    }
+  }
+}

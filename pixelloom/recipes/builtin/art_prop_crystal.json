@@ -1,0 +1,127 @@
+{
+  "id": "prop_crystal",
+  "name": "魔力水晶",
+  "kind": "art.prop",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "魔力水晶",
+    "道具",
+    "场景"
+  ],
+  "tags": [
+    "crystal",
+    "prop",
+    "art"
+  ],
+  "description": "魔力水晶：24×24 场景道具，底部锚点，适合地图摆放与交互提示。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.prop",
+    "canvas": {
+      "width": 24,
+      "height": 24
+    },
+    "timing": {
+      "fps": 8,
+      "frames": 4,
+      "loop": true
+    },
+    "pivot": {
+      "x": 12,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 12,
+        "y": 20
+      },
+      "base": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "prop"
+    },
+    "engine_hints": {
+      "body": "prop"
+    },
+    "layers": [
+      {
+        "id": "base",
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_base",
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "glow0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_a",
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "glow1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_b",
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "glow2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_c",
+          "x": 4,
+          "y": 4
+        }
+      },
+      {
+        "id": "glow3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_d",
+          "x": 4,
+          "y": 4
+        }
+      }
+    ]
+  }
+}

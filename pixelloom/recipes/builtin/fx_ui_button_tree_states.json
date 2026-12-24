@@ -1,0 +1,383 @@
+{
+  "id": "fx_ui_button_tree_states",
+  "name": "技能树按钮·四态条",
+  "kind": "art.ui_button",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "按钮四态",
+    "九宫格",
+    "技能树按钮四态",
+    "normal/hover/pressed/disabled 状态条",
+    "可拉伸按钮"
+  ],
+  "tags": [
+    "button",
+    "four_state",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:ui",
+    "skill:feedback",
+    "skill:tutorial"
+  ],
+  "description": "技能树按钮·四态条：art.ui_button 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_button",
+    "canvas": {
+      "width": 32,
+      "height": 16
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 4,
+      "loop": false
+    },
+    "pivot": {
+      "x": 16,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 16,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 7,
+        "top": 5,
+        "right": 7,
+        "bottom": 5
+      },
+      "content_margin": 4,
+      "note": "4-frame state strip: normal / hover / pressed / disabled",
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_button",
+      "skill_tags": [
+        "ui",
+        "feedback",
+        "tutorial"
+      ],
+      "use_cases": [
+        "技能树按钮四态",
+        "normal/hover/pressed/disabled 状态条",
+        "可拉伸按钮"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "nine_slice": true,
+      "nine_slice_margins": {
+        "left": 7,
+        "top": 5,
+        "right": 7,
+        "bottom": 5
+      },
+      "states": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled"
+      ],
+      "state_frames": {
+        "normal": 0,
+        "hover": 1,
+        "pressed": 2,
+        "disabled": 3
+      },
+      "state_strip": true
+    },
+    "layers": [
+      {
+        "id": "normal_bg",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "role": "mid",
+          "stroke": 2,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "normal_gloss",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 4,
+          "x2": 27,
+          "y2": 4,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "normal_rivet_l",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "normal_rivet_r",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 26,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "hover_bg",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "role": "mid",
+          "stroke": 2,
+          "stroke_role": "hot",
+          "fill": true
+        }
+      },
+      {
+        "id": "hover_top",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 3,
+          "x2": 27,
+          "y2": 3,
+          "width": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "hover_gloss",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 4,
+          "x2": 27,
+          "y2": 4,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "hover_rivet_l",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "hot",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "hover_rivet_r",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 26,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "hot",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "pressed_bg",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 3,
+          "w": 28,
+          "h": 10,
+          "role": "edge",
+          "stroke": 2,
+          "stroke_role": "mid",
+          "fill": true
+        }
+      },
+      {
+        "id": "pressed_gloss",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 6,
+          "x2": 26,
+          "y2": 6,
+          "width": 1,
+          "role": "mid"
+        }
+      },
+      {
+        "id": "pressed_rivet_l",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 4,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "role": "mid",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "pressed_rivet_r",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 26,
+          "y": 9,
+          "w": 2,
+          "h": 2,
+          "role": "mid",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "disabled_bg",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "role": "dark",
+          "stroke": 1,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "disabled_gloss",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 4,
+          "x2": 27,
+          "y2": 4,
+          "width": 1,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "disabled_rivet_l",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "disabled_rivet_r",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "rect",
+          "x": 26,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      }
+    ]
+  }
+}

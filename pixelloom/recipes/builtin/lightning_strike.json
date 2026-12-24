@@ -1,0 +1,354 @@
+{
+  "id": "lightning_strike",
+  "name": "落雷劈击",
+  "kind": "lightning",
+  "recipe_version": 1,
+  "intent": [
+    "雷电",
+    "闪电",
+    "劈击",
+    "天雷",
+    "命中"
+  ],
+  "tags": [
+    "lightning",
+    "strike",
+    "thunder",
+    "bolt"
+  ],
+  "description": "自天而降的主雷弧带分叉与细电弧，落点爆出星芒、冲击环、火花与碎石。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "volt_cyan",
+      "intent": "伤害属性/情绪"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "朝向角度（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "bolt_width": "lerp(2, 4, power)",
+    "disp": "round(lerp(8, 16, power) * size)",
+    "star_radius": "round(lerp(10, 20, power) * size)",
+    "ring_radius": "round(lerp(14, 28, power) * size)",
+    "spark_count": "round(lerp(12, 32, power))",
+    "flash_radius": "round(lerp(8, 16, power) * size)",
+    "branch_count": "round(lerp(2, 5, power))",
+    "branch_len": "round(lerp(8, 16, power) * size)",
+    "debris_count": "round(lerp(4, 10, power))"
+  },
+  "template": {
+    "kind": "lightning",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 4
+      },
+      "target": {
+        "x": 32,
+        "y": 36
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "impact",
+        "frame": 2
+      },
+      {
+        "name": "fade_start",
+        "frame": 14
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "bolt",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -32
+          },
+          "to": {
+            "x": 0,
+            "y": 0
+          },
+          "displacement": "${disp}",
+          "branches": "${branch_count}",
+          "branch_length": "${branch_len}",
+          "width": "${bolt_width}",
+          "flicker": 2,
+          "core_role": "core",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "bolt2",
+        "at": "impact",
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            1.0
+          ],
+          [
+            2,
+            0.6
+          ],
+          [
+            8,
+            0.0
+          ]
+        ],
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "lightning",
+          "from": {
+            "x": 0,
+            "y": -28
+          },
+          "to": {
+            "x": 0,
+            "y": -2
+          },
+          "displacement": "${disp}",
+          "branches": 1,
+          "branch_length": "${branch_len}",
+          "width": 1,
+          "flicker": 2,
+          "core_role": "hot",
+          "glow_role": "glow"
+        }
+      },
+      {
+        "id": "flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": "${flash_radius}",
+          "role": "core"
+        }
+      },
+      {
+        "id": "glow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.0
+          ],
+          [
+            2,
+            0.9
+          ],
+          [
+            10,
+            0.0
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${flash_radius}",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": "${star_radius}",
+          "rotation": 22.5,
+          "taper": 0.65,
+          "role": "core"
+        }
+      },
+      {
+        "id": "ring",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_radius}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.55,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "sparks",
+        "at": "impact",
+        "origin": "target",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            60,
+            200
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            5,
+            2
+          ],
+          "life": [
+            5,
+            12
+          ],
+          "gravity": 60,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "debris",
+        "at": "impact",
+        "origin": "target",
+        "duration": 16,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": "${debris_count}",
+          "shape": "px1",
+          "speed": [
+            30,
+            90
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 160,
+          "drag": 1.2,
+          "life": [
+            10,
+            16
+          ],
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 22,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            8,
+            0.35
+          ],
+          [
+            21,
+            0.25
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.6,
+          "role": "hot"
+        }
+      }
+    ],
+    "engine_hints": {
+      "body": "lightning",
+      "hitstop_ms": 60,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3
+    }
+  }
+}

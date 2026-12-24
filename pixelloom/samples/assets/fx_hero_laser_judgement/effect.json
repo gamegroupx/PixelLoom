@@ -1,0 +1,411 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 16,
+      "y": 32
+    },
+    "target": {
+      "x": 52,
+      "y": 32
+    }
+  },
+  "canvas": {
+    "height": 64,
+    "scale": 1,
+    "width": 64
+  },
+  "description": "终焉光束：laser 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 520,
+      "freq_bias": "high",
+      "impact_type": "beam",
+      "loop": false,
+      "sfx_tags": [
+        "laser",
+        "beam",
+        "zap"
+      ]
+    },
+    "body": "beam",
+    "event_frames": {
+      "fade_start": 18,
+      "impact": 6,
+      "release": 6,
+      "windup": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 30,
+    "impact_frame": 6,
+    "local_asset_slot": "",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 3,
+    "skill_tags": [
+      "boss",
+      "combat",
+      "feedback"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "Boss 光束审判",
+      "远程弹道",
+      "技能预警"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "windup"
+    },
+    {
+      "frame": 6,
+      "name": "release"
+    },
+    {
+      "frame": 6,
+      "name": "impact"
+    },
+    {
+      "frame": 18,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1
+  },
+  "kind": "laser",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.7,
+        "pulse": "ease_in_out_sine",
+        "radius": 9,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "charge_halo",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.35
+        ],
+        [
+          3,
+          0.7
+        ],
+        [
+          5,
+          0.9
+        ],
+        [
+          6,
+          0.38
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.95,
+        "pulse": "steady",
+        "radius": 4.5,
+        "role": "core",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 7,
+      "id": "charge_core",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.35
+        ],
+        [
+          3,
+          0.9
+        ],
+        [
+          5,
+          0.55
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "core_role": "core",
+        "flicker": 2,
+        "glow_role": "glow",
+        "length": 40,
+        "origin": {
+          "x": 2,
+          "y": 0
+        },
+        "pulse": "steady",
+        "sweep": 0,
+        "taper": 0.4,
+        "type": "beam",
+        "width": [
+          5,
+          2
+        ]
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "beam_main",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.9,
+        "radius": 7,
+        "role": "core",
+        "shape": "circle",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 3,
+      "id": "muzzle_flash",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 1,
+        "outer_radius": 10,
+        "rays": 6,
+        "role": "core",
+        "rotation": 15,
+        "taper": 0.7,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 5,
+      "id": "muzzle_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "arc": 360,
+        "aspect": 1,
+        "ease": "ease_out_quad",
+        "radius": [
+          2,
+          12
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 8,
+      "id": "origin_ring",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "count": 14,
+        "drag": 1,
+        "gravity": 0,
+        "length": [
+          4,
+          1
+        ],
+        "life": [
+          8,
+          14
+        ],
+        "role": "hot",
+        "speed": [
+          25,
+          48
+        ],
+        "spread": 28,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 14,
+      "id": "beam_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.55,
+        "pulse": "steady",
+        "radius": 8,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 18,
+      "id": "afterglow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.5
+        ],
+        [
+          9,
+          0.4
+        ],
+        [
+          16,
+          0.35
+        ],
+        [
+          17,
+          0.34
+        ]
+      ],
+      "origin": "origin"
+    }
+  ],
+  "name": "fx_hero_laser_judgement",
+  "palette": "neon_magenta",
+  "pivot": {
+    "x": 32,
+    "y": 32
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "远程弹道",
+    "Boss 光束审判",
+    "技能预警",
+    "laser",
+    "beam",
+    "boss",
+    "hero",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:feedback"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 24,
+    "loop": false
+  },
+  "title": "终焉光束",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 17,
+    "recovery_ms": 708.3,
+    "hit_frames": [
+      6
+    ],
+    "hits": [
+      {
+        "frame": 6,
+        "t_ms": 250.0,
+        "freeze_ms": 30,
+        "shake_ms": 80,
+        "shake_px": 3,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 52,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 6,
+        "ms": 41.7
+      },
+      {
+        "name": "recovery",
+        "from_frame": 7,
+        "to_frame": 23,
+        "ms": 708.3
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_laser_judgement"
+}

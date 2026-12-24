@@ -1,0 +1,190 @@
+{
+  "id": "fx_prop_crystal_loop",
+  "name": "奥术水晶",
+  "kind": "art.prop",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "道具",
+    "场景",
+    "水晶矿点",
+    "传送锚点提示",
+    "场景氛围"
+  ],
+  "tags": [
+    "prop",
+    "prop_crystal_base",
+    "art",
+    "factory_v1",
+    "skill:environment",
+    "skill:transition",
+    "skill:status"
+  ],
+  "description": "奥术水晶：art.prop 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.prop",
+    "canvas": {
+      "width": 24,
+      "height": 24
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 4,
+      "loop": true
+    },
+    "pivot": {
+      "x": 12,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 12,
+        "y": 20
+      },
+      "base": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "prop"
+    },
+    "engine_hints": {
+      "body": "prop",
+      "skill_tags": [
+        "environment",
+        "transition",
+        "status"
+      ],
+      "use_cases": [
+        "水晶矿点",
+        "传送锚点提示",
+        "场景氛围"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "prop_anchor": "base"
+    },
+    "layers": [
+      {
+        "id": "base_0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_base",
+          "x": 4,
+          "y": 7
+        }
+      },
+      {
+        "id": "fx_0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_a",
+          "x": 4,
+          "y": 6
+        }
+      },
+      {
+        "id": "base_1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_base",
+          "x": 4,
+          "y": 7
+        }
+      },
+      {
+        "id": "fx_1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_b",
+          "x": 4,
+          "y": 6
+        }
+      },
+      {
+        "id": "base_2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_base",
+          "x": 4,
+          "y": 7
+        }
+      },
+      {
+        "id": "fx_2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_c",
+          "x": 4,
+          "y": 6
+        }
+      },
+      {
+        "id": "base_3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_base",
+          "x": 4,
+          "y": 7
+        }
+      },
+      {
+        "id": "fx_3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "prop_crystal_glow_d",
+          "x": 4,
+          "y": 6
+        }
+      }
+    ]
+  }
+}

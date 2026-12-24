@@ -1,0 +1,408 @@
+{
+  "id": "fx_boss_enrage_roar",
+  "name": "狂暴咆哮·标准",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "Boss 二阶段狂暴",
+    "Boss 狂暴怒吼",
+    "二阶段开场地波",
+    "范围威吓"
+  ],
+  "tags": [
+    "boss",
+    "enrage",
+    "roar",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:status"
+  ],
+  "description": "狂暴咆哮·标准：boss_enrage 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "void_crimson",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(18, 20, power) * min(size, 1.03))",
+    "star_r": "round(lerp(14, 16, power) * min(size, 1.03))",
+    "spark_count": "round(lerp(11, 14, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "boss_enrage",
+      "hitstop_ms": 25,
+      "screen_shake_px": 5,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "boss",
+        "combat",
+        "status"
+      ],
+      "use_cases": [
+        "Boss 狂暴怒吼",
+        "二阶段开场地波",
+        "范围威吓"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "boss_enrage",
+        "freq_bias": "low",
+        "duration_ms": 680,
+        "loop": false,
+        "sfx_tags": [
+          "boss",
+          "enrage",
+          "roar"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 4
+      },
+      {
+        "name": "impact",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 14
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_halo",
+        "at": 0,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 12,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.6
+          ],
+          [
+            4,
+            0.95
+          ],
+          [
+            5,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "pre_core",
+        "at": 1,
+        "origin": "origin",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            2,
+            0.9
+          ],
+          [
+            4,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "roar_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.95,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "inner_ring",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            14
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.95,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "roar_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": "${star_r}",
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "rage_burst",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 14,
+          "speed": [
+            18,
+            34
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 20,
+          "drag": 1.0,
+          "life": [
+            6,
+            10
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "rage_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            18,
+            32
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 20,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "smoke_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": -2,
+          "drag": 1.3,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 15,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            6,
+            0.33
+          ],
+          [
+            13,
+            0.24
+          ],
+          [
+            14,
+            0.18
+          ]
+        ]
+      }
+    ]
+  }
+}

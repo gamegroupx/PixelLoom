@@ -1,0 +1,246 @@
+{
+  "id": "fx_status_lifesteal_loop",
+  "name": "吸血循环·持续",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "吸血持续循环",
+    "吸血持续",
+    "生命汲取循环",
+    "吸血状态提示"
+  ],
+  "tags": [
+    "status",
+    "lifesteal",
+    "loop",
+    "factory_v1",
+    "skill:status",
+    "skill:combat",
+    "skill:weather",
+    "skill:feedback"
+  ],
+  "description": "吸血循环·持续：status_lifesteal_loop 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "void_crimson",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.55,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24,
+      "loop": true
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "status_lifesteal_loop",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "combat",
+        "weather",
+        "feedback"
+      ],
+      "use_cases": [
+        "吸血持续",
+        "生命汲取循环",
+        "吸血状态提示"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "audio_hints": {
+        "impact_type": "status_lifesteal_loop",
+        "freq_bias": "low_mid",
+        "duration_ms": 1200,
+        "loop": true,
+        "sfx_tags": [
+          "status",
+          "lifesteal",
+          "loop"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "sustain",
+        "frame": 12
+      },
+      {
+        "name": "fade_start",
+        "frame": 21
+      }
+    ],
+    "layers": [
+      {
+        "id": "aura_outer",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 15,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "pulse",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "aura_inner",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.52,
+          "pulse": "pulse",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "aura_core",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "pulse",
+          "role": "core"
+        }
+      },
+      {
+        "id": "drain_motes",
+        "at": 2,
+        "origin": "target",
+        "duration": 20,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -3,
+          "drag": 1.3,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "blood_ring",
+        "at": 3,
+        "origin": "target",
+        "duration": 19,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            10,
+            20
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 0,
+          "drag": 1.2,
+          "life": [
+            9,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

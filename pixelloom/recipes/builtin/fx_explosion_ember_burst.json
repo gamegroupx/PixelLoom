@@ -1,0 +1,349 @@
+{
+  "id": "fx_explosion_ember_burst",
+  "name": "余烬爆裂·标准",
+  "kind": "explosion",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "范围爆炸",
+    "近战范围爆炸",
+    "训练假人反馈",
+    "场景破坏"
+  ],
+  "tags": [
+    "explosion",
+    "fire",
+    "burst",
+    "factory_v1",
+    "skill:combat",
+    "skill:feedback",
+    "skill:tutorial"
+  ],
+  "description": "余烬爆裂·标准：explosion 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "fire_ember",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.55,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "flash_r": "round(lerp(8, 11, power) * min(size, 1.1))",
+    "ring_r": "round(lerp(17, 22, power) * min(size, 1.05))",
+    "particle_count": "round(lerp(14, 20, power))",
+    "debris_count": "round(lerp(4, 7, power))"
+  },
+  "template": {
+    "kind": "explosion",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "explosion",
+      "hitstop_ms": 30,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "combat",
+        "feedback",
+        "tutorial"
+      ],
+      "use_cases": [
+        "近战范围爆炸",
+        "训练假人反馈",
+        "场景破坏"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "explosion",
+        "freq_bias": "low",
+        "duration_ms": 600,
+        "loop": false,
+        "sfx_tags": [
+          "explosion",
+          "boom",
+          "impact"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 3
+      },
+      {
+        "name": "impact",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 13
+      }
+    ],
+    "layers": [
+      {
+        "id": "windup_glow",
+        "at": 0,
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.25
+          ],
+          [
+            3,
+            0.6
+          ],
+          [
+            5,
+            0.35
+          ]
+        ]
+      },
+      {
+        "id": "core_flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${flash_r}",
+          "intensity": 0.9,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "ring",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.85,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "ring_inner",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.95,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 16,
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "burst",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${particle_count}",
+          "speed": [
+            25,
+            55
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 0,
+          "drag": 1.2,
+          "life": [
+            6,
+            10
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "streak",
+          "role": "hot",
+          "spark_role": "spark"
+        },
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "debris",
+        "at": "impact",
+        "origin": "target",
+        "duration": 14,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": "${debris_count}",
+          "shape": "px2",
+          "speed": [
+            15,
+            35
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 80,
+          "drag": 1.2,
+          "life": [
+            8,
+            12
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "smoke",
+        "at": {
+          "cue": "fade_start",
+          "offset": -2
+        },
+        "origin": "target",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 5,
+          "shape": "px3",
+          "speed": [
+            6,
+            16
+          ],
+          "angle": -90,
+          "spread": 140,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            6,
+            9
+          ],
+          "spin": false,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      }
+    ]
+  }
+}

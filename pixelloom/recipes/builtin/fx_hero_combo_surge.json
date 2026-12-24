@@ -1,0 +1,386 @@
+{
+  "id": "fx_hero_combo_surge",
+  "name": "连击狂潮",
+  "kind": "ui",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "连击计数",
+    "连击爆发反馈",
+    "战斗节奏提示"
+  ],
+  "tags": [
+    "combo",
+    "surge",
+    "counter",
+    "hero",
+    "factory_v1",
+    "skill:ui",
+    "skill:feedback",
+    "skill:combat"
+  ],
+  "description": "连击狂潮：combo 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_ui_neutral",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ui",
+    "canvas": {
+      "width": 72,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 36,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 36,
+        "y": 24
+      },
+      "plate": {
+        "x": 36,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "ui_combo",
+      "hitstop_ms": 20,
+      "screen_shake_px": 2,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "ui",
+        "feedback",
+        "combat"
+      ],
+      "use_cases": [
+        "连击爆发反馈",
+        "连击计数",
+        "战斗节奏提示"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "ui_tick",
+        "freq_bias": "mid",
+        "duration_ms": 190,
+        "loop": false,
+        "sfx_tags": [
+          "combo",
+          "tick",
+          "counter"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "tick",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "impact",
+        "frame": 3
+      },
+      {
+        "name": "fade_start",
+        "frame": 11
+      }
+    ],
+    "layers": [
+      {
+        "id": "plate_glow",
+        "at": "tick",
+        "origin": "plate",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 16,
+          "falloff": "quad",
+          "intensity": 0.8,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.85
+          ],
+          [
+            2,
+            0.65
+          ],
+          [
+            3,
+            0.25
+          ]
+        ],
+        "part": "plate"
+      },
+      {
+        "id": "plate",
+        "at": "impact",
+        "origin": "plate",
+        "duration": 17,
+        "blend": "normal",
+        "atom": {
+          "type": "flash",
+          "shape": "rect",
+          "radius": 23,
+          "intensity": 0.85,
+          "role": "outline",
+          "ease": "ease_out_quad"
+        },
+        "part": "plate"
+      },
+      {
+        "id": "plate_hold",
+        "at": "impact",
+        "origin": "plate",
+        "duration": 17,
+        "blend": "normal",
+        "atom": {
+          "type": "glow",
+          "radius": 15,
+          "falloff": "quad",
+          "intensity": 0.8,
+          "pulse": "steady",
+          "role": "outline"
+        },
+        "opacity": [
+          [
+            0,
+            0.5
+          ],
+          [
+            5,
+            0.46
+          ],
+          [
+            12,
+            0.38
+          ],
+          [
+            16,
+            0.34
+          ]
+        ],
+        "part": "plate"
+      },
+      {
+        "id": "plate_ring",
+        "at": "impact",
+        "origin": "plate",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            6,
+            18
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.6,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        },
+        "part": "plate"
+      },
+      {
+        "id": "flash_burst",
+        "at": "release",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 18,
+          "intensity": 0.9,
+          "role": "hot",
+          "ease": "ease_out_quad"
+        },
+        "part": "plate"
+      },
+      {
+        "id": "impact_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 17,
+          "rotation": 0,
+          "taper": 0.65,
+          "role": "hot"
+        },
+        "part": "plate"
+      },
+      {
+        "id": "combo_sparks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 14,
+          "speed": [
+            20,
+            40
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            3,
+            7
+          ],
+          "gravity": 30,
+          "role": "spark"
+        },
+        "part": "plate"
+      },
+      {
+        "id": "surge_afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 17,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 12,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            6,
+            0.38
+          ],
+          [
+            14,
+            0.34
+          ],
+          [
+            16,
+            0.34
+          ]
+        ],
+        "part": "plate"
+      },
+      {
+        "id": "digits",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 17,
+        "blend": "normal",
+        "atom": {
+          "type": "combo_number",
+          "value": 25,
+          "pixel_size": 2,
+          "scale_from": 1.5,
+          "scale_to": 1.0,
+          "pop_frames": 4,
+          "tracking": 1,
+          "jitter": 1.5,
+          "role": "core",
+          "shadow_role": "outline"
+        },
+        "part": "digits"
+      }
+    ],
+    "export": {
+      "parts": [
+        {
+          "name": "plate",
+          "layers": [
+            "plate_glow",
+            "plate",
+            "plate_hold",
+            "plate_ring",
+            "flash_burst",
+            "impact_star",
+            "combo_sparks",
+            "surge_afterglow"
+          ]
+        },
+        {
+          "name": "digits",
+          "layers": [
+            "digits"
+          ]
+        }
+      ]
+    }
+  }
+}

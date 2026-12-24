@@ -1,0 +1,787 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "1",
+      "frame": {
+        "x": 16,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "2",
+      "frame": {
+        "x": 32,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "3",
+      "frame": {
+        "x": 48,
+        "y": 0,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "4",
+      "frame": {
+        "x": 0,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "5",
+      "frame": {
+        "x": 16,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "6",
+      "frame": {
+        "x": 32,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "7",
+      "frame": {
+        "x": 48,
+        "y": 16,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "8",
+      "frame": {
+        "x": 0,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "9",
+      "frame": {
+        "x": 16,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "10",
+      "frame": {
+        "x": 32,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "11",
+      "frame": {
+        "x": 48,
+        "y": 32,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "12",
+      "frame": {
+        "x": 0,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "13",
+      "frame": {
+        "x": 16,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "14",
+      "frame": {
+        "x": 32,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    },
+    {
+      "filename": "15",
+      "frame": {
+        "x": 48,
+        "y": 48,
+        "w": 16,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 64,
+      "h": 64
+    },
+    "scale": 1,
+    "frameTags": [],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "28a6a59d79e39c9ec2534be3572257b2df8fa096ed54841ca1db33888c6ade49",
+      "cache_key": "9728da7eb66af9dcaddfebde3e59d563678665fda967d2bef3a760372d81cbde",
+      "asset_id": "fx_ba87469d6774",
+      "kind": "art.tileset",
+      "domain": "art",
+      "fps": 24.0,
+      "frame_count": 16,
+      "loop": false,
+      "canvas": {
+        "width": 16,
+        "height": 16
+      },
+      "pivot": {
+        "x": 8,
+        "y": 8
+      },
+      "anchors": {
+        "origin": {
+          "x": 8,
+          "y": 8
+        }
+      },
+      "palette": {
+        "id": "steel_ash",
+        "version": 1,
+        "ramp": [
+          "#f4f7fb",
+          "#dfe8f2",
+          "#9fb1c7",
+          "#61758f",
+          "#2f3c4e"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#f4f7fb",
+          "hot": "#dfe8f2",
+          "mid": "#9fb1c7",
+          "edge": "#61758f",
+          "dark": "#2f3c4e",
+          "glow": "#c5d6ea",
+          "smoke": "#474e58",
+          "spark": "#f4f7fb",
+          "outline": "#141a22"
+        }
+      },
+      "events": [],
+      "columns": 4,
+      "frame_size": {
+        "w": 16,
+        "h": 16
+      },
+      "source": "generated",
+      "art": {
+        "kind": "art.tileset",
+        "canvas": {
+          "width": 16,
+          "height": 16
+        },
+        "frames": 16,
+        "frame_size": {
+          "w": 16,
+          "h": 16
+        },
+        "colors": 4,
+        "palette_id": "steel_ash",
+        "outline": "outer1",
+        "outline_role": "outline",
+        "outline_pixels": 2,
+        "alpha": "crisp",
+        "shade": false,
+        "post": {
+          "outline": "outer1",
+          "shade": false
+        },
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "quality": "final",
+        "usage": "tileset",
+        "tile": {
+          "size": 16,
+          "columns": 4,
+          "rows": 4,
+          "frames": 16,
+          "tileable": true,
+          "layout": "4x4"
+        },
+        "autotile": {
+          "scheme": "bitmask4",
+          "bits": [
+            "N",
+            "E",
+            "S",
+            "W"
+          ],
+          "bit_order": "LSB",
+          "interior_mask": 15
+        },
+        "tiles": [
+          {
+            "index": 0,
+            "mask": 0,
+            "neighbors": {
+              "N": false,
+              "E": false,
+              "S": false,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 1,
+            "mask": 1,
+            "neighbors": {
+              "N": true,
+              "E": false,
+              "S": false,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 2,
+            "mask": 2,
+            "neighbors": {
+              "N": false,
+              "E": true,
+              "S": false,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 3,
+            "mask": 3,
+            "neighbors": {
+              "N": true,
+              "E": true,
+              "S": false,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 4,
+            "mask": 4,
+            "neighbors": {
+              "N": false,
+              "E": false,
+              "S": true,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 5,
+            "mask": 5,
+            "neighbors": {
+              "N": true,
+              "E": false,
+              "S": true,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 6,
+            "mask": 6,
+            "neighbors": {
+              "N": false,
+              "E": true,
+              "S": true,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 7,
+            "mask": 7,
+            "neighbors": {
+              "N": true,
+              "E": true,
+              "S": true,
+              "W": false
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 8,
+            "mask": 8,
+            "neighbors": {
+              "N": false,
+              "E": false,
+              "S": false,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 9,
+            "mask": 9,
+            "neighbors": {
+              "N": true,
+              "E": false,
+              "S": false,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 10,
+            "mask": 10,
+            "neighbors": {
+              "N": false,
+              "E": true,
+              "S": false,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 11,
+            "mask": 11,
+            "neighbors": {
+              "N": true,
+              "E": true,
+              "S": false,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 12,
+            "mask": 12,
+            "neighbors": {
+              "N": false,
+              "E": false,
+              "S": true,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 13,
+            "mask": 13,
+            "neighbors": {
+              "N": true,
+              "E": false,
+              "S": true,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 14,
+            "mask": 14,
+            "neighbors": {
+              "N": false,
+              "E": true,
+              "S": true,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": null
+          },
+          {
+            "index": 15,
+            "mask": 15,
+            "neighbors": {
+              "N": true,
+              "E": true,
+              "S": true,
+              "W": true
+            },
+            "solid": true,
+            "seam_ratio": 0.0
+          }
+        ],
+        "columns": 4,
+        "godot": {
+          "usage": "tile_set",
+          "texture_filter": "nearest",
+          "image": "tileset.png",
+          "tile_size": 16,
+          "columns": 4,
+          "rows": 4,
+          "layout": "4x4",
+          "autotile": {
+            "scheme": "bitmask4",
+            "bits": [
+              "N",
+              "E",
+              "S",
+              "W"
+            ],
+            "bit_order": "LSB",
+            "interior_mask": 15
+          },
+          "tiles": [
+            {
+              "index": 0,
+              "mask": 0,
+              "neighbors": {
+                "N": false,
+                "E": false,
+                "S": false,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 1,
+              "mask": 1,
+              "neighbors": {
+                "N": true,
+                "E": false,
+                "S": false,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 2,
+              "mask": 2,
+              "neighbors": {
+                "N": false,
+                "E": true,
+                "S": false,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 3,
+              "mask": 3,
+              "neighbors": {
+                "N": true,
+                "E": true,
+                "S": false,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 4,
+              "mask": 4,
+              "neighbors": {
+                "N": false,
+                "E": false,
+                "S": true,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 5,
+              "mask": 5,
+              "neighbors": {
+                "N": true,
+                "E": false,
+                "S": true,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 6,
+              "mask": 6,
+              "neighbors": {
+                "N": false,
+                "E": true,
+                "S": true,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 7,
+              "mask": 7,
+              "neighbors": {
+                "N": true,
+                "E": true,
+                "S": true,
+                "W": false
+              },
+              "solid": true
+            },
+            {
+              "index": 8,
+              "mask": 8,
+              "neighbors": {
+                "N": false,
+                "E": false,
+                "S": false,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 9,
+              "mask": 9,
+              "neighbors": {
+                "N": true,
+                "E": false,
+                "S": false,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 10,
+              "mask": 10,
+              "neighbors": {
+                "N": false,
+                "E": true,
+                "S": false,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 11,
+              "mask": 11,
+              "neighbors": {
+                "N": true,
+                "E": true,
+                "S": false,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 12,
+              "mask": 12,
+              "neighbors": {
+                "N": false,
+                "E": false,
+                "S": true,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 13,
+              "mask": 13,
+              "neighbors": {
+                "N": true,
+                "E": false,
+                "S": true,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 14,
+              "mask": 14,
+              "neighbors": {
+                "N": false,
+                "E": true,
+                "S": true,
+                "W": true
+              },
+              "solid": true
+            },
+            {
+              "index": 15,
+              "mask": 15,
+              "neighbors": {
+                "N": true,
+                "E": true,
+                "S": true,
+                "W": true
+              },
+              "solid": true
+            }
+          ],
+          "pivot": [
+            8,
+            8
+          ]
+        }
+      },
+      "style_id": "dark_fantasy_16",
+      "style_hash": "s_c39611ce322c",
+      "logical_id": "factory_v1/art/fx_tile_cobble_dungeon",
+      "project_id": "",
+      "engine_hints": {
+        "texture_filter": "nearest",
+        "pixel_scale": 4,
+        "play_mode": "once"
+      },
+      "license": "system",
+      "license_id": "loom-art-original",
+      "license_file": "LICENSE.txt",
+      "style": {
+        "id": "dark_fantasy_16",
+        "name": "暗黑奇幻 16",
+        "version": 1,
+        "hash": "s_c39611ce322c",
+        "base_unit": 16,
+        "pixel_scale": 4,
+        "master_palette": "steel_ash",
+        "reference_resolution": {
+          "width": 640,
+          "height": 360
+        },
+        "palette_family": {
+          "ui": [
+            "pal_ui_neutral",
+            "steel_ash",
+            "holy_gold"
+          ],
+          "fire": [
+            "fire_ember",
+            "void_crimson",
+            "pal_hit_danger_red"
+          ],
+          "ice": [
+            "frost_azure"
+          ],
+          "lightning": [
+            "volt_cyan"
+          ],
+          "magic": [
+            "arcane_violet",
+            "toxic_lime",
+            "neon_magenta"
+          ],
+          "nature": [
+            "gale_jade"
+          ]
+        },
+        "outline": "outer1",
+        "max_colors_per_asset": 12,
+        "sizes": {
+          "icon": [
+            16,
+            24
+          ],
+          "prop": [
+            16,
+            24
+          ],
+          "tile": [
+            16
+          ],
+          "ui": [
+            16,
+            24,
+            32,
+            48,
+            64
+          ]
+        }
+      },
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "none (procedural sprite; no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "id": "fx_ui_panel_inventory",
+  "name": "背包面板",
+  "kind": "art.ui_panel",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "面板",
+    "九宫格",
+    "背包面板",
+    "物品栏九宫格背景",
+    "背包界面"
+  ],
+  "tags": [
+    "panel",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:ui",
+    "skill:tutorial",
+    "skill:feedback"
+  ],
+  "description": "背包面板：art.ui_panel 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "gale_jade",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_panel",
+    "canvas": {
+      "width": 48,
+      "height": 48
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 24,
+      "y": 24
+    },
+    "anchors": {
+      "origin": {
+        "x": 24,
+        "y": 24
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 12,
+        "top": 12,
+        "right": 12,
+        "bottom": 12
+      },
+      "content_margin": 6,
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_panel",
+      "skill_tags": [
+        "ui",
+        "tutorial",
+        "feedback"
+      ],
+      "use_cases": [
+        "背包面板",
+        "物品栏九宫格背景",
+        "背包界面"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "nine_slice": true
+    },
+    "layers": [
+      {
+        "id": "bg",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 44,
+          "h": 44,
+          "role": "mid",
+          "stroke": 3,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "inner",
+        "atom": {
+          "type": "rect",
+          "x": 7,
+          "y": 7,
+          "w": 34,
+          "h": 34,
+          "role": "dark",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "pattern",
+        "atom": {
+          "type": "pattern_fill",
+          "x": 7,
+          "y": 7,
+          "w": 34,
+          "h": 34,
+          "pattern": "dots",
+          "role_light": "edge",
+          "role_mid": "dark",
+          "role_dark": "dark",
+          "scale": 2,
+          "tileable": true
+        }
+      },
+      {
+        "id": "corner",
+        "atom": {
+          "type": "ornament",
+          "ref": "orn_diamond",
+          "x": 2,
+          "y": 2,
+          "w": 44,
+          "h": 44,
+          "corners": true
+        }
+      }
+    ]
+  }
+}

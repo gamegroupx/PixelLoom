@@ -1,0 +1,92 @@
+{
+  "id": "icon_heart",
+  "name": "生命之心",
+  "kind": "art.icon",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "生命",
+    "状态"
+  ],
+  "tags": [
+    "heart",
+    "health",
+    "icon",
+    "art"
+  ],
+  "description": "生命之心：16/24px 原生图标配方，使用 Stencil 部件「icon_heart」。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "void_crimson",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "size": {
+      "type": "integer",
+      "default": 16,
+      "min": 16,
+      "max": 24,
+      "intent": "图标尺寸 16/24"
+    }
+  },
+  "derived": {
+    "center": "round(size / 2)",
+    "ox": "round((size - 12) / 2)",
+    "oy": "round((size - 12) / 2)"
+  },
+  "template": {
+    "domain": "art",
+    "kind": "art.icon",
+    "canvas": {
+      "width": "${size}",
+      "height": "${size}"
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": "${center}",
+      "y": "${center}"
+    },
+    "anchors": {
+      "origin": {
+        "x": "${center}",
+        "y": "${center}"
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "icon",
+      "content_margin": 2
+    },
+    "engine_hints": {
+      "body": "icon"
+    },
+    "layers": [
+      {
+        "id": "glyph",
+        "origin": "pivot",
+        "atom": {
+          "type": "stencil",
+          "name": "icon_heart",
+          "x": "${ox}",
+          "y": "${oy}"
+        }
+      }
+    ]
+  }
+}

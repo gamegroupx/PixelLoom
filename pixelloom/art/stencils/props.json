@@ -1,0 +1,755 @@
+{
+  "pack_id": "props",
+  "license": "original",
+  "stencils": [
+    {
+      "id": "prop_torch_base",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "torch",
+        "base"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "......OO........",
+        ".....OMMO.......",
+        ".....OMMO.......",
+        ".....OMMO.......",
+        ".....OMMO.......",
+        ".....OHHO.......",
+        ".....OOOO.......",
+        "....OOHHOO......",
+        "...OHHMMHHO.....",
+        "...OHMOOMHO.....",
+        "...OHMOOMHO.....",
+        "...OOMMMMOO.....",
+        "....OOOOOO......",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_flame_a",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "torch",
+        "flame"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        ".......OO.......",
+        "......OHHO......",
+        ".....OHCHO......",
+        "....OHHCHO......",
+        "....OHHCHMO.....",
+        "...OHMHCHMO.....",
+        "...OHHCHHMO.....",
+        "...OMMHHMEEO....",
+        "....OMMMEEO.....",
+        ".....OOEEO......",
+        "......OOO.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_flame_b",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "torch",
+        "flame"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        ".......OO.......",
+        ".......OHO......",
+        "......OHHO......",
+        ".....OHCHO......",
+        ".....OHHCHO.....",
+        "....OHHCHMO.....",
+        "....OMHCHMO.....",
+        "....OMMHHEO.....",
+        ".....OMMEEO.....",
+        "......OEEO......",
+        ".......OO.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_flame_c",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "torch",
+        "flame"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "......OO........",
+        ".....OHHO.......",
+        "....OHHCHO......",
+        "...OHHHCHO......",
+        "...OHMHCHMO.....",
+        "..OHHHCHHMO.....",
+        "..OHHMHHMMEO....",
+        "...OMMHMMEEO....",
+        "....OOMMEEO.....",
+        "......OOEO......",
+        ".......OO.......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_flame_d",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "torch",
+        "flame"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        ".......OO.......",
+        "......OHHO......",
+        ".....OHHHO......",
+        ".....OHCHMO.....",
+        "....OHHCHMO.....",
+        "....OMHCMMO.....",
+        "....OMMHMEEO....",
+        ".....OOMMEEO....",
+        ".......OOEO.....",
+        "........OO......",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_crystal_base",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "crystal",
+        "base"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        ".......OO.......",
+        "......OHHO......",
+        ".....OHMMHO.....",
+        "....OHHMMMEO....",
+        "....OHHMMEEO....",
+        "...OHHMMMEEO....",
+        "...OHMMMEEEO....",
+        "...OMMMEEEEO....",
+        "..OOMMMEEEEO....",
+        "..OEEEEEEEOO....",
+        "...OOOOOOOO.....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_crystal_glow_a",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "crystal",
+        "glow"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        ".....S..........",
+        "......OO........",
+        ".....OHHO.......",
+        "....OHMMHO..S...",
+        "...OHHMMMEO.....",
+        "...OHHMMEEO.....",
+        "..OHHMMMEEO.....",
+        "..OHMMMEEEO..S..",
+        "..OMMMEEEEO.....",
+        ".OEEEEEEEOO.....",
+        "..OOOOOOOO......",
+        ".......S........",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_crystal_glow_b",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "crystal",
+        "glow"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "..S...OO........",
+        ".....OHHO..S....",
+        "....OHMMHO......",
+        "...OHHMMMEO.....",
+        "...OHHMMEEO...S.",
+        "..OHHMMMEEO.....",
+        "..OHMMMEEEO.....",
+        "..OMMMEEEEO.....",
+        ".OEEEEEEEOO.....",
+        "..OOOOOOOO......",
+        "................",
+        "....S...........",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_crystal_glow_c",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "crystal",
+        "glow"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        ".......S........",
+        "......OO........",
+        ".....OHHO.......",
+        "....OHMMHO......",
+        "...OHHMMMEO.S...",
+        "...OHHMMEEO.....",
+        "..OHHMMMEEO.....",
+        "..OHMMMEEEO.....",
+        "..OMMMEEEEO..S..",
+        ".OEEEEEEEOO.....",
+        "..OOOOOOOO......",
+        "................",
+        "......S.........",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_crystal_glow_d",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "crystal",
+        "glow"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "......OO........",
+        "..S..OHHO.......",
+        "....OHMMHO......",
+        "...OHHMMMEO.....",
+        "...OHHMMEEO.....",
+        "..OHHMMMEEO..S..",
+        "..OHMMMEEEO.....",
+        "..OMMMEEEEO.....",
+        ".OEEEEEEEOO.....",
+        "..OOOOOOOO......",
+        "....S...........",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_barrel",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "barrel"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "...OOOOOOOOOO...",
+        "..OHHHHHHHHHHO..",
+        "..OHMOMMMMMOHO..",
+        "..OHMOOOOOOOHO..",
+        "..OOMMMHHMMOO...",
+        "..OHMOMMMMMOHO..",
+        "..OHMOOOOOOOHO..",
+        "..OHMOMMMMMOHO..",
+        "..OOMMMHHMMOO...",
+        "..OHMOMMMMMOHO..",
+        "..OHMOOOOOOOHO..",
+        "..OHMMMMMMMMHO..",
+        "...OOOOOOOOOO...",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_chest",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "chest",
+        "loot"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "..OOOOOOOOOOOO..",
+        ".OHHHHHHHHHHHHO.",
+        ".OHMMMMMMMMMMHO.",
+        ".OOHMOOOOOOMHOO.",
+        ".OOHMOMMMMMOOHO.",
+        ".OOHMOMMMMMOOHO.",
+        ".OOHMOOOOOOOHO..",
+        ".OOHMMMMMMMMHO..",
+        ".OOHMOOOOOOMHO..",
+        ".OOHMMMMMMMMHO..",
+        ".OOOOOOOOOOOOOO.",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_sign",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "sign"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "....OOOOOOO.....",
+        "...OHHHHHHHO....",
+        "...OHMMMMMHO....",
+        "...OHMOMOMHO....",
+        "...OHMMMMMHO....",
+        "...OHMMOMMHO....",
+        "...OHMMMMMHO....",
+        "...OHHHHHHHO....",
+        "....OOOOOOO.....",
+        "......OMO.......",
+        "......OMO.......",
+        "......OMO.......",
+        "......OOO.......",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_rock",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "rock"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "................",
+        ".....OOOOOO.....",
+        "...OOHHHMMOO....",
+        "..OHHMMMMMMEO...",
+        "..OHMMMMMMEEO...",
+        ".OHMMMMMMEEEO...",
+        ".OHMMMMMEEEEO...",
+        ".OMMMMMEEEEEO...",
+        ".OOMMEEEEEEOO...",
+        "..OOOOOOOOO.....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_coin_pile",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "loot"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "................",
+        "......OOOO......",
+        ".....OHMMHO.....",
+        "....OHMOOMHO....",
+        "...OOHMOOMHOO...",
+        "..OHMHOOHMHO....",
+        "..OMHO..OHMO....",
+        "..OOHO..OHOO....",
+        "...OO....OO.....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_shelf",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "potion"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "....OOOOOOOO....",
+        "....OMMMMMMO....",
+        "....OOHMOOHO....",
+        "....OOOMMOOO....",
+        "....OMMMMMMO....",
+        "....OOMMMMOO....",
+        "....OOMHHMOO....",
+        "....OOOOOOOO....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_door",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "door"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        ".....OOOOOO.....",
+        "....OHHHHHHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOMMOHO....",
+        "....OHOOMOHO....",
+        "....OOOOOOOO....",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "prop_spikes",
+      "category": "prop",
+      "tags": [
+        "prop",
+        "trap"
+      ],
+      "size": {
+        "w": 16,
+        "h": 16
+      },
+      "grid": [
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "....O...O...O...",
+        "...OEO.OEO.OEO..",
+        "...OHO.OHO.OHO..",
+        "...OHO.OHO.OHO..",
+        "...OHO.OHO.OHO..",
+        "...OHO.OHO.OHO..",
+        "...OMO.OMO.OMO..",
+        "...OOO.OOO.OOO..",
+        "................",
+        "................",
+        "................"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    }
+  ]
+}

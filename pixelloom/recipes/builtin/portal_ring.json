@@ -1,0 +1,286 @@
+{
+  "id": "portal_ring",
+  "name": "奥术传送门",
+  "kind": "ambient",
+  "recipe_version": 1,
+  "intent": [
+    "传送",
+    "传送门",
+    "奥术",
+    "法阵",
+    "召唤",
+    "开启"
+  ],
+  "tags": [
+    "portal",
+    "arcane",
+    "summon",
+    "ring",
+    "ambient"
+  ],
+  "description": "奥术传送门开启：法阵双层光环扩散、核心明暗呼吸并伴随上升奥术微粒，适合传送/召唤/进出场。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "奥术/神秘色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180
+    },
+    "power": {
+      "type": "number",
+      "default": 0.65,
+      "min": 0,
+      "max": 1
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {
+    "ring_r": "round(lerp(15, 22, power) * size)",
+    "core_r": "round(lerp(6, 9, power) * size)",
+    "wisp_count": "round(lerp(5, 9, power))",
+    "star_count": "round(lerp(3, 5, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_impact_frame",
+      "trait_sustain"
+    ],
+    "engine_hints": {
+      "body": "portal",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "impact",
+        "frame": 3
+      },
+      {
+        "name": "fade_start",
+        "frame": 14
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "outer_ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            6,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            2
+          ],
+          "aspect": 1.0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "inner_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            12
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "core",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 21,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            6,
+            0.7
+          ],
+          [
+            12,
+            0.5
+          ],
+          [
+            20,
+            0.3
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${core_r}",
+          "falloff": "quad",
+          "intensity": 0.65,
+          "pulse": "ease_in_out_sine",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "rune_stars",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": "${star_count}",
+          "radius": [
+            6,
+            11
+          ],
+          "size": 1,
+          "spin": 18,
+          "squash": 0.5,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "wisps",
+        "at": "release",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${wisp_count}",
+          "speed": [
+            8,
+            22
+          ],
+          "angle": -90,
+          "spread": 140,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            12,
+            16
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 22,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.4
+          ],
+          [
+            8,
+            0.55
+          ],
+          [
+            14,
+            0.35
+          ],
+          [
+            21,
+            0.28
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      }
+    ]
+  }
+}

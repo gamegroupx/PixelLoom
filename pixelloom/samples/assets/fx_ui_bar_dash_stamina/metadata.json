@@ -1,0 +1,233 @@
+{
+  "frames": [
+    {
+      "filename": "0",
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 48,
+        "h": 16
+      },
+      "duration": 42,
+      "trimmed": false
+    }
+  ],
+  "meta": {
+    "app": "pixelloom",
+    "version": "0.2.0",
+    "image": "spritesheet.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 48,
+      "h": 16
+    },
+    "scale": 1,
+    "frameTags": [],
+    "pixelloom": {
+      "spec_version": 1,
+      "engine_version": "loom-3",
+      "spec_hash": "a3888660f5f729261789e3e0b9105a0fe940b1df2b74f5048d920a0bb13a1bd5",
+      "cache_key": "50e4980964f10879f463c2fd34050544bf95cc3e7e941566b5e703fa8c25704a",
+      "asset_id": "fx_2b6cb1fcc0dd",
+      "kind": "art.ui_bar",
+      "domain": "art",
+      "fps": 24.0,
+      "frame_count": 1,
+      "loop": false,
+      "canvas": {
+        "width": 48,
+        "height": 16
+      },
+      "pivot": {
+        "x": 24,
+        "y": 8
+      },
+      "anchors": {
+        "origin": {
+          "x": 24,
+          "y": 8
+        }
+      },
+      "palette": {
+        "id": "gale_jade",
+        "version": 1,
+        "ramp": [
+          "#f4ffe6",
+          "#c8ffb0",
+          "#5fe08a",
+          "#1f9e6e",
+          "#0d4a3c"
+        ],
+        "ramp_roles": [
+          "core",
+          "hot",
+          "mid",
+          "edge",
+          "dark"
+        ],
+        "roles": {
+          "core": "#f4ffe6",
+          "hot": "#c8ffb0",
+          "mid": "#5fe08a",
+          "edge": "#1f9e6e",
+          "dark": "#0d4a3c",
+          "glow": "#6cf0a8",
+          "smoke": "#2a3f38",
+          "spark": "#eaffd0",
+          "outline": "#06231d"
+        }
+      },
+      "events": [],
+      "columns": 1,
+      "frame_size": {
+        "w": 48,
+        "h": 16
+      },
+      "source": "generated",
+      "art": {
+        "kind": "art.ui_bar",
+        "canvas": {
+          "width": 48,
+          "height": 16
+        },
+        "frames": 1,
+        "frame_size": {
+          "w": 48,
+          "h": 16
+        },
+        "colors": 5,
+        "palette_id": "gale_jade",
+        "outline": "outer1",
+        "outline_role": "outline",
+        "outline_pixels": 100,
+        "alpha": "crisp",
+        "shade": false,
+        "post": {
+          "outline": "outer1",
+          "shade": false
+        },
+        "bbox": {
+          "x": 2,
+          "y": 3,
+          "w": 44,
+          "h": 10
+        },
+        "quality": "final",
+        "nine_slice": {
+          "bottom": 4,
+          "left": 6,
+          "right": 6,
+          "top": 4
+        },
+        "content_margin": 2,
+        "usage": "nine_patch",
+        "columns": 1,
+        "godot": {
+          "usage": "nine_patch",
+          "texture_filter": "nearest",
+          "pivot": [
+            24,
+            8
+          ],
+          "size": [
+            48,
+            16
+          ],
+          "nine_slice": {
+            "bottom": 4,
+            "left": 6,
+            "right": 6,
+            "top": 4
+          },
+          "content_margin": 2
+        }
+      },
+      "style_id": "dark_fantasy_16",
+      "style_hash": "s_c39611ce322c",
+      "logical_id": "factory_v1/art/fx_ui_bar_dash_stamina",
+      "project_id": "",
+      "engine_hints": {
+        "texture_filter": "nearest",
+        "pixel_scale": 4,
+        "play_mode": "once"
+      },
+      "license": "system",
+      "license_id": "loom-art-original",
+      "license_file": "LICENSE.txt",
+      "style": {
+        "id": "dark_fantasy_16",
+        "name": "暗黑奇幻 16",
+        "version": 1,
+        "hash": "s_c39611ce322c",
+        "base_unit": 16,
+        "pixel_scale": 4,
+        "master_palette": "steel_ash",
+        "reference_resolution": {
+          "width": 640,
+          "height": 360
+        },
+        "palette_family": {
+          "ui": [
+            "pal_ui_neutral",
+            "steel_ash",
+            "holy_gold"
+          ],
+          "fire": [
+            "fire_ember",
+            "void_crimson",
+            "pal_hit_danger_red"
+          ],
+          "ice": [
+            "frost_azure"
+          ],
+          "lightning": [
+            "volt_cyan"
+          ],
+          "magic": [
+            "arcane_violet",
+            "toxic_lime",
+            "neon_magenta"
+          ],
+          "nature": [
+            "gale_jade"
+          ]
+        },
+        "outline": "outer1",
+        "max_colors_per_asset": 12,
+        "sizes": {
+          "icon": [
+            16,
+            24
+          ],
+          "prop": [
+            16,
+            24
+          ],
+          "tile": [
+            16
+          ],
+          "ui": [
+            16,
+            24,
+            32,
+            48,
+            64
+          ]
+        }
+      },
+      "user_owned": false,
+      "external_refs": [],
+      "source_asset_id": "",
+      "copied_user_assets": false,
+      "provenance": {
+        "graphics": "procedural (numpy+Pillow)",
+        "font": "pixelloom 3x5 digits (original)",
+        "audio": "none (procedural sprite; no third-party samples)",
+        "user_assets_copied": false,
+        "user_owned": false,
+        "source_asset_id": "",
+        "external_refs": []
+      }
+    }
+  }
+}

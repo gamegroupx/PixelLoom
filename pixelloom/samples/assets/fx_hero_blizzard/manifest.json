@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_52712fe79d1d",
+  "spec_hash": "7312df6c2847265652b0f152c0cf3678935a9fc8318e0061c679fbe556131eea",
+  "cache_key": "77e57b560958d6041995b0d29538c5dcdebb6817f092fe99b9fee09060530085",
+  "engine_version": "loom-3",
+  "kind": "ambient",
+  "name": "fx_hero_blizzard",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 5,
+    "windup_ms": 208.3,
+    "recovery_frames": 17,
+    "recovery_ms": 708.3,
+    "hit_frames": [
+      6
+    ],
+    "hits": [
+      {
+        "frame": 6,
+        "t_ms": 250.0,
+        "freeze_ms": 12,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 32,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 4,
+        "ms": 208.3
+      },
+      {
+        "name": "active",
+        "from_frame": 5,
+        "to_frame": 6,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 7,
+        "to_frame": 23,
+        "ms": 708.3
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_blizzard_cast.wav",
+      "event": "release",
+      "frame": 5,
+      "event_time_ms": 208.33,
+      "peak_ms": 4.31,
+      "peak_time_ms": 212.64,
+      "peak_offset_ms": 4.31,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_blizzard_impact.wav",
+      "event": "impact",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 2.0,
+      "peak_time_ms": 252.0,
+      "peak_offset_ms": 2.0,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_blizzard_tail.wav",
+      "event": "fade_start",
+      "frame": 17,
+      "event_time_ms": 708.33,
+      "peak_ms": 5.85,
+      "peak_time_ms": 714.18,
+      "peak_offset_ms": 5.85,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_blizzard.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2820
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_blizzard_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_blizzard_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_blizzard_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 9699
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 154
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 192
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 197
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 225
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 195
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 191
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 323
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 457
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 502
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 608
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 731
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 826
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 920
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 867
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 813
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 782
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 742
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 615
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 242
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 202
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 202
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 202
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 202
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 202
+    },
+    {
+      "rel": "fx_hero_blizzard.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11135
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 2879
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 6895
+    }
+  ]
+}

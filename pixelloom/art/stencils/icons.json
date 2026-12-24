@@ -1,0 +1,1070 @@
+{
+  "pack_id": "icons",
+  "license": "original",
+  "stencils": [
+    {
+      "id": "icon_sword",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "weapon",
+        "sword"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        "....OHHO....",
+        "....OHMO....",
+        "....OHMO....",
+        "....OHMO....",
+        "....OHMO....",
+        "...OOHMOO...",
+        "..OHHHMMHO..",
+        "...OOMOO....",
+        "....OOO.....",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_shield",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "armor",
+        "shield"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "..OOOOOOOO..",
+        ".OHHHHHHHO..",
+        ".OHMMMMMMO..",
+        ".OHMOOOMHO..",
+        ".OHMOOMOHO..",
+        ".OHMOOOOMO..",
+        ".OHMMMMMOO..",
+        "..OHMMMMO...",
+        "...OHMMEO...",
+        "....OHEO....",
+        ".....OO.....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_potion",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "consumable",
+        "potion"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        ".....OO.....",
+        "....OHHO....",
+        "...OOMOOO...",
+        "..OOMMMHO...",
+        "..OMMHMMO...",
+        "..OMHHHMO...",
+        "..OMMHHMO...",
+        "..OMMMMEO...",
+        "..OOMMEEO...",
+        "...OOOOOO...",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_coin",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "currency",
+        "coin"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "....OOOO....",
+        "...OHHHHO...",
+        "..OHHMMHHO..",
+        ".OHHMOOMHHO.",
+        ".OHMOCCMOHO.",
+        ".OHMOCCMOHO.",
+        ".OHHMOOMHO..",
+        "..OHMMHO....",
+        "...OHHO.....",
+        "....OO......",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_key",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "key",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "...OOOO.....",
+        "..OHHHHO....",
+        ".OHMOOMHO...",
+        ".OHMOOMHO...",
+        "..OHHHHO....",
+        "...OHMO.....",
+        "....OHMO....",
+        "....OHOO....",
+        "....OHMO....",
+        "....OHMO....",
+        "....OOOO....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_chest",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "chest",
+        "loot"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        "..OOOOOOOO..",
+        ".OHHHHHHHHO.",
+        ".OHMMOOMMHO.",
+        ".OOMMMMMMOO.",
+        ".OOHMOOMHOO.",
+        ".OOHMOOMHOO.",
+        ".OHMMMMMMHO.",
+        ".OHMOOOOMHO.",
+        ".OOOOOOOOOO.",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_gem",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "gem",
+        "loot"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "....OOOO....",
+        "...OHHHO....",
+        "..OHHMMHO...",
+        ".OHHMMMEEO..",
+        ".OHMMMMEEO..",
+        "..OHMMEEO...",
+        "...OHMEO....",
+        "....OEO.....",
+        ".....O......",
+        "............",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_arrow",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "arrow",
+        "ammo"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        "....OHHO....",
+        "...OHMHHO...",
+        "..OHMMHHO...",
+        "..OOMMHHO...",
+        "...OOMHHO...",
+        "....OHHHO...",
+        "....OOHHO...",
+        ".....OHHO...",
+        "......OO....",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_bow",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "bow",
+        "weapon"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "...OO.......",
+        "..OHMO......",
+        ".OHMO.......",
+        "OHMO...OO...",
+        "OHMO..OHMO..",
+        "OHMO..OHMO..",
+        ".OHMO..OHO..",
+        "..OHMO..OO..",
+        "...OHMOO....",
+        "....OHHHO...",
+        ".....OOO....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_staff",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "staff",
+        "weapon"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "......OO....",
+        ".....OHHO...",
+        ".....OHMO...",
+        "....OHMO....",
+        "....OHMO....",
+        "....OHMO....",
+        "...OHMO.....",
+        "...OHMO.....",
+        "..OHOOO.....",
+        "..OHHO......",
+        "...OO.......",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_boots",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "boots",
+        "move"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        "...OOO......",
+        "..OHHMO.....",
+        "..OHHMO.....",
+        "..OHHMOO....",
+        "..OHHHMOO...",
+        "..OHMMMMO...",
+        "..OHMMMMOO..",
+        "..OMMMMMMO..",
+        "..OOOOOOOO..",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_heart",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "heart",
+        "health"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        ".OO....OO...",
+        "OHHO..OHHO..",
+        "OHHHHHHHHO..",
+        "OHHMMHMMHO..",
+        ".OHMMMMHO...",
+        "..OHMMHO....",
+        "...OHHO.....",
+        "....OO......",
+        "............",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_fireball",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "skill",
+        "fire"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        "....OHHO....",
+        "...OHCHO....",
+        "..OHHCHO....",
+        "..OHHCHMO...",
+        ".OHHHCHMO...",
+        ".OHMHCHMMO..",
+        ".OMMHHMMEO..",
+        "..OMMMEEO...",
+        "...OOEEO....",
+        ".....OO.....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_bomb",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "bomb",
+        "skill"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "......OO....",
+        ".....OHHO...",
+        "....OOHHO...",
+        "...OOOOOO...",
+        "..OHHMMHHO..",
+        ".OHMOOOMHHO.",
+        ".OHMOOOMHHO.",
+        ".OHMMOOMMEO.",
+        "..OHMMMMEO..",
+        "...OOOEEO...",
+        ".....OOO....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_scroll",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "scroll",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        ".OOOOOOOOO..",
+        "OHHHHHHHHO..",
+        "OHMOOOOOOHO.",
+        "OHMOOOOMOHO.",
+        "OHMOOOOMOHO.",
+        "OHMOOOOMOHO.",
+        "OHMOOOOOOHO.",
+        "OHMMMMMMMHO.",
+        "OOOOOOOOOOO.",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_ring",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "ring",
+        "accessory"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        ".....OO.....",
+        "....OHHO....",
+        "...OH..HO...",
+        "..OH....HO..",
+        "..OH....HO..",
+        "..OH....HO..",
+        "...OH..HO...",
+        "....OHHO....",
+        ".....OO.....",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_star",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "star",
+        "rating"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        "....OHHO....",
+        "....OHHO....",
+        ".OOOHHHHOOO.",
+        ".OHHHHHHHHO.",
+        "..OHHHHHHO..",
+        "...OHHHHO...",
+        "..OHHOOOHHO.",
+        "..OHO...OHO.",
+        "...O.....O..",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_skull",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "skull",
+        "danger"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "....OOOO....",
+        "...OHHHHO...",
+        "..OHHHHHHO..",
+        "..OHHOOOHO..",
+        "..OHHOOOHO..",
+        "..OOHHHHOO..",
+        "...OHHHHO...",
+        "....OMMO....",
+        "...OMMMMO...",
+        "...OOOOOO...",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_leaf",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "leaf",
+        "nature"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "........OO..",
+        ".......OHO..",
+        ".....OOHMO..",
+        "....OHHMMO..",
+        "...OHHMMEO..",
+        "..OHHMMEEO..",
+        "..OHMMEEO...",
+        "..OMMEEO....",
+        "..OMEEO.....",
+        "...OEO......",
+        "....O.......",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_feather",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "feather",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "........OO..",
+        ".......OHO..",
+        "......OHMO..",
+        ".....OHMMO..",
+        "....OHMMEO..",
+        "...OHMMEO...",
+        "...OHMEO....",
+        "..OHMEO.....",
+        "..OHO.......",
+        "..OO........",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_axe",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "axe",
+        "weapon"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "...OOOOO....",
+        "..OHHHHHO...",
+        "..OHMMMHO...",
+        "...OHMOO....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OOO.....",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_hammer",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "hammer",
+        "weapon"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "..OOOOOO....",
+        ".OHHHHHHO...",
+        ".OHMMMMHO...",
+        "..OOOOOO....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OHO.....",
+        "....OOO.....",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_book",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "book",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        "..OOOOOOOO..",
+        "..OHHHHHO...",
+        "..OHOOOOOHO.",
+        "..OHMMMMOHO.",
+        "..OHMMMMOHO.",
+        "..OHOOOOOHO.",
+        "..OHHHHHHO..",
+        "..OOOOOOOO..",
+        "............",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_compass",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "compass",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "....OOOO....",
+        "...OHHHHO...",
+        "..OHOMMOHO..",
+        "..OHOMEOHO..",
+        "..OHOOOOHO..",
+        "..OHOMEOHO..",
+        "..OHOMMOHO..",
+        "...OHHHHO...",
+        "....OOOO....",
+        "............",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_map",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "map",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        ".OOOOOOOOOO.",
+        ".OHHHHHHHHO.",
+        ".OHMOOMMOHO.",
+        ".OHMOMOOOHO.",
+        ".OHMOOOOMHO.",
+        ".OHMOOOMMHO.",
+        ".OHMMMMMMHO.",
+        ".OOOOOOOOOO.",
+        "............",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_hourglass",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "hourglass",
+        "item"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "............",
+        ".OOOOOOOOOO.",
+        ".OHOOOOOOHO.",
+        "..OHOOOHO...",
+        "...OHHHHO...",
+        "....OHHO....",
+        "....OHHO....",
+        "...OHHHHO...",
+        "..OHOOOHO...",
+        ".OOOOOOOOOO.",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_lantern",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "lantern",
+        "light"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        ".....OO.....",
+        "....OHHO....",
+        "...OOOOOO...",
+        "..OHHMMHHO..",
+        ".OHHMOOMHHO.",
+        ".OHHMOOMHHO.",
+        ".OHHMOOMHHO.",
+        ".OHHMOOMHHO.",
+        "..OHHMMHHO..",
+        "...OOOOOO...",
+        "............",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "icon_quake",
+      "category": "icon",
+      "tags": [
+        "icon",
+        "skill",
+        "magma"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "....O..O....",
+        "...OHOOHO...",
+        "..OHHCHO....",
+        ".OOOHCHOO...",
+        ".OHHCHCHHO..",
+        "..OHCHCHO...",
+        ".OOHCHHOO...",
+        "..OHCHHO....",
+        "...OEEO.....",
+        "..OEEEEO....",
+        "...OOOO.....",
+        "............"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    }
+  ]
+}

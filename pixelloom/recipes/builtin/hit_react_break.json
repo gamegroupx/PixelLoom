@@ -1,0 +1,341 @@
+{
+  "id": "hit_react_break",
+  "name": "破防受击反馈",
+  "kind": "hit",
+  "pattern": "hit_react",
+  "recipe_version": 1,
+  "intent": [
+    "受击",
+    "破防",
+    "反馈",
+    "眩晕",
+    "星屑",
+    "hit_react"
+  ],
+  "tags": [
+    "hit_react",
+    "break",
+    "stun",
+    "feedback",
+    "hitstop"
+  ],
+  "description": "破防受击反馈：重击闪白/弧光/星芒/双冲击环 + 4 颗环绕眩晕星 + 破甲碎片与烟尘；engine_hints 带 hitstop 90ms / 震屏 3px。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_hit_danger_red",
+      "intent": "受击警示色（可切元素色板）"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "受击/击退方向（0=右，180 翻转）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.85,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制闪白/弧光/碎片数量"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "flash_r": "round(lerp(10, 15, power) * size)",
+    "arc_r0": "round(lerp(10, 14, power) * size)",
+    "arc_r1": "round(lerp(22, 30, power) * size)",
+    "ring_r": "round(lerp(20, 30, power) * size)",
+    "star_count": "round(lerp(3, 4, power))",
+    "spark_count": "round(lerp(12, 22, power))",
+    "shard_count": "round(lerp(5, 10, power))",
+    "dust_count": "round(lerp(5, 9, power))"
+  },
+  "template": {
+    "kind": "hit",
+    "pattern": "hit_react",
+    "license": "system",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_impact_frame",
+      "trait_hitstop",
+      "trait_screen_shake",
+      "trait_particle_burst",
+      "trait_stun"
+    ],
+    "engine_hints": {
+      "body": "hit_react",
+      "tier": "break",
+      "hitstop_ms": 90,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3,
+      "impact_frame": 1,
+      "flash_frames": 2,
+      "knockback_px": 8,
+      "stun_frames": 12,
+      "direction": "0=向右（攻击来向），180 可翻转"
+    },
+    "events": [
+      {
+        "name": "impact",
+        "frame": 1
+      },
+      {
+        "name": "settle",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 15
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glint",
+        "at": 0,
+        "origin": "target",
+        "duration": 1,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.8,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${flash_r}",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "arc",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "hit_arc",
+          "radius": [
+            "${arc_r0}",
+            "${arc_r1}"
+          ],
+          "thickness": [
+            7,
+            1
+          ],
+          "arc": 150,
+          "rotation": 0,
+          "taper": 0.7,
+          "role": "hot",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 3,
+          "outer_radius": "${arc_r1}",
+          "rotation": 0,
+          "taper": 0.6,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "shockwave",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            5,
+            1
+          ],
+          "aspect": 0.9,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "shockwave2",
+        "at": "settle",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "stun_stars",
+        "at": "impact",
+        "origin": "target",
+        "duration": 16,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": "${star_count}",
+          "radius": [
+            7,
+            12
+          ],
+          "size": 2,
+          "spin": 16,
+          "squash": 0.55,
+          "phase": 45,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "sparks",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            60,
+            170
+          ],
+          "angle": "${direction_deg}",
+          "spread": 150,
+          "length": [
+            5,
+            2
+          ],
+          "life": [
+            5,
+            11
+          ],
+          "gravity": 80,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "shards",
+        "at": "impact",
+        "origin": "target",
+        "duration": 16,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": "${shard_count}",
+          "shape": "rect",
+          "speed": [
+            30,
+            90
+          ],
+          "angle": "${direction_deg}",
+          "spread": 120,
+          "gravity": 160,
+          "drag": 1.2,
+          "life": [
+            10,
+            16
+          ],
+          "spin": true,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "dust",
+        "at": "settle",
+        "origin": "target",
+        "duration": 20,
+        "blend": "normal",
+        "role_map": {
+          "dark": "smoke"
+        },
+        "atom": {
+          "type": "debris",
+          "count": "${dust_count}",
+          "shape": "px3",
+          "speed": [
+            10,
+            32
+          ],
+          "angle": "${direction_deg}",
+          "spread": 100,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            19,
+            21
+          ],
+          "role": "dark"
+        }
+      }
+    ]
+  }
+}

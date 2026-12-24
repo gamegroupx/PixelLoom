@@ -1,0 +1,53 @@
+{
+  "id": "pal_hit_danger_red",
+  "name": "受击危险红",
+  "version": 1,
+  "element": "hit",
+  "accent": "#ffe3a8",
+  "intent": [
+    "受击",
+    "危险",
+    "红色",
+    "警示",
+    "伤害",
+    "反馈"
+  ],
+  "tags": [
+    "hit",
+    "react",
+    "danger",
+    "red",
+    "warning",
+    "damage"
+  ],
+  "roles": {
+    "core": "#fff5f0",
+    "hot": "#ffd0c2",
+    "mid": "#ff5d5d",
+    "edge": "#c81e2b",
+    "dark": "#4a0d16",
+    "glow": "#ff3b3b",
+    "smoke": "#3a2a2e",
+    "spark": "#ffe3a8",
+    "outline": "#16060a"
+  },
+  "ramp": [
+    "#fff5f0",
+    "#ffd0c2",
+    "#ff5d5d",
+    "#c81e2b",
+    "#4a0d16"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "受击反馈（C-01）、危险警示、破防与 Boss 预警；闪白用 core，方向弧光用 hot/mid，尘土用 smoke，accent 作重击爆点。"
+}

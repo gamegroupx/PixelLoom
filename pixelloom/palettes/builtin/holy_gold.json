@@ -1,0 +1,50 @@
+{
+  "id": "holy_gold",
+  "name": "圣光金",
+  "version": 1,
+  "element": "holy",
+  "accent": "#fff7cc",
+  "intent": [
+    "圣光",
+    "神圣",
+    "治疗",
+    "金色",
+    "光"
+  ],
+  "tags": [
+    "holy",
+    "light",
+    "gold",
+    "divine"
+  ],
+  "roles": {
+    "core": "#fffdf0",
+    "hot": "#fff2a8",
+    "mid": "#ffd34d",
+    "edge": "#d69a1c",
+    "dark": "#6b4a0f",
+    "glow": "#ffe37a",
+    "smoke": "#4b4130",
+    "spark": "#ffffff",
+    "outline": "#291c05"
+  },
+  "ramp": [
+    "#fffdf0",
+    "#fff2a8",
+    "#ffd34d",
+    "#d69a1c",
+    "#6b4a0f"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "圣光爆发、治疗光晕、金色命中与祝福弹丸。"
+}

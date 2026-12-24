@@ -1,0 +1,306 @@
+{
+  "id": "fx_hero_skill_tree_core",
+  "name": "技能树核心",
+  "kind": "art.prop",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "技能树核心",
+    "图标",
+    "技能树核心节点",
+    "技能树图标",
+    "核心大节点"
+  ],
+  "tags": [
+    "ui",
+    "hero",
+    "skill_tree_core",
+    "icon",
+    "art",
+    "factory_v1",
+    "skill:ui",
+    "skill:tutorial",
+    "skill:feedback"
+  ],
+  "description": "技能树核心：art.prop 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.prop",
+    "canvas": {
+      "width": 24,
+      "height": 24
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 6,
+      "loop": true
+    },
+    "pivot": {
+      "x": 12,
+      "y": 12
+    },
+    "anchors": {
+      "origin": {
+        "x": 12,
+        "y": 20
+      },
+      "base": {
+        "x": 12,
+        "y": 22
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "prop"
+    },
+    "engine_hints": {
+      "body": "hero_prop",
+      "skill_tags": [
+        "ui",
+        "tutorial",
+        "feedback"
+      ],
+      "use_cases": [
+        "技能树核心节点",
+        "技能树图标",
+        "核心大节点"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "prop_anchor": "base",
+      "hero_art": true,
+      "frames": 6
+    },
+    "layers": [
+      {
+        "id": "gate_base_0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_a",
+          "x": 8,
+          "y": 2
+        }
+      },
+      {
+        "id": "wind_1_0",
+        "at": 0,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_spark",
+          "x": 2,
+          "y": 8
+        }
+      },
+      {
+        "id": "gate_base_1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_b",
+          "x": 8,
+          "y": 2
+        }
+      },
+      {
+        "id": "wind_1_1",
+        "at": 1,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "ui_bolt",
+          "x": 14,
+          "y": 8
+        }
+      },
+      {
+        "id": "gate_base_2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_a",
+          "x": 8,
+          "y": 2
+        }
+      },
+      {
+        "id": "wind_1_2",
+        "at": 2,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_spark",
+          "x": 14,
+          "y": 13
+        }
+      },
+      {
+        "id": "gate_base_3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_b",
+          "x": 8,
+          "y": 3
+        }
+      },
+      {
+        "id": "wind_1_3",
+        "at": 3,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "ui_bolt",
+          "x": 2,
+          "y": 10
+        }
+      },
+      {
+        "id": "gate_base_4",
+        "at": 4,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_4",
+        "at": 4,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_a",
+          "x": 8,
+          "y": 2
+        }
+      },
+      {
+        "id": "wind_1_4",
+        "at": 4,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_spark",
+          "x": 14,
+          "y": 4
+        }
+      },
+      {
+        "id": "gate_base_5",
+        "at": 5,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "icon_star",
+          "x": 4,
+          "y": 5
+        }
+      },
+      {
+        "id": "wind_0_5",
+        "at": 5,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_rune_a",
+          "x": 8,
+          "y": 2
+        }
+      },
+      {
+        "id": "wind_1_5",
+        "at": 5,
+        "duration": 1,
+        "atom": {
+          "type": "stencil",
+          "name": "orn_spark",
+          "x": 2,
+          "y": 8
+        }
+      }
+    ]
+  }
+}

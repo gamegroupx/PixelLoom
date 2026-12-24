@@ -1,0 +1,49 @@
+{
+  "id": "fire_ember",
+  "name": "余烬火",
+  "version": 1,
+  "element": "fire",
+  "accent": "#fff3b0",
+  "intent": [
+    "火焰",
+    "爆炸",
+    "暖色",
+    "高能"
+  ],
+  "tags": [
+    "fire",
+    "explosion",
+    "warm",
+    "ember"
+  ],
+  "roles": {
+    "core": "#fffbe6",
+    "hot": "#ffe066",
+    "mid": "#ff9f1c",
+    "edge": "#e8561a",
+    "dark": "#7a2a12",
+    "glow": "#ff7a1a",
+    "smoke": "#3a2a26",
+    "spark": "#fff3b0",
+    "outline": "#2a0d0a"
+  },
+  "ramp": [
+    "#fffbe6",
+    "#ffe066",
+    "#ff9f1c",
+    "#e8561a",
+    "#7a2a12"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "爆炸核心、火焰弹丸、命中火花；烟尘用 smoke，描边用 outline。"
+}

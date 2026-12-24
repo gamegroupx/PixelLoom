@@ -1,0 +1,437 @@
+{
+  "id": "fx_ui_equipment_set_bonus",
+  "name": "套装共鸣连线·标准",
+  "kind": "laser",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "装备",
+    "套装共鸣",
+    "套装件共鸣连线",
+    "装备槽联动",
+    "套装激活"
+  ],
+  "tags": [
+    "ui",
+    "equipment",
+    "set",
+    "link",
+    "factory_v1",
+    "skill:ui",
+    "skill:combat",
+    "skill:feedback"
+  ],
+  "description": "套装共鸣连线·标准：ui_set_bonus 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "holy_gold",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.58,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "beam_len": "round(lerp(33, 35, power) * min(size, 1.0))",
+    "beam_w": "round(lerp(2, 3, power))",
+    "ring_r": "round(lerp(7, 8, power) * min(size, 1.05))",
+    "spark_count": "round(lerp(8, 11, power))"
+  },
+  "template": {
+    "kind": "laser",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 14,
+        "y": 32
+      },
+      "target": {
+        "x": 50,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "ui_set_bonus",
+      "hitstop_ms": 4,
+      "screen_shake_px": 1,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "ui",
+        "combat",
+        "feedback"
+      ],
+      "use_cases": [
+        "套装件共鸣连线",
+        "装备槽联动",
+        "套装激活"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "ui_set_bonus",
+        "freq_bias": "mid_high",
+        "duration_ms": 380,
+        "loop": false,
+        "sfx_tags": [
+          "ui",
+          "equip",
+          "set",
+          "link"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": "",
+      "ownership": "neutral"
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "impact",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 14
+      }
+    ],
+    "layers": [
+      {
+        "id": "origin_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.42,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.5
+          ],
+          [
+            4,
+            0.95
+          ],
+          [
+            5,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "target_glow",
+        "at": 1,
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.42,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.2
+          ],
+          [
+            2,
+            0.5
+          ],
+          [
+            4,
+            0.95
+          ],
+          [
+            5,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "link_beam",
+        "at": "release",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "add",
+        "atom": {
+          "type": "beam",
+          "origin": {
+            "x": 1,
+            "y": 0
+          },
+          "angle": 0,
+          "length": "${beam_len}",
+          "width": [
+            "${beam_w}",
+            1
+          ],
+          "taper": 0.3,
+          "sweep": 0,
+          "pulse": "pulse",
+          "flicker": 1,
+          "core_role": "core",
+          "glow_role": "glow"
+        },
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "origin_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 7,
+          "intensity": 0.82,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "target_flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 7,
+          "intensity": 0.82,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "origin_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "target_ring",
+        "at": "impact",
+        "origin": "target",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            "${ring_r}"
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "link_sparks",
+        "at": "release",
+        "origin": "origin",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            16,
+            28
+          ],
+          "angle": 0,
+          "spread": 22,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            5,
+            8
+          ],
+          "gravity": 0,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "link_motes",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            6,
+            12
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 0,
+          "drag": 1.2,
+          "life": [
+            8,
+            11
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "origin_afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.46,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.42
+          ],
+          [
+            5,
+            0.3
+          ],
+          [
+            15,
+            0.24
+          ]
+        ]
+      },
+      {
+        "id": "target_afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 16,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.46,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.42
+          ],
+          [
+            5,
+            0.3
+          ],
+          [
+            15,
+            0.24
+          ]
+        ]
+      }
+    ]
+  }
+}

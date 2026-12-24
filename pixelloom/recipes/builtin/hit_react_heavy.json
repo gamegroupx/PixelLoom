@@ -1,0 +1,293 @@
+{
+  "id": "hit_react_heavy",
+  "name": "重击受击反馈",
+  "kind": "hit",
+  "pattern": "hit_react",
+  "recipe_version": 1,
+  "intent": [
+    "受击",
+    "重击",
+    "反馈",
+    "闪白",
+    "弧光",
+    "眩晕",
+    "hit_react"
+  ],
+  "tags": [
+    "hit_react",
+    "heavy",
+    "feedback",
+    "hitstop",
+    "shake"
+  ],
+  "description": "重击受击反馈：命中帧闪白 + 受击弧光 + 星芒 + 冲击环，随后 3 颗眩晕星、方向火花与烟尘衰减；engine_hints 带 hitstop 70ms / 震屏 3px。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_hit_danger_red",
+      "intent": "受击警示色（可切元素色板）"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180,
+      "intent": "受击/击退方向（0=右，180 翻转）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.65,
+      "min": 0,
+      "max": 1,
+      "intent": "威力：控制闪白/弧光/粒子数量"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "flash_r": "round(lerp(8, 13, power) * size)",
+    "arc_r0": "round(lerp(8, 12, power) * size)",
+    "arc_r1": "round(lerp(18, 26, power) * size)",
+    "ring_r": "round(lerp(16, 26, power) * size)",
+    "star_count": "round(lerp(2, 3, power))",
+    "spark_count": "round(lerp(8, 16, power))",
+    "dust_count": "round(lerp(4, 8, power))"
+  },
+  "template": {
+    "kind": "hit",
+    "pattern": "hit_react",
+    "license": "system",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_impact_frame",
+      "trait_hitstop",
+      "trait_screen_shake",
+      "trait_particle_burst"
+    ],
+    "engine_hints": {
+      "body": "hit_react",
+      "tier": "heavy",
+      "hitstop_ms": 70,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3,
+      "impact_frame": 1,
+      "flash_frames": 2,
+      "knockback_px": 6,
+      "direction": "0=向右（攻击来向），180 可翻转"
+    },
+    "events": [
+      {
+        "name": "impact",
+        "frame": 1
+      },
+      {
+        "name": "settle",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 14
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glint",
+        "at": 0,
+        "origin": "target",
+        "duration": 1,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.8,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": "${flash_r}",
+          "intensity": 1,
+          "role": "core"
+        }
+      },
+      {
+        "id": "arc",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "angle_deg": "${direction_deg}",
+        "atom": {
+          "type": "hit_arc",
+          "radius": [
+            "${arc_r0}",
+            "${arc_r1}"
+          ],
+          "thickness": [
+            6,
+            1
+          ],
+          "arc": 140,
+          "rotation": 0,
+          "taper": 0.7,
+          "role": "hot",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 6,
+          "inner_radius": 2,
+          "outer_radius": "${arc_r1}",
+          "rotation": 15,
+          "taper": 0.65,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "shockwave",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            "${ring_r}"
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "aspect": 0.8,
+          "role": "edge"
+        }
+      },
+      {
+        "id": "stun_stars",
+        "at": "impact",
+        "origin": "target",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": "${star_count}",
+          "radius": [
+            6,
+            10
+          ],
+          "size": 2,
+          "spin": 20,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "sparks",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spark_count}",
+          "speed": [
+            50,
+            150
+          ],
+          "angle": "${direction_deg}",
+          "spread": 130,
+          "length": [
+            5,
+            2
+          ],
+          "life": [
+            5,
+            10
+          ],
+          "gravity": 70,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "dust",
+        "at": "settle",
+        "origin": "target",
+        "duration": 20,
+        "blend": "normal",
+        "role_map": {
+          "dark": "smoke"
+        },
+        "atom": {
+          "type": "debris",
+          "count": "${dust_count}",
+          "shape": "px3",
+          "speed": [
+            10,
+            30
+          ],
+          "angle": "${direction_deg}",
+          "spread": 90,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            19,
+            21
+          ],
+          "role": "dark"
+        }
+      }
+    ]
+  }
+}

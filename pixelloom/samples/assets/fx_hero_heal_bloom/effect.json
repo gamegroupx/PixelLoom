@@ -1,0 +1,488 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 32,
+      "y": 32
+    },
+    "target": {
+      "x": 32,
+      "y": 32
+    }
+  },
+  "canvas": {
+    "height": 64,
+    "scale": 1,
+    "width": 64
+  },
+  "description": "生命绽放：support_heal 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 620,
+      "freq_bias": "high",
+      "impact_type": "support_heal",
+      "loop": false,
+      "sfx_tags": [
+        "ally",
+        "heal",
+        "bloom"
+      ]
+    },
+    "body": "ally_heal_bloom",
+    "event_frames": {
+      "fade_start": 17,
+      "impact": 6,
+      "release": 5,
+      "windup": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 0,
+    "impact_frame": 6,
+    "local_asset_slot": "",
+    "ownership": "ally",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 0,
+    "skill_tags": [
+      "status",
+      "feedback",
+      "ui",
+      "tutorial"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "友方单体治疗",
+      "群体治疗光效",
+      "治疗技能展示"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "windup"
+    },
+    {
+      "frame": 5,
+      "name": "release"
+    },
+    {
+      "frame": 6,
+      "name": "impact"
+    },
+    {
+      "frame": 17,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1
+  },
+  "kind": "glow",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.45,
+        "pulse": "steady",
+        "radius": 10,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 7,
+      "id": "pre_halo",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.2
+        ],
+        [
+          3,
+          0.55
+        ],
+        [
+          5,
+          0.95
+        ],
+        [
+          6,
+          0.4
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": 1,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.85,
+        "pulse": "steady",
+        "radius": 5,
+        "role": "core",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "pre_core",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.25
+        ],
+        [
+          3,
+          0.9
+        ],
+        [
+          5,
+          0.45
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.82,
+        "radius": 9,
+        "role": "core",
+        "shape": "star",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 3,
+      "id": "impact_flash",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 0.95,
+        "ease": "ease_out_quad",
+        "radius": [
+          4,
+          21
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          4,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 13,
+      "id": "bloom_ring_outer",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": {
+        "cue": "impact",
+        "offset": 1
+      },
+      "atom": {
+        "arc": 360,
+        "aspect": 0.95,
+        "ease": "ease_out_quad",
+        "radius": [
+          3,
+          15
+        ],
+        "role": "hot",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "bloom_ring_inner",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 2,
+        "outer_radius": 17,
+        "rays": 8,
+        "role": "core",
+        "rotation": 22.5,
+        "taper": 0.68,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "bloom_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "angle": 0,
+        "count": 16,
+        "drag": 1.1,
+        "gravity": 10,
+        "jitter": 0,
+        "life": [
+          6,
+          10
+        ],
+        "role": "hot",
+        "shape": "dot",
+        "size": [
+          2,
+          1
+        ],
+        "spark_role": "spark",
+        "speed": [
+          12,
+          24
+        ],
+        "spread": 360,
+        "type": "particle_burst"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 12,
+      "id": "petal_burst",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": -90,
+        "count": 14,
+        "drag": 1.4,
+        "gravity": -5,
+        "jitter": 0,
+        "life": [
+          10,
+          14
+        ],
+        "role": "hot",
+        "shape": "dot",
+        "size": [
+          2,
+          1
+        ],
+        "spark_role": "spark",
+        "speed": [
+          8,
+          16
+        ],
+        "spread": 150,
+        "type": "particle_burst"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 14,
+      "id": "heal_motes",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "angle": 0,
+        "count": 10,
+        "drag": 1,
+        "gravity": 0,
+        "length": [
+          3,
+          1
+        ],
+        "life": [
+          4,
+          8
+        ],
+        "role": "spark",
+        "speed": [
+          14,
+          28
+        ],
+        "spread": 360,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "leaf_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.5,
+        "pulse": "steady",
+        "radius": 12,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 18,
+      "id": "soft_glow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.42
+        ],
+        [
+          6,
+          0.36
+        ],
+        [
+          12,
+          0.3
+        ],
+        [
+          17,
+          0.32
+        ]
+      ],
+      "origin": "origin"
+    }
+  ],
+  "name": "fx_hero_heal_bloom",
+  "palette": "gale_jade",
+  "pivot": {
+    "x": 32,
+    "y": 32
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "治疗光效",
+    "友方",
+    "生命绽放",
+    "友方单体治疗",
+    "群体治疗光效",
+    "治疗技能展示",
+    "support",
+    "heal",
+    "bloom",
+    "ally",
+    "hero",
+    "factory_v1",
+    "skill:status",
+    "skill:feedback",
+    "skill:ui",
+    "skill:tutorial"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 24,
+    "loop": false
+  },
+  "title": "生命绽放",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 5,
+    "windup_ms": 208.3,
+    "recovery_frames": 17,
+    "recovery_ms": 708.3,
+    "hit_frames": [
+      6
+    ],
+    "hits": [
+      {
+        "frame": 6,
+        "t_ms": 250.0,
+        "freeze_ms": 0,
+        "shake_ms": 0,
+        "shake_px": 0,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 32,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 4,
+        "ms": 208.3
+      },
+      {
+        "name": "active",
+        "from_frame": 5,
+        "to_frame": 6,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 7,
+        "to_frame": 23,
+        "ms": 708.3
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_heal_bloom"
+}

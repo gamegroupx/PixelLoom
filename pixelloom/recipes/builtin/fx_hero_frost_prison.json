@@ -1,0 +1,368 @@
+{
+  "id": "fx_hero_frost_prison",
+  "name": "寒冰禁锢",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "冰霜控制",
+    "冰冻控制",
+    "Boss 减速命中",
+    "技能命中"
+  ],
+  "tags": [
+    "frost",
+    "prison",
+    "hero",
+    "factory_v1",
+    "skill:status",
+    "skill:combat",
+    "skill:boss"
+  ],
+  "description": "寒冰禁锢：frost 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "frost_azure",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "frost",
+      "hitstop_ms": 35,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "combat",
+        "boss"
+      ],
+      "use_cases": [
+        "冰冻控制",
+        "Boss 减速命中",
+        "技能命中"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "ice",
+        "freq_bias": "high",
+        "duration_ms": 460,
+        "loop": false,
+        "sfx_tags": [
+          "ice",
+          "freeze",
+          "crystal"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 4
+      },
+      {
+        "name": "impact",
+        "frame": 6
+      },
+      {
+        "name": "fade_start",
+        "frame": 15
+      }
+    ],
+    "layers": [
+      {
+        "id": "cold_charge",
+        "at": 0,
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            3,
+            0.65
+          ],
+          [
+            5,
+            0.88
+          ],
+          [
+            6,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "core_flash",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "frost_ring",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            21
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "inner_ring",
+        "at": {
+          "cue": "impact",
+          "offset": 1
+        },
+        "origin": "origin",
+        "duration": 10,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            2,
+            18
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.95,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "crystal_star",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 7,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 16,
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "ice_shards",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": 5,
+          "radius": [
+            4,
+            9
+          ],
+          "size": 2,
+          "spin": 20,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "frost_sparks",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 10,
+          "speed": [
+            20,
+            42
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 20,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "frost_mist",
+        "at": {
+          "cue": "fade_start",
+          "offset": -3
+        },
+        "origin": "origin",
+        "duration": 12,
+        "blend": "normal",
+        "atom": {
+          "type": "particle_burst",
+          "count": 7,
+          "speed": [
+            6,
+            14
+          ],
+          "angle": -90,
+          "spread": 130,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            8,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 18,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.5
+          ],
+          [
+            8,
+            0.4
+          ],
+          [
+            16,
+            0.34
+          ],
+          [
+            17,
+            0.34
+          ]
+        ]
+      }
+    ]
+  }
+}

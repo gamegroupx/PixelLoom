@@ -1,0 +1,403 @@
+{
+  "id": "fx_hero_boss_quake",
+  "name": "Boss 震地裂隙",
+  "kind": "explosion",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "范围爆炸",
+    "Boss 震地预警",
+    "场景破坏"
+  ],
+  "tags": [
+    "explosion",
+    "boss",
+    "quake",
+    "hero",
+    "factory_v1",
+    "skill:boss",
+    "skill:combat",
+    "skill:environment"
+  ],
+  "description": "Boss 震地裂隙：explosion 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "void_crimson",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "explosion",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 34
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "explosion",
+      "hitstop_ms": 55,
+      "screen_shake_px": 6,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "boss",
+        "combat",
+        "environment"
+      ],
+      "use_cases": [
+        "Boss 震地预警",
+        "范围爆炸",
+        "场景破坏"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "explosion",
+        "freq_bias": "low",
+        "duration_ms": 600,
+        "loop": false,
+        "sfx_tags": [
+          "explosion",
+          "boom",
+          "impact"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 6
+      },
+      {
+        "name": "impact",
+        "frame": 7
+      },
+      {
+        "name": "fade_start",
+        "frame": 16
+      }
+    ],
+    "layers": [
+      {
+        "id": "charge_rumble",
+        "at": 0,
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.4,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            3,
+            0.55
+          ],
+          [
+            6,
+            0.8
+          ],
+          [
+            7,
+            0.35
+          ]
+        ]
+      },
+      {
+        "id": "charge_core",
+        "at": 2,
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 4,
+          "falloff": "quad",
+          "intensity": 0.85,
+          "pulse": "steady",
+          "role": "core"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            3,
+            0.9
+          ],
+          [
+            5,
+            0.38
+          ]
+        ]
+      },
+      {
+        "id": "ground_flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 4,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": 9,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "ground_wave",
+        "at": "impact",
+        "origin": "target",
+        "duration": 14,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            4,
+            24
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "aspect": 0.55,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "air_wave",
+        "at": "impact",
+        "origin": "target",
+        "duration": 11,
+        "blend": "add",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            18
+          ],
+          "thickness": [
+            2,
+            1
+          ],
+          "aspect": 0.95,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "roll_star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 8,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 15,
+          "rotation": 22.5,
+          "taper": 0.7,
+          "role": "core"
+        }
+      },
+      {
+        "id": "rock_sparks",
+        "at": "release",
+        "origin": "target",
+        "duration": 13,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 14,
+          "speed": [
+            22,
+            48
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            3,
+            1
+          ],
+          "life": [
+            5,
+            9
+          ],
+          "gravity": 60,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "rock_debris",
+        "at": "impact",
+        "origin": "target",
+        "duration": 15,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 7,
+          "shape": "px2",
+          "speed": [
+            12,
+            28
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": 75,
+          "drag": 1.2,
+          "life": [
+            8,
+            12
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "dust_plume",
+        "at": {
+          "cue": "fade_start",
+          "offset": -3
+        },
+        "origin": "target",
+        "duration": 11,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 5,
+          "shape": "px3",
+          "speed": [
+            6,
+            16
+          ],
+          "angle": -90,
+          "spread": 140,
+          "gravity": -6,
+          "drag": 1.4,
+          "life": [
+            7,
+            10
+          ],
+          "spin": false,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 17,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.48
+          ],
+          [
+            8,
+            0.4
+          ],
+          [
+            15,
+            0.35
+          ],
+          [
+            16,
+            0.34
+          ]
+        ]
+      }
+    ]
+  }
+}

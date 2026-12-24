@@ -1,0 +1,365 @@
+{
+  "id": "fx_hero_hit_execution",
+  "name": "处决一击",
+  "kind": "hit",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "近战命中",
+    "处决命中",
+    "Boss 破防命中",
+    "受击反馈"
+  ],
+  "tags": [
+    "hit",
+    "execution",
+    "hero",
+    "factory_v1",
+    "skill:combat",
+    "skill:boss",
+    "skill:feedback"
+  ],
+  "description": "处决一击：hit 类 VFX 配方（hero 手工关键帧）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "pal_hit_danger_red",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "hit",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 20
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "hit",
+      "hitstop_ms": 60,
+      "screen_shake_px": 3,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "combat",
+        "boss",
+        "feedback"
+      ],
+      "use_cases": [
+        "处决命中",
+        "Boss 破防命中",
+        "受击反馈"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "impact",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "slash_or_blunt",
+        "freq_bias": "mid_high",
+        "duration_ms": 240,
+        "loop": false,
+        "sfx_tags": [
+          "hit",
+          "slash",
+          "impact",
+          "feedback"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 3
+      },
+      {
+        "name": "impact",
+        "frame": 4
+      },
+      {
+        "name": "fade_start",
+        "frame": 12
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_strike_glow",
+        "at": 0,
+        "origin": "target",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 5,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            2,
+            0.75
+          ],
+          [
+            4,
+            0.4
+          ]
+        ]
+      },
+      {
+        "id": "slash_arc",
+        "at": "impact",
+        "origin": "target",
+        "duration": 5,
+        "blend": "add",
+        "atom": {
+          "type": "hit_arc",
+          "radius": [
+            6,
+            19
+          ],
+          "thickness": [
+            4,
+            1
+          ],
+          "arc": 120,
+          "rotation": 0,
+          "taper": 0.7,
+          "ease": "ease_out_quad",
+          "role": "hot"
+        },
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "impact_flash",
+        "at": "impact",
+        "origin": "target",
+        "duration": 2,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "circle",
+          "radius": 8,
+          "intensity": 0.85,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "execution_star",
+        "at": "impact",
+        "origin": "target",
+        "duration": 6,
+        "blend": "add",
+        "atom": {
+          "type": "impact_star",
+          "rays": 8,
+          "inner_radius": 2,
+          "outer_radius": 17,
+          "rotation": 30,
+          "taper": 0.68,
+          "role": "core"
+        }
+      },
+      {
+        "id": "shock_ring",
+        "at": "impact",
+        "origin": "target",
+        "duration": 10,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            20
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 0.9,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "stun_stars",
+        "at": "impact",
+        "origin": "target",
+        "duration": 9,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": 3,
+          "radius": [
+            5,
+            9
+          ],
+          "size": 2,
+          "spin": 22,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "spark_fan",
+        "at": "impact",
+        "origin": "target",
+        "duration": 9,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": 16,
+          "speed": [
+            25,
+            52
+          ],
+          "angle": 0,
+          "spread": 120,
+          "length": [
+            4,
+            1
+          ],
+          "life": [
+            4,
+            8
+          ],
+          "gravity": 50,
+          "role": "spark"
+        },
+        "angle_deg": "${direction_deg}"
+      },
+      {
+        "id": "smoke_puff",
+        "at": {
+          "cue": "fade_start",
+          "offset": -2
+        },
+        "origin": "target",
+        "duration": 10,
+        "blend": "normal",
+        "atom": {
+          "type": "debris",
+          "count": 5,
+          "shape": "px2",
+          "speed": [
+            10,
+            24
+          ],
+          "angle": 0,
+          "spread": 140,
+          "gravity": 60,
+          "drag": 1.3,
+          "life": [
+            7,
+            10
+          ],
+          "spin": true,
+          "role": "dark"
+        },
+        "role_map": {
+          "dark": "smoke"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "impact",
+        "origin": "target",
+        "duration": 16,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 10,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.48
+          ],
+          [
+            7,
+            0.4
+          ],
+          [
+            13,
+            0.35
+          ],
+          [
+            15,
+            0.34
+          ]
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "id": "tile_lava_shore",
+  "name": "熔岩湖岸地砖",
+  "kind": "art.tileset",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "地砖",
+    "熔岩",
+    "火山",
+    "自动地砖"
+  ],
+  "tags": [
+    "lava",
+    "shore",
+    "volcano",
+    "tileset",
+    "autotile",
+    "art"
+  ],
+  "description": "熔岩湖岸 16px 16-tile 自动地砖：熔岩纹理 + 岸边暗边，4×4 图集与 bitmask4 元数据。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "fire_ember",
+      "intent": "地形色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.tileset",
+    "canvas": {
+      "width": 16,
+      "height": 16
+    },
+    "timing": {
+      "fps": 1,
+      "frames": 16,
+      "loop": false
+    },
+    "pivot": {
+      "x": 8,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 8,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "usage": "tileset",
+      "tile": {
+        "size": 16,
+        "columns": 4,
+        "rows": 4,
+        "frames": 16,
+        "tileable": true
+      },
+      "autotile": {
+        "scheme": "bitmask4",
+        "bits": [
+          "N",
+          "E",
+          "S",
+          "W"
+        ],
+        "bit_order": "LSB",
+        "interior_mask": 15
+      }
+    },
+    "engine_hints": {
+      "body": "tileset"
+    },
+    "layers": [
+      {
+        "id": "ground",
+        "atom": {
+          "type": "pattern_fill",
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16,
+          "pattern": "lava",
+          "role_light": "hot",
+          "role_mid": "mid",
+          "role_dark": "dark",
+          "seed": "${seed}",
+          "scale": 2,
+          "tileable": true,
+          "autotile": true
+        }
+      }
+    ]
+  }
+}

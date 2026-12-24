@@ -1,0 +1,517 @@
+{
+  "anchors": {
+    "origin": {
+      "x": 22,
+      "y": 32
+    },
+    "target": {
+      "x": 44,
+      "y": 32
+    }
+  },
+  "canvas": {
+    "height": 64,
+    "scale": 1,
+    "width": 64
+  },
+  "description": "疾影冲刺：dash 类 VFX 配方（hero 手工关键帧）。",
+  "domain": "vfx",
+  "engine_hints": {
+    "audio_hints": {
+      "duration_ms": 260,
+      "freq_bias": "mid_high",
+      "impact_type": "dash_whoosh",
+      "loop": false,
+      "sfx_tags": [
+        "dash",
+        "whoosh",
+        "afterimage"
+      ]
+    },
+    "body": "movement_dash",
+    "event_frames": {
+      "fade_start": 17,
+      "impact": 5,
+      "release": 4,
+      "windup": 0
+    },
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 0,
+    "impact_frame": 5,
+    "local_asset_slot": "",
+    "phase": [
+      "windup",
+      "impact",
+      "fade"
+    ],
+    "play_mode": "once",
+    "reskin_supported": true,
+    "screen_shake_px": 2,
+    "skill_tags": [
+      "movement",
+      "combat",
+      "feedback",
+      "boss"
+    ],
+    "source_asset_id": "",
+    "use_cases": [
+      "冲刺爆发位移",
+      "Boss 追击闪身",
+      "位移技能反馈"
+    ]
+  },
+  "events": [
+    {
+      "frame": 0,
+      "name": "windup"
+    },
+    {
+      "frame": 4,
+      "name": "release"
+    },
+    {
+      "frame": 5,
+      "name": "impact"
+    },
+    {
+      "frame": 17,
+      "name": "fade_start"
+    }
+  ],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "trim": false,
+    "metadata": "pixelloom",
+    "padding": 0,
+    "outline": "none",
+    "scale": 1
+  },
+  "kind": "trail",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.45,
+        "pulse": "steady",
+        "radius": 5,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "pre_crouch_halo",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.2
+        ],
+        [
+          2,
+          0.55
+        ],
+        [
+          4,
+          0.9
+        ],
+        [
+          5,
+          0.4
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": 1,
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.85,
+        "pulse": "steady",
+        "radius": 3,
+        "role": "core",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 5,
+      "id": "pre_core_pulse",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.25
+        ],
+        [
+          2,
+          0.8
+        ],
+        [
+          4,
+          0.45
+        ]
+      ],
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_quad",
+        "intensity": 0.88,
+        "radius": 9,
+        "role": "core",
+        "shape": "star",
+        "type": "flash"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 3,
+      "id": "burst_flash",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "arc": 360,
+        "aspect": 0.8,
+        "ease": "ease_out_quad",
+        "radius": [
+          3,
+          18
+        ],
+        "role": "edge",
+        "rotation": 0,
+        "thickness": [
+          3,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 11,
+      "id": "dash_ring",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": {
+        "cue": "impact",
+        "offset": 1
+      },
+      "atom": {
+        "arc": 360,
+        "aspect": 0.9,
+        "ease": "ease_out_quad",
+        "radius": [
+          2,
+          15
+        ],
+        "role": "hot",
+        "rotation": 0,
+        "thickness": [
+          2,
+          1
+        ],
+        "type": "shockwave"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 9,
+      "id": "inner_ring",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "release",
+      "atom": {
+        "angle": 0,
+        "count": 16,
+        "drag": 1,
+        "gravity": 0,
+        "length": [
+          4,
+          1
+        ],
+        "life": [
+          7,
+          12
+        ],
+        "role": "hot",
+        "speed": [
+          28,
+          55
+        ],
+        "spread": 40,
+        "type": "spark"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 14,
+      "id": "speed_sparks",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "angle": 0,
+        "count": 14,
+        "drag": 1.2,
+        "gravity": 0,
+        "jitter": 0,
+        "life": [
+          6,
+          10
+        ],
+        "role": "hot",
+        "shape": "streak",
+        "size": [
+          2,
+          1
+        ],
+        "spark_role": "spark",
+        "speed": [
+          24,
+          48
+        ],
+        "spread": 50,
+        "type": "particle_burst"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 12,
+      "id": "speed_burst",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.55,
+        "pulse": "steady",
+        "radius": 6,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 10,
+      "id": "echo_glow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.55
+        ],
+        [
+          4,
+          0.35
+        ],
+        [
+          9,
+          0.2
+        ]
+      ],
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "ease": "ease_out_expo",
+        "inner_radius": 2,
+        "outer_radius": 9,
+        "rays": 8,
+        "role": "core",
+        "rotation": 0,
+        "taper": 0.65,
+        "type": "impact_star"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 6,
+      "id": "echo_star",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "target"
+    },
+    {
+      "angle_deg": 0,
+      "at": {
+        "cue": "fade_start",
+        "offset": -3
+      },
+      "atom": {
+        "angle": 180,
+        "count": 6,
+        "drag": 1.2,
+        "gravity": 40,
+        "life": [
+          8,
+          12
+        ],
+        "role": "dark",
+        "shape": "px2",
+        "speed": [
+          10,
+          22
+        ],
+        "spin": true,
+        "spread": 70,
+        "type": "debris"
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "duration": 10,
+      "id": "dust_trail",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "origin",
+      "role_map": {
+        "dark": "smoke"
+      }
+    },
+    {
+      "angle_deg": 0,
+      "at": "impact",
+      "atom": {
+        "falloff": "quad",
+        "intensity": 0.5,
+        "pulse": "steady",
+        "radius": 8,
+        "role": "hot",
+        "type": "glow"
+      },
+      "blend": "add",
+      "clip": "canvas",
+      "duration": 18,
+      "id": "afterglow",
+      "mirror": "none",
+      "opacity": [
+        [
+          0,
+          0.5
+        ],
+        [
+          8,
+          0.36
+        ],
+        [
+          16,
+          0.26
+        ],
+        [
+          17,
+          0.22
+        ]
+      ],
+      "origin": "target"
+    }
+  ],
+  "name": "fx_hero_dash_surge",
+  "palette": "gale_jade",
+  "pivot": {
+    "x": 32,
+    "y": 32
+  },
+  "seed": 0,
+  "spec_version": 1,
+  "tags": [
+    "冲刺位移",
+    "冲刺爆发位移",
+    "Boss 追击闪身",
+    "位移技能反馈",
+    "dash",
+    "afterimage",
+    "movement",
+    "hero",
+    "factory_v1",
+    "skill:movement",
+    "skill:combat",
+    "skill:feedback",
+    "skill:boss"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 24,
+    "loop": false
+  },
+  "title": "疾影冲刺",
+  "triggers": [],
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 4,
+    "windup_ms": 166.7,
+    "recovery_frames": 18,
+    "recovery_ms": 750.0,
+    "hit_frames": [
+      5
+    ],
+    "hits": [
+      {
+        "frame": 5,
+        "t_ms": 208.3,
+        "freeze_ms": 0,
+        "shake_ms": 80,
+        "shake_px": 2,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 44,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 3,
+        "ms": 166.7
+      },
+      {
+        "name": "active",
+        "from_frame": 4,
+        "to_frame": 5,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 6,
+        "to_frame": 23,
+        "ms": 750.0
+      }
+    ]
+  },
+  "logical_id": "factory_v1/vfx/fx_hero_dash_surge"
+}

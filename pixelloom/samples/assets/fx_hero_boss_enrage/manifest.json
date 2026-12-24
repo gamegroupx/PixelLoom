@@ -1,0 +1,287 @@
+{
+  "asset_id": "fx_0c8557ef6dde",
+  "spec_hash": "14c5a071994806a4933ce6319d00511fe5f8670a5935d98875271f37d0dc9e92",
+  "cache_key": "56fcadf3182ae0f0c5cea74f0d593bd2a3dc5903b429bde98b25c097cbbecb08",
+  "engine_version": "loom-3",
+  "kind": "ambient",
+  "name": "fx_hero_boss_enrage",
+  "pattern": "",
+  "element": "",
+  "act": {
+    "fps": 24,
+    "total_frames": 24,
+    "duration_ms": 1000.0,
+    "loop": false,
+    "windup_frames": 6,
+    "windup_ms": 250.0,
+    "recovery_frames": 16,
+    "recovery_ms": 666.7,
+    "hit_frames": [
+      7
+    ],
+    "hits": [
+      {
+        "frame": 7,
+        "t_ms": 291.7,
+        "freeze_ms": 30,
+        "shake_ms": 80,
+        "shake_px": 5,
+        "push_px": 0,
+        "target": true
+      }
+    ],
+    "on_body": false,
+    "targets": [
+      {
+        "x": 32,
+        "y": 32
+      }
+    ],
+    "phases": [
+      {
+        "name": "windup",
+        "from_frame": 0,
+        "to_frame": 5,
+        "ms": 250.0
+      },
+      {
+        "name": "active",
+        "from_frame": 6,
+        "to_frame": 7,
+        "ms": 83.3
+      },
+      {
+        "name": "recovery",
+        "from_frame": 8,
+        "to_frame": 23,
+        "ms": 666.7
+      }
+    ]
+  },
+  "columns": 5,
+  "license": "system",
+  "user_owned": false,
+  "external_refs": [],
+  "copied_user_assets": false,
+  "scale": 1,
+  "trim": false,
+  "trim_rect": null,
+  "frames": 24,
+  "parts": [],
+  "audio": [
+    {
+      "id": "cast",
+      "file": "audio/fx_hero_boss_enrage_cast.wav",
+      "event": "release",
+      "frame": 6,
+      "event_time_ms": 250.0,
+      "peak_ms": 4.08,
+      "peak_time_ms": 254.08,
+      "peak_offset_ms": 4.08,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 160.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 7100,
+      "synth": "rising sweep + noise burst",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "impact",
+      "file": "audio/fx_hero_boss_enrage_impact.wav",
+      "event": "impact",
+      "frame": 7,
+      "event_time_ms": 291.67,
+      "peak_ms": 1.86,
+      "peak_time_ms": 293.53,
+      "peak_offset_ms": 1.86,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 200.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 8864,
+      "synth": "low thump + transient noise",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    },
+    {
+      "id": "tail",
+      "file": "audio/fx_hero_boss_enrage_tail.wav",
+      "event": "fade_start",
+      "frame": 17,
+      "event_time_ms": 708.33,
+      "peak_ms": 5.94,
+      "peak_time_ms": 714.27,
+      "peak_offset_ms": 5.94,
+      "align_tolerance_ms": 16,
+      "aligned": true,
+      "duration_ms": 140.0,
+      "sample_rate": 22050,
+      "channels": 1,
+      "bits": 16,
+      "bytes": 6218,
+      "synth": "falling shimmer tail",
+      "variant": "generic",
+      "license": "system",
+      "source": "procedural"
+    }
+  ],
+  "godot_tres": "fx_hero_boss_enrage.tres",
+  "license_id": "PX-OPEN-1.0",
+  "license_file": "LICENSE.txt",
+  "provenance": {
+    "graphics": "procedural (numpy+Pillow)",
+    "font": "pixelloom 3x5 digits (original)",
+    "audio": "procedural synthesized PCM (no third-party samples)",
+    "user_assets_copied": false
+  },
+  "files": [
+    {
+      "rel": "LICENSE.txt",
+      "bytes": 2842
+    },
+    {
+      "rel": "README-GODOT.txt",
+      "bytes": 982
+    },
+    {
+      "rel": "README.txt",
+      "bytes": 1447
+    },
+    {
+      "rel": "audio/fx_hero_boss_enrage_cast.wav",
+      "bytes": 7100
+    },
+    {
+      "rel": "audio/fx_hero_boss_enrage_impact.wav",
+      "bytes": 8864
+    },
+    {
+      "rel": "audio/fx_hero_boss_enrage_tail.wav",
+      "bytes": 6218
+    },
+    {
+      "rel": "effect.json",
+      "bytes": 9302
+    },
+    {
+      "rel": "frames/frame_000.png",
+      "bytes": 202
+    },
+    {
+      "rel": "frames/frame_001.png",
+      "bytes": 269
+    },
+    {
+      "rel": "frames/frame_002.png",
+      "bytes": 321
+    },
+    {
+      "rel": "frames/frame_003.png",
+      "bytes": 314
+    },
+    {
+      "rel": "frames/frame_004.png",
+      "bytes": 325
+    },
+    {
+      "rel": "frames/frame_005.png",
+      "bytes": 315
+    },
+    {
+      "rel": "frames/frame_006.png",
+      "bytes": 311
+    },
+    {
+      "rel": "frames/frame_007.png",
+      "bytes": 508
+    },
+    {
+      "rel": "frames/frame_008.png",
+      "bytes": 547
+    },
+    {
+      "rel": "frames/frame_009.png",
+      "bytes": 702
+    },
+    {
+      "rel": "frames/frame_010.png",
+      "bytes": 743
+    },
+    {
+      "rel": "frames/frame_011.png",
+      "bytes": 924
+    },
+    {
+      "rel": "frames/frame_012.png",
+      "bytes": 884
+    },
+    {
+      "rel": "frames/frame_013.png",
+      "bytes": 977
+    },
+    {
+      "rel": "frames/frame_014.png",
+      "bytes": 947
+    },
+    {
+      "rel": "frames/frame_015.png",
+      "bytes": 953
+    },
+    {
+      "rel": "frames/frame_016.png",
+      "bytes": 947
+    },
+    {
+      "rel": "frames/frame_017.png",
+      "bytes": 860
+    },
+    {
+      "rel": "frames/frame_018.png",
+      "bytes": 838
+    },
+    {
+      "rel": "frames/frame_019.png",
+      "bytes": 629
+    },
+    {
+      "rel": "frames/frame_020.png",
+      "bytes": 219
+    },
+    {
+      "rel": "frames/frame_021.png",
+      "bytes": 219
+    },
+    {
+      "rel": "frames/frame_022.png",
+      "bytes": 219
+    },
+    {
+      "rel": "frames/frame_023.png",
+      "bytes": 189
+    },
+    {
+      "rel": "fx_hero_boss_enrage.tres",
+      "bytes": 6991
+    },
+    {
+      "rel": "metadata.json",
+      "bytes": 11142
+    },
+    {
+      "rel": "preview.png",
+      "bytes": 3717
+    },
+    {
+      "rel": "spritesheet.png",
+      "bytes": 8866
+    }
+  ]
+}

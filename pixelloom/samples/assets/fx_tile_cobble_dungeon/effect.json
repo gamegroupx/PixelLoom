@@ -1,0 +1,160 @@
+{
+  "act": {
+    "duration_ms": 666.7,
+    "fps": 24,
+    "hit_frames": [],
+    "hits": [],
+    "loop": false,
+    "on_body": false,
+    "phases": [],
+    "recovery_frames": 0,
+    "recovery_ms": 0.0,
+    "targets": [],
+    "total_frames": 16,
+    "windup_frames": 0,
+    "windup_ms": 0.0
+  },
+  "anchors": {
+    "origin": {
+      "x": 8,
+      "y": 8
+    }
+  },
+  "art": {
+    "autotile": {
+      "bit_order": "LSB",
+      "bits": [
+        "N",
+        "E",
+        "S",
+        "W"
+      ],
+      "interior_mask": 15,
+      "scheme": "bitmask4"
+    },
+    "quality": "final",
+    "tile": {
+      "columns": 4,
+      "frames": 16,
+      "rows": 4,
+      "size": 16,
+      "tileable": true
+    },
+    "usage": "tileset"
+  },
+  "canvas": {
+    "height": 16,
+    "scale": 1,
+    "width": 16
+  },
+  "description": "地牢卵石地砖：art.tileset 美术配方（工厂矩阵生成）。",
+  "domain": "art",
+  "engine_hints": {
+    "body": "tileset",
+    "flash_max_per_second": 3,
+    "genre": [
+      "fantasy",
+      "action"
+    ],
+    "hitstop_ms": 0,
+    "impact_frame": null,
+    "local_asset_slot": "",
+    "phase": [
+      "loop"
+    ],
+    "play_mode": "once",
+    "reskin_supported": false,
+    "screen_shake_px": 0,
+    "skill_tags": [
+      "environment",
+      "movement",
+      "boss"
+    ],
+    "source_asset_id": "",
+    "tile_size": 16,
+    "tileable": true,
+    "use_cases": [
+      "地牢地面",
+      "Boss 场地",
+      "可行走区域"
+    ]
+  },
+  "events": [],
+  "export": {
+    "formats": [
+      "spritesheet",
+      "png_sequence"
+    ],
+    "metadata": "pixelloom",
+    "outline": "none",
+    "padding": 0,
+    "scale": 1,
+    "trim": false
+  },
+  "kind": "art.tileset",
+  "layers": [
+    {
+      "angle_deg": 0,
+      "at": 0,
+      "atom": {
+        "autotile": true,
+        "h": 16,
+        "pattern": "cobble",
+        "role_dark": "dark",
+        "role_light": "hot",
+        "role_mid": "mid",
+        "scale": 2,
+        "seed": 11,
+        "tileable": true,
+        "type": "pattern_fill",
+        "w": 16,
+        "x": 0,
+        "y": 0
+      },
+      "blend": "normal",
+      "clip": "canvas",
+      "id": "ground",
+      "mirror": "none",
+      "opacity": 1,
+      "origin": "pivot"
+    }
+  ],
+  "name": "fx_tile_cobble_dungeon",
+  "palette": "steel_ash",
+  "pivot": {
+    "x": 8,
+    "y": 8
+  },
+  "post": {
+    "outline": "outer1",
+    "shade": false
+  },
+  "seed": 11,
+  "spec_version": 1,
+  "style_hash": "s_c39611ce322c",
+  "style_id": "dark_fantasy_16",
+  "tags": [
+    "地砖",
+    "地形",
+    "自动地砖",
+    "地牢地面",
+    "Boss 场地",
+    "可行走区域",
+    "tileset",
+    "cobble",
+    "autotile",
+    "art",
+    "factory_v1",
+    "skill:environment",
+    "skill:movement",
+    "skill:boss"
+  ],
+  "timing": {
+    "fps": 24,
+    "frames": 16,
+    "loop": false
+  },
+  "title": "地牢卵石地砖",
+  "triggers": [],
+  "logical_id": "factory_v1/art/fx_tile_cobble_dungeon"
+}

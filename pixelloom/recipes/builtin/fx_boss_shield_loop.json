@@ -1,0 +1,245 @@
+{
+  "id": "fx_boss_shield_loop",
+  "name": "护盾维持·循环",
+  "kind": "ambient",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "Boss 护盾常驻循环",
+    "二阶段护盾氛围",
+    "无敌护盾提示"
+  ],
+  "tags": [
+    "boss",
+    "shield",
+    "loop",
+    "factory_v1",
+    "skill:boss",
+    "skill:status",
+    "skill:weather",
+    "skill:feedback"
+  ],
+  "description": "护盾维持·循环：boss_shield_loop 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "arcane_violet",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.56,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {},
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24,
+      "loop": true
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "boss_shield_loop",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "boss",
+        "status",
+        "weather",
+        "feedback"
+      ],
+      "use_cases": [
+        "Boss 护盾常驻循环",
+        "二阶段护盾氛围",
+        "无敌护盾提示"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "audio_hints": {
+        "impact_type": "boss_shield_loop",
+        "freq_bias": "mid_high",
+        "duration_ms": 1300,
+        "loop": true,
+        "sfx_tags": [
+          "boss",
+          "shield",
+          "loop"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "release",
+        "frame": 2
+      },
+      {
+        "name": "sustain",
+        "frame": 12
+      },
+      {
+        "name": "fade_start",
+        "frame": 21
+      }
+    ],
+    "layers": [
+      {
+        "id": "shield_outer",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 15,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "pulse",
+          "role": "hot"
+        }
+      },
+      {
+        "id": "shield_inner",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 11,
+          "falloff": "quad",
+          "intensity": 0.52,
+          "pulse": "pulse",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "shield_core",
+        "at": 0,
+        "origin": "target",
+        "duration": 24,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 7,
+          "falloff": "quad",
+          "intensity": 0.45,
+          "pulse": "pulse",
+          "role": "core"
+        }
+      },
+      {
+        "id": "shield_motes",
+        "at": 2,
+        "origin": "target",
+        "duration": 20,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 10,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -3,
+          "drag": 1.3,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "hot",
+          "spark_role": "spark"
+        }
+      },
+      {
+        "id": "shield_sparks",
+        "at": 3,
+        "origin": "target",
+        "duration": 19,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": 8,
+          "speed": [
+            8,
+            16
+          ],
+          "angle": 0,
+          "spread": 360,
+          "gravity": -1,
+          "drag": 1.2,
+          "life": [
+            9,
+            12
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

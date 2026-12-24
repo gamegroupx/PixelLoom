@@ -1,0 +1,180 @@
+{
+  "id": "fx_ui_button_mission_done",
+  "name": "任务完成按钮",
+  "kind": "art.ui_button",
+  "domain": "art",
+  "recipe_version": 1,
+  "intent": [
+    "UI",
+    "按钮",
+    "菜单",
+    "任务完成确认按钮",
+    "任务面板继续",
+    "任务完成"
+  ],
+  "tags": [
+    "button",
+    "nine_slice",
+    "ui",
+    "art",
+    "factory_v1",
+    "skill:ui",
+    "skill:tutorial",
+    "skill:feedback",
+    "skill:status"
+  ],
+  "description": "任务完成按钮：art.ui_button 美术配方（工厂矩阵生成）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "gale_jade",
+      "intent": "主题色板"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "state": {
+      "type": "enum",
+      "default": "normal",
+      "enum": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled"
+      ],
+      "intent": "按钮状态"
+    }
+  },
+  "derived": {},
+  "template": {
+    "domain": "art",
+    "kind": "art.ui_button",
+    "canvas": {
+      "width": 32,
+      "height": 16
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 1,
+      "loop": false
+    },
+    "pivot": {
+      "x": 16,
+      "y": 8
+    },
+    "anchors": {
+      "origin": {
+        "x": 16,
+        "y": 8
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "post": {
+      "outline": "outer1",
+      "shade": false
+    },
+    "art": {
+      "quality": "final",
+      "nine_slice": {
+        "left": 7,
+        "top": 5,
+        "right": 7,
+        "bottom": 5
+      },
+      "content_margin": 4,
+      "state": "${state}",
+      "usage": "nine_patch"
+    },
+    "engine_hints": {
+      "body": "ui_button",
+      "skill_tags": [
+        "ui",
+        "tutorial",
+        "feedback",
+        "status"
+      ],
+      "use_cases": [
+        "任务完成确认按钮",
+        "任务面板继续",
+        "任务完成"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "loop"
+      ],
+      "source_asset_id": "",
+      "reskin_supported": false,
+      "local_asset_slot": "",
+      "audio_hints": {},
+      "ownership": "neutral",
+      "nine_slice": true,
+      "states": [
+        "normal",
+        "hover",
+        "pressed",
+        "disabled"
+      ]
+    },
+    "layers": [
+      {
+        "id": "bg",
+        "atom": {
+          "type": "rect",
+          "x": 2,
+          "y": 2,
+          "w": 28,
+          "h": 12,
+          "role": "mid",
+          "stroke": 2,
+          "stroke_role": "edge",
+          "fill": true
+        }
+      },
+      {
+        "id": "gloss",
+        "atom": {
+          "type": "line",
+          "x1": 4,
+          "y1": 4,
+          "x2": 27,
+          "y2": 4,
+          "width": 1,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "rivet_l",
+        "atom": {
+          "type": "rect",
+          "x": 4,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      },
+      {
+        "id": "rivet_r",
+        "atom": {
+          "type": "rect",
+          "x": 26,
+          "y": 8,
+          "w": 2,
+          "h": 2,
+          "role": "edge",
+          "stroke": 0,
+          "fill": true
+        }
+      }
+    ]
+  }
+}

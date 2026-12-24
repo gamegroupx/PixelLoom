@@ -1,0 +1,275 @@
+{
+  "id": "poison_cloud",
+  "name": "剧毒酸雾",
+  "kind": "ambient",
+  "recipe_version": 1,
+  "intent": [
+    "毒",
+    "酸雾",
+    "毒气",
+    "持续伤害",
+    "瘟疫",
+    "环境"
+  ],
+  "tags": [
+    "poison",
+    "cloud",
+    "dot",
+    "toxic",
+    "ambient"
+  ],
+  "description": "剧毒酸雾爆发：绿色烟团向上翻涌、气泡与毒刺持续外溢，适合毒瓶/毒潭/持续伤害区域。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "toxic_lime",
+      "intent": "毒系色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0,
+      "min": -180,
+      "max": 180
+    },
+    "power": {
+      "type": "number",
+      "default": 0.6,
+      "min": 0,
+      "max": 1
+    },
+    "size": {
+      "type": "number",
+      "default": 1.0,
+      "min": 0.5,
+      "max": 2.0
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    }
+  },
+  "derived": {
+    "cloud_r": "round(lerp(11, 16, power) * size)",
+    "bubble_count": "round(lerp(6, 11, power))",
+    "spore_count": "round(lerp(4, 8, power))",
+    "drip_count": "round(lerp(4, 7, power))"
+  },
+  "template": {
+    "kind": "ambient",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 24
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      },
+      "target": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "traits": [
+      "trait_impact_frame",
+      "trait_sustain"
+    ],
+    "engine_hints": {
+      "body": "poison",
+      "hitstop_ms": 15,
+      "screen_shake_px": 1,
+      "flash_max_per_second": 3
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 1
+      },
+      {
+        "name": "impact",
+        "frame": 2
+      },
+      {
+        "name": "fade_start",
+        "frame": 13
+      }
+    ],
+    "layers": [
+      {
+        "id": "pre_glow",
+        "at": 0,
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 6,
+          "falloff": "quad",
+          "intensity": 0.4,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "cloud",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 22,
+        "blend": "normal",
+        "atom": {
+          "type": "particle_burst",
+          "count": 14,
+          "speed": [
+            10,
+            24
+          ],
+          "angle": -90,
+          "spread": 140,
+          "gravity": -4,
+          "drag": 1.3,
+          "life": [
+            16,
+            22
+          ],
+          "size": [
+            3,
+            2
+          ],
+          "shape": "dot",
+          "role": "smoke"
+        }
+      },
+      {
+        "id": "bubbles",
+        "at": "release",
+        "origin": "origin",
+        "duration": 20,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${bubble_count}",
+          "speed": [
+            6,
+            18
+          ],
+          "angle": -90,
+          "spread": 160,
+          "gravity": -3,
+          "drag": 1.5,
+          "life": [
+            10,
+            16
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "cloud_glow",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 22,
+        "blend": "add",
+        "opacity": [
+          [
+            0,
+            0.35
+          ],
+          [
+            6,
+            0.5
+          ],
+          [
+            14,
+            0.38
+          ],
+          [
+            21,
+            0.22
+          ]
+        ],
+        "atom": {
+          "type": "glow",
+          "radius": "${cloud_r}",
+          "falloff": "quad",
+          "intensity": 0.5,
+          "role": "hot"
+        }
+      },
+      {
+        "id": "drips",
+        "at": "impact",
+        "origin": "origin",
+        "duration": 16,
+        "blend": "normal",
+        "role_map": {
+          "dark": "edge"
+        },
+        "atom": {
+          "type": "debris",
+          "count": "${drip_count}",
+          "shape": "px2",
+          "speed": [
+            8,
+            20
+          ],
+          "angle": 90,
+          "spread": 80,
+          "gravity": 40,
+          "drag": 1.0,
+          "life": [
+            8,
+            14
+          ],
+          "role": "dark"
+        }
+      },
+      {
+        "id": "spores",
+        "at": "release",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "spark",
+          "count": "${spore_count}",
+          "speed": [
+            10,
+            28
+          ],
+          "angle": 0,
+          "spread": 360,
+          "length": [
+            2,
+            1
+          ],
+          "life": [
+            4,
+            10
+          ],
+          "gravity": -2,
+          "role": "spark"
+        }
+      }
+    ]
+  }
+}

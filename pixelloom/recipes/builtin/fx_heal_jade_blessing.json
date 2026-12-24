@@ -1,0 +1,289 @@
+{
+  "id": "fx_heal_jade_blessing",
+  "name": "翠玉祝福",
+  "kind": "glow",
+  "domain": "vfx",
+  "recipe_version": 1,
+  "intent": [
+    "治疗回复",
+    "自然回复",
+    "持续治疗",
+    "场景氛围"
+  ],
+  "tags": [
+    "heal",
+    "blessing",
+    "nature",
+    "factory_v1",
+    "skill:status",
+    "skill:environment",
+    "skill:feedback"
+  ],
+  "description": "翠玉祝福：heal 类 VFX 配方（矩阵标准套件）。",
+  "slots": {
+    "palette": {
+      "type": "palette",
+      "default": "gale_jade",
+      "intent": "元素/情绪色板"
+    },
+    "direction_deg": {
+      "type": "number",
+      "default": 0.0,
+      "min": -180,
+      "max": 180,
+      "intent": "方向（0=右，顺时针）"
+    },
+    "power": {
+      "type": "number",
+      "default": 0.68,
+      "min": 0,
+      "max": 1,
+      "intent": "威力/强度：控制尺寸/数量/亮度"
+    },
+    "size": {
+      "type": "number",
+      "default": 1.03,
+      "min": 0.5,
+      "max": 2.0,
+      "intent": "整体尺寸倍率"
+    },
+    "seed": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "intent": "随机种子（确定性）"
+    }
+  },
+  "derived": {
+    "aura_r": "round(lerp(8, 11, power) * min(size, 1.1))",
+    "ring_r": "round(lerp(13, 17, power) * min(size, 1.05))",
+    "mote_count": "round(lerp(6, 10, power))",
+    "star_count": "round(lerp(2, 4, power))"
+  },
+  "template": {
+    "kind": "glow",
+    "canvas": {
+      "width": 64,
+      "height": 64
+    },
+    "timing": {
+      "fps": 24,
+      "frames": 22
+    },
+    "pivot": {
+      "x": 32,
+      "y": 32
+    },
+    "anchors": {
+      "origin": {
+        "x": 32,
+        "y": 32
+      }
+    },
+    "palette": "${palette}",
+    "seed": "${seed}",
+    "engine_hints": {
+      "body": "heal",
+      "hitstop_ms": 0,
+      "screen_shake_px": 0,
+      "flash_max_per_second": 3,
+      "skill_tags": [
+        "status",
+        "environment",
+        "feedback"
+      ],
+      "use_cases": [
+        "自然回复",
+        "持续治疗",
+        "场景氛围"
+      ],
+      "genre": [
+        "fantasy",
+        "action"
+      ],
+      "phase": [
+        "windup",
+        "fade"
+      ],
+      "audio_hints": {
+        "impact_type": "chime",
+        "freq_bias": "high",
+        "duration_ms": 650,
+        "loop": false,
+        "sfx_tags": [
+          "heal",
+          "chime",
+          "buff"
+        ]
+      },
+      "source_asset_id": "",
+      "reskin_supported": true,
+      "local_asset_slot": ""
+    },
+    "events": [
+      {
+        "name": "windup",
+        "frame": 0
+      },
+      {
+        "name": "release",
+        "frame": 5
+      },
+      {
+        "name": "fade_start",
+        "frame": 13
+      }
+    ],
+    "layers": [
+      {
+        "id": "aura",
+        "at": 0,
+        "origin": "origin",
+        "duration": 22,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": "${aura_r}",
+          "falloff": "quad",
+          "intensity": 0.6,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.3
+          ],
+          [
+            4,
+            0.55
+          ],
+          [
+            12,
+            0.45
+          ],
+          [
+            21,
+            0.25
+          ]
+        ]
+      },
+      {
+        "id": "core_flash",
+        "at": "release",
+        "origin": "origin",
+        "duration": 3,
+        "blend": "add",
+        "atom": {
+          "type": "flash",
+          "shape": "star",
+          "radius": 7,
+          "intensity": 0.75,
+          "role": "core",
+          "ease": "ease_out_quad"
+        }
+      },
+      {
+        "id": "bloom_ring",
+        "at": "release",
+        "origin": "origin",
+        "duration": 10,
+        "blend": "normal",
+        "atom": {
+          "type": "shockwave",
+          "radius": [
+            3,
+            "${ring_r}"
+          ],
+          "thickness": [
+            3,
+            1
+          ],
+          "aspect": 1.0,
+          "rotation": 0,
+          "ease": "ease_out_quad",
+          "role": "edge"
+        }
+      },
+      {
+        "id": "stars",
+        "at": "release",
+        "origin": "origin",
+        "duration": 8,
+        "blend": "normal",
+        "atom": {
+          "type": "hit_star",
+          "count": "${star_count}",
+          "radius": [
+            4,
+            8
+          ],
+          "size": 1,
+          "spin": 18,
+          "squash": 0.55,
+          "phase": 0,
+          "role": "spark"
+        }
+      },
+      {
+        "id": "motes",
+        "at": "release",
+        "origin": "origin",
+        "duration": 14,
+        "blend": "add",
+        "atom": {
+          "type": "particle_burst",
+          "count": "${mote_count}",
+          "speed": [
+            8,
+            18
+          ],
+          "angle": -90,
+          "spread": 130,
+          "gravity": -8,
+          "drag": 1.2,
+          "life": [
+            10,
+            14
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "shape": "dot",
+          "role": "spark"
+        }
+      },
+      {
+        "id": "afterglow",
+        "at": "release",
+        "origin": "origin",
+        "duration": 17,
+        "blend": "add",
+        "atom": {
+          "type": "glow",
+          "radius": 9,
+          "falloff": "quad",
+          "intensity": 0.5,
+          "pulse": "steady",
+          "role": "hot"
+        },
+        "opacity": [
+          [
+            0,
+            0.45
+          ],
+          [
+            6,
+            0.4
+          ],
+          [
+            16,
+            0.25
+          ]
+        ]
+      }
+    ]
+  }
+}

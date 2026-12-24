@@ -1,0 +1,50 @@
+{
+  "id": "arcane_violet",
+  "name": "奥术紫",
+  "version": 1,
+  "element": "arcane",
+  "accent": "#ffd0ff",
+  "intent": [
+    "奥术",
+    "魔法",
+    "能量",
+    "紫色",
+    "闪电"
+  ],
+  "tags": [
+    "arcane",
+    "magic",
+    "violet",
+    "energy"
+  ],
+  "roles": {
+    "core": "#fbf0ff",
+    "hot": "#e0b3ff",
+    "mid": "#b466ff",
+    "edge": "#7a34d6",
+    "dark": "#36175f",
+    "glow": "#c98bff",
+    "smoke": "#3f3357",
+    "spark": "#f3dcff",
+    "outline": "#160a26"
+  },
+  "ramp": [
+    "#fbf0ff",
+    "#e0b3ff",
+    "#b466ff",
+    "#7a34d6",
+    "#36175f"
+  ],
+  "ramp_roles": [
+    "core",
+    "hot",
+    "mid",
+    "edge",
+    "dark"
+  ],
+  "blend_hints": {
+    "glow": "add",
+    "core": "normal"
+  },
+  "usage": "奥术爆炸、魔法飞弹、紫色雷电与召唤法阵。"
+}

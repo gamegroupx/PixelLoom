@@ -1,0 +1,539 @@
+{
+  "pack_id": "ui_ornaments",
+  "license": "original",
+  "stencils": [
+    {
+      "id": "ui_cursor",
+      "category": "ui",
+      "tags": [
+        "ui",
+        "cursor"
+      ],
+      "size": {
+        "w": 12,
+        "h": 12
+      },
+      "grid": [
+        "OO..........",
+        "OEO.........",
+        "OEEO........",
+        "OEEEO.......",
+        "OEEEEO......",
+        "OEEEEEO.....",
+        "OEEEEEEO....",
+        "OEEEEEEEO...",
+        "OEEEEOOOOO..",
+        "OEEOEO......",
+        "OEO.OEO.....",
+        "OO...OO....."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_diamond",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "diamond"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "...OO...",
+        "..OHHO..",
+        ".OHHMEO.",
+        "OHHMMEEO",
+        "OHMMEEEO",
+        ".OMMEEO.",
+        "..OEEO..",
+        "...OO..."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_rivet",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "rivet"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "........",
+        "..OOOO..",
+        ".OHHMEO.",
+        ".OHMMEO.",
+        ".OMMEEO.",
+        "..OOOO..",
+        "........",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_spark",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "spark",
+        "icon"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "...S....",
+        "...H....",
+        "..OHO...",
+        "SHOHHOS.",
+        "..OHO...",
+        "...H....",
+        "...S....",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_rune_a",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "rune"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "..OOOO..",
+        "..OHHO..",
+        "..OHMO..",
+        "..OHMO..",
+        "..OHMO..",
+        "..OHMO..",
+        "..OHHO..",
+        "..OOOO.."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_rune_b",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "rune"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "........",
+        ".OO..OO.",
+        ".OHOOHO.",
+        "..OHHO..",
+        "..OHHO..",
+        ".OHOOHO.",
+        ".OO..OO.",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "orn_spark2",
+      "category": "ornament",
+      "tags": [
+        "ornament",
+        "spark"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "........",
+        "....S...",
+        "...OHO..",
+        ".SOHHHO.",
+        "...OHO..",
+        "....S...",
+        "........",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_heart",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "heart"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "........",
+        "..OO.OO.",
+        ".OHHOHHO",
+        ".OHHMMHO",
+        ".OHMMMEO",
+        "..OHMEO.",
+        "...OEO..",
+        "....O..."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_bolt",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "bolt"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "...OO...",
+        "..OHO...",
+        "..OHO...",
+        ".OHHHO..",
+        "..OHHO..",
+        "..OEO...",
+        "..OE....",
+        "..O....."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_coin_small",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "coin"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "..OOOO..",
+        ".OHHHHO.",
+        "OHMOOMHO",
+        "OHMCCMHO",
+        "OHMCCMHO",
+        ".OHMMHO.",
+        "..OHHO..",
+        "...OO..."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_keycap",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "key"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "OOOOOOOO",
+        "OHMMMMHO",
+        "OOMOOMMO",
+        "OOMOOMMO",
+        "OOMOOMMO",
+        "OOMOOMMO",
+        "OHMMMMHO",
+        "OOOOOOOO"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_arrow",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "arrow"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "...OO...",
+        "..OHHO..",
+        ".OHMMHO.",
+        "OHMMMMEO",
+        "OHMMMEEO",
+        ".OHMMEO.",
+        "..OEEO..",
+        "...OO..."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_star",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "star"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "...OO...",
+        "..OHHO..",
+        "OOOHHOOO",
+        "OHHHHHHO",
+        ".OHHHHO.",
+        "..OHHO..",
+        ".OHOOHO.",
+        ".OO..OO."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_corner",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "corner"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "OOOOOO..",
+        "OHHHHHO.",
+        "OHMMMO..",
+        "OHMOO...",
+        "OHMO....",
+        "OHO.....",
+        "OO......",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_gem_small",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "gem"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "..OOOO..",
+        ".OHHHO..",
+        "OHMMEEO.",
+        ".OMMEEO.",
+        "..OEEO..",
+        "...OO...",
+        "........",
+        "........"
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    },
+    {
+      "id": "ui_skull_small",
+      "category": "ornament",
+      "tags": [
+        "ui",
+        "skull"
+      ],
+      "size": {
+        "w": 8,
+        "h": 8
+      },
+      "grid": [
+        "..OOOO..",
+        ".OHHHHO.",
+        "OHOOHOHO",
+        "OHOOHOHO",
+        ".OHHHHO.",
+        "..OMMO..",
+        ".OMMMMO.",
+        "..OOOO.."
+      ],
+      "chars": {
+        "O": "outline",
+        "D": "dark",
+        "E": "edge",
+        "M": "mid",
+        "H": "hot",
+        "C": "core",
+        "S": "spark",
+        "G": "glow"
+      },
+      "license": "original"
+    }
+  ]
+}

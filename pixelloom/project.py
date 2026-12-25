@@ -1231,8 +1231,29 @@ def _prepare_export_asset(settings, conn, row, cfg: dict, style: dict, *, includ
         files[f"{logical_id}/metadata.json"] = (json.dumps(art_meta, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
         eff = adir / "effect.json"
         files[f"{logical_id}/effect.json"] = eff.read_bytes() if eff.is_file() else (json.dumps(spec, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        from .export import slugify
+        from .export.godot import build_godot_tres
+
+        tres_name = str(pxf2.get("godot_tres") or f"{slugify(spec.get('name') or 'effect')}.tres")
+        asset_root_rel = str(cfg.get("asset_root", "assets/pixelloom")).strip("/")
+        files[f"{logical_id}/{tres_name}"] = build_godot_tres(
+            art_meta,
+            texture_path=f"res://{asset_root_rel}/{logical_id}/spritesheet.png",
+        ).encode("utf-8")
+        for audio in pxf2.get("audio") or []:
+            rel_audio = str(audio.get("file") or "")
+            if rel_audio:
+                src_audio = adir / rel_audio
+                if src_audio.is_file():
+                    files[f"{logical_id}/{rel_audio}"] = src_audio.read_bytes()
         primary = f"{logical_id}/spritesheet.png"
         godot = _vfx_godot_hints(loom_meta)
+    license_name = str(pxf2.get("license_file") or "")
+    if license_name:
+        src_license = adir / license_name
+        target_license = f"{logical_id}/{license_name}"
+        if src_license.is_file() and target_license not in files:
+            files[target_license] = src_license.read_bytes()
     pivot = loom_meta.get("pivot") or {}
     meta_compact = {
         "pivot": [pivot.get("x", 0), pivot.get("y", 0)],

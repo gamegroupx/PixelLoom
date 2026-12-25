@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import shutil
 import subprocess
 import sys
 import venv
@@ -30,6 +31,37 @@ def fail(message: str) -> NoReturn:
     raise SystemExit(1)
 
 
+def version_help(current: str = "", extra: str = "") -> str:
+    cur = f"当前是 Python {current}。" if current else ""
+    lines = [
+        f"PixelLoom 需要 Python 3.10 或更高版本。{cur}",
+        "请先安装 Python 3.10+：",
+        "  macOS / Windows：从 https://www.python.org/downloads/ 下载 Python 3.11 或更新版本安装",
+        "    （Windows 安装时勾选 “Add python.exe to PATH”）",
+        "  macOS 也可以用 Homebrew：brew install python@3.12",
+        "装好后用新版本重新运行本脚本（python install.py）；如果机器上已有较新的 Python，也可以用它直接运行。",
+    ]
+    if extra:
+        lines.append(extra)
+    return "\n".join(lines)
+
+
+def py_version(python: Path) -> tuple[int, int] | None:
+    try:
+        out = subprocess.run(
+            [str(python), "-c", "import sys; print('%d.%d' % sys.version_info[:2])"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        major, minor = out.split(".")
+        return int(major), int(minor)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _ver_text(ver: tuple[int, int] | None) -> str:
+    return f"{ver[0]}.{ver[1]}" if ver else "未知"
+
+
 def venv_python(venv_dir: Path) -> Path:
     if os.name == "nt":
         return venv_dir / "Scripts" / "python.exe"
@@ -44,16 +76,24 @@ def run(cmd: list[str], **kwargs) -> None:
 def ensure_venv(venv_dir: Path) -> Path:
     python = venv_python(venv_dir)
     if python.exists():
-        print(f"复用已有环境：{venv_dir}")
-        return python
+        ver = py_version(python)
+        if ver is not None and ver >= MIN_PYTHON:
+            print(f"复用已有环境：{venv_dir}")
+            return python
+        print(f"已有环境 {venv_dir} 使用的是 Python {_ver_text(ver)}，低于 3.10，删除后重新创建…")
+        shutil.rmtree(venv_dir, ignore_errors=True)
     print(f"创建虚拟环境：{venv_dir}")
     venv.EnvBuilder(with_pip=True, clear=False).create(str(venv_dir))
     if not python.exists():
         fail("虚拟环境创建失败，没找到解释器")
+    ver = py_version(python)
+    if ver is None or ver < MIN_PYTHON:
+        fail(version_help(_ver_text(ver)))
     return python
 
 
 def check_python(python: Path) -> bool:
+    version = ""
     try:
         version = subprocess.run(
             [str(python), "-c", "import sys; print('%d.%d' % sys.version_info[:2])"],
@@ -62,10 +102,13 @@ def check_python(python: Path) -> bool:
         ok = tuple(int(x) for x in version.split(".")) >= MIN_PYTHON
     except Exception:  # noqa: BLE001
         ok = False
-    deps = subprocess.run(
-        [str(python), "-c", "import fastapi, uvicorn, numpy, PIL"],
-        capture_output=True,
-    ).returncode == 0
+    try:
+        deps = subprocess.run(
+            [str(python), "-c", "import fastapi, uvicorn, numpy, PIL"],
+            capture_output=True,
+        ).returncode == 0
+    except Exception:  # noqa: BLE001
+        deps = False
     print(f"Python {version or '?'}：{'✔' if ok else '✘ 需要 3.10+'}；运行依赖：{'✔' if deps else '✘ 未安装'}")
     return ok and deps
 
@@ -93,10 +136,20 @@ def main() -> int:
         target_python = venv_python(VENV_DIR)
 
     if args.check:
+        if not args.system and not args.env and not target_python.exists():
+            target_python = Path(sys.executable)
         return 0 if check_python(target_python) else 1
 
     if not args.system and not args.env:
+        sys_ver = py_version(Path(sys.executable))
+        if sys_ver is None or sys_ver < MIN_PYTHON:
+            fail(version_help(_ver_text(sys_ver)))
         target_python = ensure_venv(VENV_DIR)
+    elif args.env or args.system:
+        ver = py_version(target_python)
+        if ver is None or ver < MIN_PYTHON:
+            extra = f"目标解释器：{target_python}"
+            fail(version_help(_ver_text(ver), extra))
 
     install_deps(target_python)
 

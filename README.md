@@ -1,116 +1,140 @@
 # PixelLoom
 
-**免费 · 开源（MIT） · 面向所有做游戏的人**
+**免费开源（MIT）的像素美术与特效创作工具，同时提供本地素材管理**
 
-PixelLoom 是一个像素美术与特效资产库 + 生成工具 + 本地素材管理器：
-内置 **396 个程序化生成配方**（178 个特效 + 218 个图标/道具/地砖/UI 美术）、**324 套可浏览资产目录**（30 个主题套件）与 **24 套内置样例**，
-可以通过 **AI Agent（MCP）**、命令行或本地页面直接生成、预览并导出你需要的像素素材；
-同时可以把电脑里的图片、音频、视频、模型素材扫描索引成本地素材库，用一句中文就能搜到。
+PixelLoom 用于制作像素风格的特效、技能表现、图标、道具、地砖和 UI，也能管理本地的图片、音频、视频、3D 模型和动作文件。内置 396 个程序化生成配方（178 个特效 + 218 个美术素材）、12 套配色方案、324 套展示资产和 24 套完整样例，配色与参数可调整，生成结果可直接导出为序列帧、图集或 Godot 4 资源。
 
-全部代码、配方与生成出的素材都以 **MIT** 许可证开源，可免费商用。不需要 GPU、Node 或 ffmpeg，Python 3.10+ 即可运行。
+工具提供本地页面、命令行、REST 接口和 MCP 服务，既可独立使用，也可接入 Trae、Qoder、Cursor、Claude 等 AI 工具。全部代码和生成素材采用 MIT 许可证，可免费商用；运行只需要 Python 3.10 或更高版本，不需要 GPU、Node 或 ffmpeg。
 
----
+## 功能
 
-## 第一部分：功能与能力
+### 像素特效
+内置 178 个特效配方，覆盖战斗反馈与技能演出：爆炸、火球、新星、命中、斩击、重击、处决、弹道、拖尾、激光、雷电、护盾、治疗、Boss 技能预警、冲击波、连击计数、环境氛围、天气、转场和 UI 提示等。每个特效由配色、原子图层和时序事件组成，支持 8 种元素变体（火、冰、雷、风、毒、圣、暗、霓虹），可批量生成不同强度、尺寸和方向的版本。
 
-### 1. 像素特效（VFX）
+### 像素美术
+内置 218 个美术配方，覆盖技能、物品、装备、状态图标，武器、药水、宝箱、材料等道具，地砖，以及 UI 面板、按钮、进度条和光标。图标支持 16px 和 24px 两种原生尺寸，配方基于字符网格模板绘制。
 
-178 个特效配方，覆盖像素游戏最常用的战斗与演出反馈：
+### 本地素材库
+可以识别任意素材文件夹并原地建立索引，不移动、不复制、不修改原文件。支持图片、音频（音效、人声、背景音乐）、视频、3D 模型和动作文件，支持中文自然语言检索、分类筛选、手动标签、上传和音频波形查看。素材库中的图片可以作为用户素材参与特效换皮，也可以从中提取主色生成专用配色。生成的素材与已有素材可在同一个检索入口中找到。
 
-- 爆炸 / 火球 / 新星 / 余烬、命中 / 斩击 / 重击 / 处决、激光 / 光束 / 炮击、雷电 / 连锁闪电
-- 拖尾 / 弹道 / 抛射物、蓄力 / 护盾 / 治疗 / 增益、Boss 技能预警 / 震屏 / 冲击波
-- 环境氛围 / 天气 / 转场 / 位移、UI 提示 / 连击计数 / 按钮反馈
+### 配色与风格
+提供 12 套内置配色方案，覆盖火、冰、雷、风、毒、圣、暗、霓虹及常用 UI 配色。支持创建自定义配色（手动填写或从图片自动取色），让生成结果贴合已有美术风格。另有 4 套风格预设，绑定 Godot 4 工程后可以统一管理整套素材的配色与风格，并检查是否存在风格偏离。
 
-每个特效都是声明式 JSON（调色板 × 原子图层 × 时序事件），支持 **8 种元素变体**（火/冰/雷/风/毒/圣/暗/霓虹）、**用户素材换皮**与 **批量变体生成**。
+### 导出与游戏中的使用
+生成结果支持导出为 PNG 序列帧、Aseprite 兼容图集（spritesheet + metadata）、Godot 4 SpriteFrames 资源，以及程序合成的起手、命中、收尾三类音效，并附带来源与授权清单。
 
-### 2. 像素美术（Art）
+导出的 `metadata.json` 记录播放帧率（`meta.pixelloom.fps`）、事件帧（`meta.pixelloom.events` 与 `meta.frameTags`）、动作时序（`meta.pixelloom.act`，含命中停顿、震屏、击退等参数）和音效位置，可用于对齐游戏内的动作节奏与打击反馈。
 
-218 个美术配方，覆盖游戏内常见的静态与 UI 素材：
+Godot 4 工程可以绑定为项目上下文：导出时按清单增量同步到 `assets/pixelloom/`，其中每个特效包含 `spritesheet.png`、`metadata.json`、`effect.json`、可直接拖入场景的 `.tres`（SpriteFrames）和 `audio/` 音效；重复执行不会重复写入，风格更新后可重新生成并同步，不会改动工程原有的场景、脚本和资源文件。非 Godot 引擎可以直接使用序列帧、图集和 metadata。
 
-- 图标（技能 / 物品 / 装备 / 状态）、道具（武器 / 药水 / 宝箱 / 材料）
-- 地砖与地块、UI 面板 / 按钮 / 进度条 / 光标
+### AI 工具接入
+通过 MCP 协议（stdio 或 HTTP）接入 AI 工具，也可以用 REST 接口和命令行完成同样的操作。AI 可以查询配方与配色、生成预览、按需调整参数、检索和整理本地素材、同步素材库、导出素材、检查风格以及批量生成。默认提供 15 个核心工具，可切换为 23 个工具的完整工具集，另有扩展工具集用于扩展资产的查看、推荐与调整；具体工具清单可通过自描述接口查询。
 
-带 StyleProfile 风格档与风格门禁，能保证同一项目里生成出来的素材配色和风格统一，并增量导出到 Godot 4 工程。
+## 素材管理
 
-### 3. 资产目录与样例
+面对已有素材，PixelLoom 只建立索引，不移动、不复制、不修改原文件。
 
-- **324 套资产展示目录**：30 个主题套件（战斗反馈、Boss 战、元素技能、UI 套件等），内置 4 帧预览图，可在本地页面按分类/风格/关键词浏览与播放。
-- **24 套完整样例**：帧序列、spritesheet、metadata、音效与配方随仓库提供，可直接打开查看或作为样例渲染导出。
-- **扩展生成管线**：`pixelloom/expansion` 可按配方矩阵在本地批量生成 3,240 套资产（全量产物体积较大，通过 Release 提供下载，也可以本地一键重新生成）。
+- **登记**：打开本地素材库页面（`http://localhost:3000/library/`），点「识别文件夹」选择电脑里的素材文件夹；也可以把文件放进 `~/PixelLoom/library/assets/` 并在页面拖拽上传，或运行 `python -m pixelloom register-library --path <目录> --label <名称>`。登记后自动在后台扫描，不需要搬动原文件。
+- **查找与整理**：扫描完成后即可在页面搜索框用中文检索（如「男声 洞穴 战斗」「命中 音效」），也支持按类型与目录筛选、手动标签和音频波形查看；音频会自动区分音效、人声和背景音乐。
+- **检索范围**：素材库页面和 `/library/api/v1/search` 直接检索本地素材；统一检索（`/api/v1/search`、`pixelloom search`、MCP `search_assets`）合并生成素材与本地素材，本地素材运行一次 `python -m pixelloom sync`（或调用 `sync_library`）同步后即可查到。
+- **复用**：素材可作为用户素材参与特效换皮，也可从图片自动取色生成配色；换皮产物是新的生成素材，原图保持不变。
+- **维护**：索引位于 `~/PixelLoom/library/.index/`，可以随时删除后重新扫描，不影响原始文件。
 
-### 4. 确定性导出
+## 自定义与扩展
 
-- PNG 帧序列、Aseprite 兼容的 `spritesheet.png` + `metadata.json`
-- Godot 4 `SpriteFrames` `.tres` 资源
-- 每套特效自带 3 个程序合成骨架音（cast / impact / tail，峰值对齐事件帧）
-- 每个导出包附 `LICENSE.txt`（来源与授权清单）与 `README.txt`
+- **调整参数**：同一配方修改配色、强度、尺寸、方向或随机种子即可得到不同效果；8 元素变体可一次生成整套主题。
+- **素材换皮**：基于已有图片生成叠加系统特效的版本，或将素材配色统一到指定配色。
+- **新增特效与图标**：复制最接近的配方 JSON，调整槽位、时序事件和图层，或新增美术字符模板；用 `validate`、`check`、`render` 逐步验证。自定义配方目录可通过环境变量 `PIXELLOOM_RECIPE_DIR` 指定。
+- **自定义配色**：在 `~/PixelLoom/user_palettes/` 放置配色文件，或运行 `python -m pixelloom swap-palette` 注册（支持从图片自动取色），生成时通过 `--palette <id>` 使用。配色校验规则见 [docs/使用指南.md](docs/使用指南.md) 第 5 节。
+- **批量与扩展**：内置批量任务一次最多生成 64 个变体；扩展管线 `pixelloom/expansion` 可在本地生成 3,240 套扩展资产目录。仓库附带 24 套完整样例和 324 套展示资产，可作为参考。
 
-同一份 spec 永远得到完全相同的像素结果（确定性 seed），方便版本管理与回归校验。
+## 第一次使用
 
-### 5. AI Agent 原生接入（MCP + REST）
+整个流程不需要写代码，也不需要安装 Git。
 
-- **本地 MCP Server**：同时支持 **stdio** 与 **Streamable HTTP**，可接入 WorkBuddy、Trae、Qoder、Cursor、Claude 等 AI 编程助手。
-- **REST API + 能力发现**：`GET /api/v1/discovery` 自描述全部能力、配方目录与接入方式；FastAPI 自动文档位于 `/docs`。
-- 典型链路：`list_recipes → compose_effect / compose_art → render_effect / render_art → export_asset / export_project`。Agent 只要一句话，就能完成“找素材 → 生成 → 导出到你项目”的全流程。
+### 准备工作：确认 Python 版本
 
-### 6. 本地素材库（资源管理器）
-
-- 识别任意本地文件夹原地建立索引（不移动、不复制文件），也支持上传素材入库。
-- 支持图片、音频（音效/人声/音乐）、视频、3D 模型、动作文件。
-- 中文自然语言检索（`"男声 洞穴 战斗"`），内置同义词与手工标签，毫秒级返回本地路径；可选接任意 OpenAI / Anthropic 兼容模型增强查询理解。
-- 与资产生成打通：素材库里的图片可以作为“用户素材”参与特效换皮（只读引用，不复制原文件）。
-
-### 7. 风格与工程上下文
-
-- 可选绑定 Godot 4 项目：`init_project → compose/render → export_project`，增量落盘到 `assets/pixelloom/`，自动记录 manifest 与导出状态。
-- 4 套内置 StyleProfile 预设，风格变更只走 `update_style`，可检查已有资产是否过期（stale）。
-
----
-
-## 第二部分：快速开始（安装、配置与使用）
-
-### 方式一：让 AI 帮你安装并启动（推荐）
-
-把整个仓库目录交给能读取文件和运行终端的 AI 工具（或打开准备存放项目的目录），发送下面这段：
-
-```text
-请帮我在这台电脑上安装并启动 PixelLoom（一个开源像素美术与特效资产库）。
-1. 优先使用当前目录已有的源码；没有的话从 https://github.com/gamegroupx/PixelLoom 下载或 git clone 到新目录。
-2. 检查 Python 3.10+；在仓库根目录运行 python3 install.py（会自动创建 .venv 并安装依赖），或手动 pip install -r requirements.txt && pip install -e .。
-3. 运行 python3 -m pixelloom serve 启动本地服务，确认 http://localhost:3000/api/v1/health 返回正常并保持运行。
-4. 把 PixelLoom 接入我的 MCP 客户端：HTTP 使用 http://localhost:3000/mcp，或 stdio 使用命令 python3 -m pixelloom mcp。
-5. 告诉我服务地址、素材库页面（http://localhost:3000/library/）以及如何重启。
-```
-
-### 方式二：手动安装
-
-要求：Python 3.10+。
+PixelLoom 需要 **Python 3.10 或更高版本**。打开终端（Windows 用 PowerShell 或 cmd），输入 `python3 --version`（Windows 输入 `python --version`）：
 
 ```bash
-git clone https://github.com/gamegroupx/PixelLoom
-cd PixelLoom
-
-# 创建虚拟环境并安装依赖（推荐）
-python3 install.py
-# 或手动：
-# python3 -m venv .venv && source .venv/bin/activate
-# python -m pip install -r requirements.txt && python -m pip install -e .
-
-# 启动本地服务（会自动打开浏览器）
-python -m pixelloom serve --open
-# 也可以直接用启动脚本：./start.sh（macOS 可双击 start.command，Windows 双击 start.bat）
+python3 --version
 ```
 
-启动后：
+- 显示 3.10 及以上：可以直接进入下一步。
+- 显示 3.9 或更低，或者提示找不到命令：先到 [python.org/downloads](https://www.python.org/downloads/) 下载 Python 3.11 或更新版本安装（Windows 安装时勾选 **Add python.exe to PATH**）；使用 macOS 也可以运行 `brew install python@3.12`。装好后再用新版本重新打开终端操作。
 
-- **资产库页面**：`http://localhost:3000/` — 浏览、筛选、播放预览 324 套资产，查看调用示例
-- **本地素材库**：`http://localhost:3000/library/` — 识别文件夹、上传、标签、中文检索
-- **接入 Agent**：页面顶部「接入 Agent」标签，或下方 MCP 配置
-- **REST API 文档**：`http://localhost:3000/docs`
+### 第 1 步：下载 PixelLoom
 
-### 接入你的 AI Agent（MCP）
+两种方式任选其一：
 
-**HTTP 方式**（先启动上面的本地服务）：
+- **浏览器下载**：打开 [GitHub 仓库页面](https://github.com/gamegroupx/PixelLoom)，点击绿色 **Code** 按钮 → **Download ZIP**，不需要安装 Git。
+- **压缩包**：如果已经拿到 `pixelloom-0.2.0.zip`，直接保存即可。
+
+把压缩包解压到一个固定文件夹（例如「文档 / PixelLoom」），后面所有操作都在这个文件夹里进行。
+
+### 第 2 步：让 AI 助手安装、启动并连接
+
+如果电脑里装有 Trae、Cursor、Qoder、Claude 等 AI 工具，这一步可以完全交给它完成：
+
+1. 用 AI 助手打开刚解压出来的 PixelLoom 文件夹。
+2. 新建对话，发送下面这段话：
+
+```text
+请帮我安装并启动 PixelLoom：进入当前 PixelLoom 文件夹，安装依赖并启动本地服务（启用完整工具集 --toolset full），确认 http://localhost:3000/api/v1/health 返回正常；然后把 PixelLoom 接入当前 AI 工具的 MCP，地址是 http://localhost:3000/mcp。完成后告诉我资产库页面和素材库页面的地址。
+```
+
+AI 会检查 Python 版本、运行安装脚本、启动本地服务，并给出 MCP 配置。成功后：
+
+- 资产库页面：`http://localhost:3000/`（可以看到 324 套展示资产）
+- 本地素材库：`http://localhost:3000/library/`
+
+### 第 3 步：在游戏工程里做第一件特效
+
+1. 用同一个 AI 助手打开自己的游戏工程文件夹（Godot 4 或其他引擎工程都可以），新建对话。
+2. 发送下面这句话：
+
+```text
+用 PixelLoom 给这个游戏工程做一个火焰爆炸特效。先把工程绑定到 PixelLoom，选一个合适的配方做出预览给我看；我确认后再导出到工程里，并告诉我怎么在游戏里使用（Godot 4 优先用导出的 .tres，其他引擎用图片和图集说明）。
+```
+
+3. AI 会先查询配方、生成预览；确认后，工程目录里会出现 `assets/pixelloom/`，其中包含 `spritesheet.png`、`metadata.json`、`effect.json`、`audio/` 音效和 `.tres`。如果不满意，可以让它换配色、换配方或调整大小后重新生成。
+
+也可以在对话里直接提高要求，例如：「做一个冰霜大范围的技能冲击波，配色参考 `fire_ember`」「给我的技能栏生成 16px 的图标」「把爆炸的震屏和停顿时长调强一点」。所有生成结果都可以在 `http://localhost:3000/` 里浏览和播放。
+
+### 第 4 步：管理已有的美术、音效素材
+
+1. 打开 `http://localhost:3000/library/`，点「识别文件夹」选择存放素材的文件夹（例如游戏的 `assets/` 目录）。
+2. 等页面提示扫描完成后，在搜索框输入中文，例如「火」「命中」「按钮」，就能找到自己的图片或音效，页面会给出本地路径并支持播放预览。
+3. 需要时可以让 AI 助手用这些素材做特效换皮，或从图片中提取配色生成专用配色。
+
+### 手动启动（不使用 AI 助手时）
+
+在解压后的 PixelLoom 文件夹里运行：
+
+```bash
+# macOS / Linux
+python3 install.py
+.venv/bin/python -m pixelloom serve --open
+
+# Windows PowerShell
+python install.py
+.venv\Scripts\python.exe -m pixelloom serve --open
+```
+
+也可以直接双击文件夹里的启动脚本：macOS 双击 `start.command`，Windows 双击 `start.bat`（首次使用前仍需先运行一次 `install.py` 安装依赖）。
+
+服务默认监听 `http://127.0.0.1:3000`。如果端口被占用，可以加 `--port 3100` 换一个端口；需要完整工具集（素材库同步、批量、换皮、更新风格等）时，在启动命令后加 `--toolset full`，例如 `.venv/bin/python -m pixelloom serve --open --toolset full`。
+
+### 常见卡点
+
+- **运行 `python3 install.py` 提示需要 Python 3.10 或更高版本**：按上面的「准备工作」安装新版 Python，再用新版重新运行。安装脚本会自动重新创建虚拟环境。
+- **启动后浏览器打不开页面**：确认终端里服务仍在运行，并检查地址和端口是否与启动时输出的一致（默认 `http://127.0.0.1:3000`）。
+- **AI 助手里看不到 PixelLoom 工具**：确认本地服务正在运行，然后重启 AI 工具或重新加载 MCP 配置；stdio 方式需要把配置里的 `python3` 换成装好依赖的解释器绝对路径（例如 `.venv/bin/python`）。
+- **想同步素材库、批量生成或换皮**：这些功能在完整工具集里，用 `--toolset full` 启动服务即可。
+
+## 接入 AI 工具（MCP）
+
+**HTTP 方式**（先启动本地服务）：
 
 ```json
 {
@@ -123,116 +147,48 @@ python -m pixelloom serve --open
 }
 ```
 
-**stdio 方式**（不需要预先启动服务）：
+**stdio 方式**（不需要预先启动服务；把 `command` 换成 `.venv` 解释器的绝对路径）：
 
 ```json
 {
   "mcpServers": {
     "pixelloom": {
-      "command": "python3",
-      "args": ["-m", "pixelloom", "mcp"]
+      "command": "/path/to/PixelLoom/.venv/bin/python",
+      "args": ["-m", "pixelloom", "mcp", "--toolset", "full"]
     }
   }
 }
 ```
 
-> 如果使用虚拟环境，把 `python3` 换成 `.venv/bin/python` 的绝对路径（Windows 为 `.venv\Scripts\python.exe`）。
-> 更多客户端配置见 [examples/mcp-configs](examples/mcp-configs/) 与 [docs/MCP接入.md](docs/MCP接入.md)。
+把上面的 JSON 放进 AI 工具的 MCP 设置中并重启客户端。`command` 不能只写 `python3`：系统里的 `python3` 可能没装 PixelLoom 依赖，也可能版本低于 3.10。在 macOS / Linux 上，先进入 PixelLoom 文件夹运行 `pwd` 查看文件夹路径，再把 `command` 写成 `<该路径>/.venv/bin/python`；Windows 写成 `<该路径>\.venv\Scripts\python.exe`。`--toolset full` 可省略，省略时提供 15 个核心工具。更多客户端配置见 [examples/mcp-configs](examples/mcp-configs/) 与 [docs/MCP接入.md](docs/MCP接入.md)。
 
-连上后可以直接对 Agent 说：
+## 命令行常用命令
 
-```text
-用 PixelLoom 做一个火焰爆炸特效，导出 spritesheet 和 ZIP。
-用 PixelLoom 生成一套冰霜主题的技能栏图标，导出到我的 Godot 项目。
-```
-
-### 命令行速览
+以下命令都在 PixelLoom 文件夹里执行；`python` 指装好依赖的解释器（激活虚拟环境后用 `python`，或直接写 `.venv/bin/python`）。
 
 ```bash
-python -m pixelloom demo                       # 最小可运行演示：生成示例特效、批量、导出、素材库联动
-python -m pixelloom project-demo               # 《余烬守望》样例工程：图标/道具/地砖/UI/特效一整套
-python -m pixelloom palettes                   # 列出色彩单元（调色板）
-python -m pixelloom recipes --domain vfx       # 列出特效配方（--domain art 为美术配方）
-python -m pixelloom compose --recipe explosion_core --palette fire_ember
+python -m pixelloom serve                                   # 本地服务 + 页面 + 素材库 + /mcp
+python -m pixelloom serve --toolset full                    # 同上，HTTP MCP 启用完整工具集
+python -m pixelloom mcp --toolset full                      # stdio MCP 服务（完整工具集）
+python -m pixelloom register-library --path assets --label my_assets   # 登记素材目录
+python -m pixelloom search "火焰 爆炸"                       # 统一检索
+python -m pixelloom sync                                    # 同步本地素材库到统一检索
+python -m pixelloom palettes                                # 查看配色方案
+python -m pixelloom recipes --domain vfx                    # 查看特效配方（--domain art 为美术配方）
 python -m pixelloom render --recipe explosion_core --palette fire_ember
-python -m pixelloom export <asset_id> --format zip
-python -m pixelloom search "火焰 爆炸"          # 统一检索（生成素材 + 本地素材库）
-python -m pixelloom sync                        # 把本地素材库的素材同步进统一检索
-python -m pixelloom serve                       # 本地服务 + 预览页 + 素材库 + /mcp
-python -m pixelloom mcp                         # stdio MCP Server
+python -m pixelloom export <asset_id> --format zip          # zip / spritesheet / png_sequence / godot
+python -m pixelloom swap-palette --asset-id a_xxx --palette-id user_my_style --name "画面风格"
 ```
 
-### 配置
+配置在 `~/PixelLoom/pixelloom.toml`，首次启动自动生成；生成产物默认在 `~/PixelLoom/out/`；素材库默认目录为 `~/PixelLoom/library/assets/`。更多命令见 [docs/使用指南.md](docs/使用指南.md)。
 
-首次启动会在 `~/PixelLoom/pixelloom.toml` 生成配置文件，可以修改：
+## 文档与许可
 
-- `[storage]`：索引与导出产物目录
-- `[library]`：本地素材库主目录与索引目录（默认 `~/PixelLoom/library/`）
-- `[server]`：本地服务监听地址与端口
-- `[render]`：渲染并发、帧数/图层/粒子上限与批量变体上限
-- `[search]` / `[llm]`：素材库检索分页与可选的大模型查询理解（任意 OpenAI / Anthropic 兼容接口）
-
-仓库根目录的 [pixelloom.toml](pixelloom.toml) 是配置示例。环境变量 `PIXELLOOM_HOME` 可以指定另一套数据目录（测试或隔离环境）。完整说明见 [docs/使用指南.md](docs/使用指南.md)。
-
----
-
-## 第三部分：贡献与详情
-
-### 资产是怎么生成的
-
-PixelLoom 不存储大量贴图文件，而是把素材描述成可组合的声明式 JSON，再由纯 numpy + Pillow 确定性渲染：
-
-- **色彩单元（PaletteUnit）**：每个配色定义一组语义角色（主色/高光/阴影/能量色等），单帧严格限制在 6 色以内，天然符合像素画色数约定。
-- **原子图层（Atom）**：爆炸、粒子、光线、环、字形、切割等基础绘制单元，由调色板角色驱动颜色。
-- **时序事件（Timing / Act）**：帧数、FPS、前摇/命中/消散事件、命中停顿（freeze）、震屏幅度、击退位移。
-- **配方（Recipe）**：把上面的参数按槽位（palette/power/size/seed 等）组合成一套完整特效或图标。
-- **渲染与导出**：确定性渲染 → 质量门禁（色数/空帧/过曝/边缘溢出/循环接缝/确定性）→ 导出 PNG 序列、spritesheet、Godot `.tres` 与合成音效。
-- **资产工厂**：`pixelloom/asset_factory.py` 与 `pixelloom/expansion/` 在配方之上做矩阵化批量生成（元素/尺寸/方向/风格组合），产出主题套件与更大规模的资产库。
-
-完整原理、配方编写示例与批量生成命令见 **[docs/资产与生成.md](docs/资产与生成.md)**。
-
-### 如何贡献
-
-- **提交自己的素材/配方**：新增 `pixelloom/recipes/builtin/*.json` 或 `pixelloom/art/stencils/*.json`，或通过 `compose` / `render` 产出新的样例放到 `pixelloom/samples/`；提 PR 时附上预览图与生成命令。
-- **提交你生成的整套资产**：打包脚本可以把全量生成产物打成 zip，上传到 GitHub Release 供直接下载；仓库只保留生成代码、配方、样例与预览图。见 [docs/贡献指南.md](docs/贡献指南.md)。
-- **修 Bug / 加能力**：欢迎提 Issue 与 PR；改动后请运行测试：
-
-```bash
-python -m pip install -e ".[test]"
-python -m pytest -q
-```
-
-### 目录结构
-
-```text
-pixelloom/                核心包（配方/渲染/导出/素材库/MCP/服务）
-  recipes/builtin/      内置配方（特效 + 美术）
-  palettes/builtin/     内置调色板
-  art/stencils/         美术模板定义
-  patterns/             资产模式（受击反馈/弹道/连击/元素变体/换皮）
-  expansion/            扩展生成管线（可扩展到 3,240 套）
-  library/              本地素材管理器（扫描/索引/检索 + /library 页面）
-  samples/              24 套完整样例资产与配方
-  showcase_data/        324 套展示目录与预览图
-  service/              FastAPI 服务（REST + /mcp + 页面）
-  mcp/                  MCP 工具定义与处理
-  web/                  资产库页面
-  asset_factory.py      批量资产工厂
-docs/                   使用、MCP 接入、资产生成与贡献文档
-examples/mcp-configs/   常见 MCP 客户端配置示例
-tests/                  自动化测试
-scripts/                MCP 冒烟测试、发布打包脚本
-```
-
-### 文档
-
-- [docs/使用指南.md](docs/使用指南.md) — 页面功能、命令行、素材库、项目上下文与常见问题
-- [docs/MCP接入.md](docs/MCP接入.md) — MCP 客户端配置、工具面与 Agent 工作流
-- [docs/资产与生成.md](docs/资产与生成.md) — 生成原理、配方编写、批量工厂与扩展管线
-- [docs/贡献指南.md](docs/贡献指南.md) — 开发环境、测试、提交 PR 与发布 Release
-- [AGENTS.md](AGENTS.md) — 面向 AI Agent 的使用与安装指引
+- [docs/使用指南.md](docs/使用指南.md) — 页面功能、命令行、素材库、自定义配色与常见问题
+- [docs/MCP接入.md](docs/MCP接入.md) — MCP 配置、工具集与素材库调用方式
+- [docs/资产与生成.md](docs/资产与生成.md) — 生成原理、配方编写与批量扩展
+- [docs/贡献指南.md](docs/贡献指南.md) — 开发环境、测试与发布流程
+- [AGENTS.md](AGENTS.md) — 面向 AI 工具的完整使用指引
 - [CHANGELOG.md](CHANGELOG.md) — 版本变更
 
-### 许可证与致谢
-
-本项目及其生成的美术/音效素材以 **MIT** 许可证开源，详见 [LICENSE](LICENSE)。设计思路参考了部分开源像素特效项目，见 [pixelloom/THIRD_PARTY_NOTICES.md](pixelloom/THIRD_PARTY_NOTICES.md)。
+全部代码与生成的美术、音效素材采用 **MIT** 许可证，可免费商用，详见 [LICENSE](LICENSE)。

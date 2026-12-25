@@ -20,7 +20,7 @@ description: 使用 PixelLoom MCP 为 Godot 4 像素游戏生成并导出一致�
 - `list_recipes(domain="art", kind="art.icon" | "art.prop" | "art.tileset" | "art.ui_panel" | "art.ui_button" | "art.ui_bar" | "art.ui_cursor")`
 - `get_recipe(id)` → 看 `slots` 默认值/枚举、`example`。
 - `list_recipes(domain="vfx")` → 特效配方；`list_atoms(domain="art"|"vfx")` → 原子（默认分页简要，detail="full" 看字段）。
-- `list_palettes(detail="brief")` 或 `get_palette(id)`；仅使用风格 `palette_family` 内的色板。
+- `list_palettes(detail="brief")` 或 `get_palette(id)`；仅使用风格 `palette_family` 内的色板。用户色板（`~/PixelLoom/user_palettes/`，用 `register_user_palette` 或 `pixelloom swap-palette` 创建）需先用 `update_style` 加入 `palette_family` 才能通过门禁；`allow_outside_style=true` 仅用于预览。
 
 ## 2. 组合 → 渲染（只入库，不写工程）
 

@@ -102,6 +102,8 @@ def cmd_serve(args) -> int:
     settings = load_settings(args.home)
     if args.port:
         settings.port = args.port
+    if getattr(args, "toolset", None):
+        settings.toolset = args.toolset
     from .service import app as app_mod
 
     app_mod.settings = settings
@@ -758,6 +760,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--host", default=None)
     p.add_argument("--port", type=int, default=None)
     p.add_argument("--open", action="store_true")
+    p.add_argument("--toolset", default=None, choices=["core", "full", "expansion", "all"], help="HTTP MCP 工具面档位（默认 core）")
     p.set_defaults(func=cmd_serve)
 
     p = sub.add_parser("mcp", help="启动 MCP Server（stdio）")

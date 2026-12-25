@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "pixelloom": {
-      "command": "python3",
-      "args": ["-m", "pixelloom", "mcp"]
+      "command": "/path/to/PixelLoom/.venv/bin/python",
+      "args": ["-m", "pixelloom", "mcp", "--toolset", "full"]
     }
   }
 }

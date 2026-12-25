@@ -31,19 +31,19 @@ MCP 端点：`http://localhost:3000/mcp`（地址与端口以实际启动配置�
 {
   "mcpServers": {
     "pixelloom": {
-      "command": "python3",
-      "args": ["-m", "pixelloom", "mcp"]
+      "command": "/path/to/PixelLoom/.venv/bin/python",
+      "args": ["-m", "pixelloom", "mcp", "--toolset", "full"]
     }
   }
 }
 ```
 
-使用虚拟环境时把 `python3` 换成 `.venv/bin/python` 的绝对路径（Windows 为 `.venv\Scripts\python.exe`）。
+`command` 要写成装好依赖的解释器的绝对路径：先进入 PixelLoom 文件夹运行 `pwd` 取得路径，再填 `<路径>/.venv/bin/python`（Windows 为 `<路径>\.venv\Scripts\python.exe`）。系统里有多个 Python 时，`python3` 可能指向没装依赖的解释器（例如系统自带的 3.9），不要直接写 `python3`。`args` 中的 `--toolset full` 可省略，省略时为默认的 core 15 个工具。
 各客户端的配置文件示例见仓库 [examples/mcp-configs/](../examples/mcp-configs/)：`workbuddy.json`、`trae.json`、`qoder.json`、`cursor.json`、`claude-desktop.json`、`generic-http.json`、`generic-stdio.json`。
 
 ## 工具面（Toolset）
 
-默认 `core`，通过环境变量 `PIXELLOOM_TOOLSET` 或 MCP 命令参数 `--toolset` 切换：
+默认 `core`，通过环境变量 `PIXELLOOM_TOOLSET`、MCP 命令参数 `--toolset`，或 HTTP 服务的 `serve --toolset full` 切换：
 
 | 工具面 | 数量 | 包含内容 |
 | --- | --- | --- |
@@ -78,6 +78,15 @@ MCP 端点：`http://localhost:3000/mcp`（地址与端口以实际启动配置�
 ```
 
 `render_effect` / `render_art` 返回精简摘要（`asset_id`、帧数、尺寸、预览地址等）与一张缩略图，完整数据可通过 REST 或导出接口获取。
+
+## 素材库能力（本地资源管理）
+
+素材库与生成能力共用同一服务，Agent 可通过 MCP 工具和 REST 共同完成「管理自己的素材」：
+
+- **MCP 工具**：`search_assets`（core，统一检索生成素材 + 已同步的用户素材）、`library_stats` / `sync_library`（full）、`reskin_asset`（full）；legacy：`inspect_user_asset`、`swap_user_asset`、`register_user_palette`、`list_user_palettes`。
+- **REST 管理接口**（页面 `/library/` 与 CLI 同源，完整清单见 `GET /library/api/v1/discovery`）：`POST /library/api/v1/sources`（登记目录，原地索引）、`POST /library/api/v1/scan`、`POST /library/api/v1/upload`、`POST /library/api/v1/assets/{id}/tags`、`GET/POST /library/api/v1/search`、`GET /library/api/v1/assets` / `/{id}` / `/file` / `/wave`、`GET /library/api/v1/categories`、`GET /api/v1/library/stats`、`POST /api/v1/library/sync`。
+- **搜索范围**：`/library/api/v1/search` 直接查素材库索引（登记扫描后立即可用）；`search_assets` / `GET /api/v1/search` 查统一目录，本地素材需先 `sync_library` 同步一次。生成的素材天然在统一目录里。
+- **只读约定**：素材库只建索引，不移动不复制原文件；换皮与取色只读引用，产物是新的生成资产。
 
 ## 错误与约定
 

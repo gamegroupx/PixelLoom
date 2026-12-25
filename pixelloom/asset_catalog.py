@@ -227,13 +227,14 @@ def merged_list_recipes(
 
     dom = None if not domain or str(domain).lower() == "all" else domain
     builtin = _builtin_list(kind=kind, query=query, tag=tag, detail=detail, domain=dom)
+    builtin_ids = {str(r.get("id") or "") for r in builtin}
     factory: list[dict] = []
     if not pattern:
         q = (query or "").strip().lower()
         tag_q = (tag or "").strip().lower()
         for meta in all_assets():
             rid = str(meta.get("id") or "")
-            if not rid:
+            if not rid or rid in builtin_ids:
                 continue
             rec_domain = str(meta.get("domain") or ("art" if str(meta.get("kind") or "").startswith("art.") else "vfx"))
             if dom and rec_domain != dom:

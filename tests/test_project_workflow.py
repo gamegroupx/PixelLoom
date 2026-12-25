@@ -57,6 +57,50 @@ def test_project_init_render_export(settings, tmp_path):
     assert style["ok"]
 
 
+def test_project_export_vfx_includes_tres_and_audio(settings, tmp_path):
+    from pixelloom.service import core as core_mod
+
+    root = tmp_path / "VfxGame"
+    _make_godot_project(root)
+    godot_before = (root / "project.godot").read_text(encoding="utf-8")
+    init = project_mod.init_project(settings, project_root=str(root), name="VfxDemo", style="dark_fantasy_16")
+    assert init["ok"], init
+
+    rendered = core_mod.render_effect(
+        settings,
+        recipe_id="explosion_core",
+        slots={"palette": "fire_ember", "seed": 2},
+        project_id=init["project_id"],
+        logical_id="vfx/explosion/fire",
+    )
+    assert rendered["ok"], rendered.get("diagnostics")
+
+    dry = project_mod.export_project(settings, project_id=init["project_id"], dry_run=True)
+    assert dry["ok"] and dry["summary"]["added"] == 1 and not dry["conflicts"]
+
+    real = project_mod.export_project(settings, project_id=init["project_id"], dry_run=False)
+    assert real["ok"]
+
+    out = root / "assets" / "pixelloom" / "vfx" / "explosion" / "fire"
+    assert (out / "spritesheet.png").is_file()
+    assert (out / "metadata.json").is_file()
+    tres = list(out.glob("*.tres"))
+    assert tres, "导出应包含 Godot SpriteFrames .tres"
+    assert 'path="res://assets/pixelloom/vfx/explosion/fire/spritesheet.png"' in tres[0].read_text(encoding="utf-8")
+    assert len(list((out / "audio").glob("*.wav"))) == 3
+    meta = json.loads((out / "metadata.json").read_text(encoding="utf-8"))
+    pix = meta["meta"]["pixelloom"]
+    assert pix["fps"] > 0 and pix["events"] and "act" in pix
+    assert (out / pix["godot_tres"]).is_file()
+    for audio in pix["audio"]:
+        assert (out / audio["file"]).is_file()
+    assert (out / pix["license_file"]).is_file()
+    assert (root / "project.godot").read_text(encoding="utf-8") == godot_before
+
+    again = project_mod.export_project(settings, project_id=init["project_id"], dry_run=True)
+    assert again["summary"]["unchanged"] == 1
+
+
 def test_reskin_user_image_preview_and_save(settings, tmp_path):
     from PIL import Image
 

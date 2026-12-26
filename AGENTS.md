@@ -4,7 +4,7 @@
 
 ## 这个仓库是什么
 
-PixelLoom 是一个免费开源的像素美术与特效资产库（MIT）：程序化生成像素特效/图标/道具/地砖/UI，支持本地素材管理与 AI Agent（MCP / REST）接入。核心入口：
+PixelLoom 是一个免费开源的像素美术与特效资产库（MIT）：程序化生成像素特效/图标/道具/地砖/UI，支持本地素材管理与 AI Agent（MCP / REST）接入。不限定 AI 客户端与游戏引擎：任何支持 MCP 的客户端或自建 Agent 都可用 stdio / HTTP 接入；导出以通用 PNG 序列、Aseprite 兼容图集和 metadata 为标准，Godot 4 项目上下文只是可选集成（只有用户明确使用 Godot 4 时才走 `init_project` / `export_project` / `check_style(scope="project")`；其他引擎用 `export_asset` 的 `png_sequence` / `spritesheet` / `zip` 即可）。核心入口：
 
 - `python -m pixelloom serve` — 启动本地服务（页面 + 本地素材库 + REST API + `/mcp`）
 - `python -m pixelloom mcp` — 启动 stdio MCP Server
@@ -21,11 +21,11 @@ PixelLoom 是一个免费开源的像素美术与特效资产库（MIT）：程�
 ## 标准工作流（按顺序执行）
 
 1. **先自述能力**：调用 `describe_capabilities`（或 `GET /api/v1/discovery`）确认当前工具面、调用链与下一步；客户端工具列表里没有该工具时，用 `tools/call` 调用或直接访问 HTTP。
-2. **定风格与素材**：`list_palettes` / `get_palette` 选定色板；用户希望贴合自己的美术时，先看现有用户色板，不够再帮用户建（见「用户色板」）；用户有现成素材时按「素材库」登记目录并同步（见下一节）；绑定 Godot 工程时 `init_project` / `get_project`。
+2. **定风格与素材**：`list_palettes` / `get_palette` 选定色板；用户希望贴合自己的美术时，先看现有用户色板，不够再帮用户建（见「用户色板」）；用户有现成素材时按「素材库」登记目录并同步（见下一节）；仅当用户明确使用 Godot 4 且需要项目上下文时，才用 `init_project` / `get_project`（可选，不要假设引擎）。
 3. **查目录，不猜 id**：`list_recipes(domain="vfx"|"art", kind=..., query=...)` → `get_recipe(id)` 看 slots 默认值与约束；搜已有素材用 `search_assets`。配方、色板、原子一律以工具返回为准，不编造。
 4. **先出样张，再批量**：`compose_effect` / `compose_art` 先看 diagnostics 与预览；`render_effect` / `render_art` 返回 `asset_id` 与缩略图。把预览（缩略图或 `http://localhost:3000/` 资产库页面）与产物路径给用户确认，确认后再导出或 `render_batch`。
-5. **导出先 dry-run**：`export_project(dry_run=true)` 看 `summary` 与 `conflicts`，无冲突再 `dry_run=false`；单资产用 `export_asset`。出现 `conflict` 不要覆盖，先向用户确认。
-6. **交付门禁与回报**：`check_style(scope="project")` 通过后再交付；向用户说明 `asset_id` / `logical_id`、导出位置，以及 `metadata.json` 里可直接用于手感的字段（`fps`、`event_frames`、`freeze_ms` / `shake_ms` / `push_px`）。
+5. **导出先确认再落盘**：使用 Godot 项目上下文时，`export_project(dry_run=true)` 看 `summary` 与 `conflicts`，无冲突再 `dry_run=false`；其他引擎直接用 `export_asset(format="png_sequence" | "spritesheet" | "zip")`，把导出物放进用户指定目录或交给用户。出现 `conflict` 不要覆盖，先向用户确认。
+6. **交付门禁与回报**：绑定项目上下文时 `check_style(scope="project")` 通过后再交付（通用导出可用 `check_style(scope="asset")` 检查单资产）；向用户说明 `asset_id` / `logical_id`、导出位置，以及 `metadata.json` 里可直接用于手感的字段（`meta.pixelloom.fps`、`events`、`act` 中的 `freeze_ms` / `shake_ms` / `push_px`）。
 
 写入边界：不改用户的 `project.godot`、`*.tscn`、`*.gd`、`.git`、`.env`；不手改 `assets/pixelloom/` 已导出文件；不复制或修改用户原始素材。
 
@@ -57,7 +57,8 @@ PixelLoom 是一个免费开源的像素美术与特效资产库（MIT）：程�
 | --- | --- |
 | 特效生成 | `list_recipes(domain="vfx")` → `get_recipe` → `compose_effect` → `render_effect` → `export_asset` |
 | 美术生成 | `list_recipes(domain="art")` → `get_recipe` → `compose_art` → `render_art` → `export_project` / `export_asset` |
-| 项目导出 | `init_project` → `get_project` → `export_project(dry_run=true → false)` → `check_style` |
+| 项目导出（可选，仅 Godot 4） | `init_project` → `get_project` → `export_project(dry_run=true → false)` → `check_style` |
+| 通用导出（任意引擎） | `render_*` → `export_asset(format="png_sequence" \| "spritesheet" \| "zip")`，把导出物交给用户或放进其指定目录即可，无需绑定引擎 |
 | 素材检索 | `search_assets` / `library_stats` / `sync_library`（同步本地素材库） |
 | 扩展资产 | `describe_asset` / `recommend_assets` / `apply_modifiers`（扩展目录存在时可用） |
 

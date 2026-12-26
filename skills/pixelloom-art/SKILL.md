@@ -1,13 +1,15 @@
 ---
 name: pixelloom-art
-description: 使用 PixelLoom MCP 为 Godot 4 像素游戏生成并导出一致风格的图标、道具、地砖、UI 与特效资产（不含角色成品美术）。
+description: 使用 PixelLoom MCP 为像素游戏生成并导出一致风格的图标、道具、地砖、UI 与特效资产（不含角色成品美术）；引擎无关，Godot 4 项目上下文可选。
 ---
 
 # PixelLoom 美术 / 特效工作流（通用 Agent Skill）
 
 只通过 PixelLoom MCP 工具操作本机工程；**不发明** recipe / slot / palette / atom / stencil，**不改** `project.godot`、`*.tscn`、`*.gd`、`.git`、`.env` 与已导出的 `assets/pixelloom/` 文件。
 
-## 0. 进入工程
+**引擎无关**：以下第 0 节与 `export_project` 只适用于用户明确使用 Godot 4 并需要项目上下文的情况。其他引擎或普通项目：跳过第 0 节，直接 `list_recipes → get_recipe → compose_* → render_* → export_asset(format="png_sequence" | "spritesheet" | "zip")`，把导出物交给用户或放进其指定目录即可，不要要求用户绑定引擎。
+
+## 0. 进入工程（可选，仅 Godot 4）
 
 1. 若尚未初始化：`init_project(project_root="/abs/YourGame", name="...", style="dark_fantasy_16")`。
    - 幂等；只写 `.pixelloom/{project.json,style.json,SKILL.md}` 与 `assets/pixelloom/{icons,props,tiles,ui,vfx}/`。

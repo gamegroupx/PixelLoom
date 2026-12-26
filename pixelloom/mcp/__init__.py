@@ -294,7 +294,7 @@ _A = {"type": "array", "items": {"type": "string"}}
 _O = {"type": "object"}
 
 TOOL_DEFS: dict[str, dict] = {
-    "init_project": {"description": "初始化/绑定可选项目上下文（幂等，仅写 .pixelloom/ 与 assets/pixelloom/）", "inputSchema": _schema({"project_root": _S, "name": _S, "engine": {"type": "string", "enum": ["godot4"]}, "style": {}, "pixel_scale": _I, "icon_size": _I, "tile_size": _I, "user_asset_dirs": _A, "overwrite": _B})},
+    "init_project": {"description": "初始化/绑定可选的项目上下文（增量同步导出与风格门禁；仅对 schema 支持的引擎有效；其他引擎请直接用 export_asset 通用导出）", "inputSchema": _schema({"project_root": _S, "name": _S, "engine": {"type": "string", "enum": ["godot4"]}, "style": {}, "pixel_scale": _I, "icon_size": _I, "tile_size": _I, "user_asset_dirs": _A, "overwrite": _B})},
     "get_project": {"description": "读取工程上下文、风格版本、计数与漂移摘要", "inputSchema": _schema({"project_id": _S, "project_root": _S, "include": _A})},
     "list_palettes": {"description": "列调色板（默认精简分页；detail=full 看角色表）", "inputSchema": _schema({"intent": _S, "tag": _S, "element": _S, "detail": {"type": "string", "enum": ["brief", "full"]}, "limit": _I, "offset": _I})},
     "list_atoms": {"description": "列原子（domain=vfx|art；默认精简分页）", "inputSchema": _schema({"domain": {"type": "string", "enum": ["vfx", "art", "all"]}, "type": _S, "detail": {"type": "string", "enum": ["brief", "full"]}, "limit": _I, "offset": _I})},
@@ -305,7 +305,7 @@ TOOL_DEFS: dict[str, dict] = {
     "validate_spec": {"description": "校验 AssetSpec（VFX/美术，带 code/path/hint）", "inputSchema": _schema({"spec": _O, "domain": _S, "lint": _B}, ["spec"])},
     "render_effect": {"description": "渲染特效入库（不写工程；logical_id 绑定导出名）", "inputSchema": _schema({"spec": _O, "spec_hash": _S, "recipe_id": _S, "slots": _O, "export": _O, "palette_override": _S, "logical_id": _S, "project_id": _S, "source_asset_id": _S})},
     "render_art": {"description": "渲染美术资产入库（不写工程；绑定 logical_id；返回摘要+缩略图）", "inputSchema": _schema({"spec": _O, "spec_hash": _S, "recipe_id": _S, "slots": _O, "project_id": _S, "logical_id": _S, "palette": _S, "seed": _I, "export": _O, "source_asset_id": _S})},
-    "export_asset": {"description": "导出单资产（zip/图集/序列/Godot 或落盘工程）", "inputSchema": _schema({"asset_id": _S, "target": _S, "project_id": _S, "logical_id": _S, "format": _S, "scale": _I, "trim": _B, "overwrite": _S, "dry_run": _B}, ["asset_id"])},
+    "export_asset": {"description": "导出单资产（zip / 图集 / PNG 序列 / 引擎格式，或落盘工程）", "inputSchema": _schema({"asset_id": _S, "target": _S, "project_id": _S, "logical_id": _S, "format": _S, "scale": _I, "trim": _B, "overwrite": _S, "dry_run": _B}, ["asset_id"])},
     "export_project": {"description": "增量导出项目资产（默认 dry_run）", "inputSchema": _schema({"project_id": _S, "project_root": _S, "mode": {"type": "string", "enum": ["incremental", "full"]}, "dry_run": _B, "prune": _B, "include_stale": _B, "categories": _A, "limit": _I, "overwrite": {"type": "string", "enum": ["safe", "force", "fail"]}})},
     "search_assets": {"description": "检索素材/扩展目录（生成素材 + 本地素材库）", "inputSchema": _schema({"query": _S, "domain": _S, "kind": _S, "palette": _S, "pattern": _S, "source": _S, "modality": _S, "logical_id": _S, "project_id": _S, "type": _S, "family": _S, "target": _S, "limit": _I, "offset": _I, "verbose": _B})},
     "check_style": {"description": "风格门禁：asset/project/user_assets 审计", "inputSchema": _schema({"scope": {"type": "string", "enum": ["asset", "project", "user_assets"]}, "asset_id": _S, "logical_id": _S, "project_id": _S, "project_root": _S, "source": {"type": "string", "enum": ["library", "project_dir"]}, "limit": _I, "strict": _B})},

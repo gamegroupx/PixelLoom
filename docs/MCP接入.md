@@ -60,7 +60,7 @@ MCP 端点：`http://localhost:3000/mcp`（地址与端口以实际启动配置�
 - **特效**：`list_recipes(domain="vfx")` → `get_recipe(id)` → `compose_effect(recipe_id, slots)` → `render_effect(recipe_id, slots, logical_id)` → `export_asset(asset_id, format="zip")`
 - **美术**：`list_recipes(domain="art")` → `get_recipe(id)` → `compose_art(recipe_id, slots)` → `render_art(...)` → `export_asset` / `export_project`
 - **通用导出（任意引擎）**：`render_effect` / `render_art` → `export_asset(asset_id, format="png_sequence" | "spritesheet" | "zip")`；输出 PNG 序列、Aseprite 兼容图集 + metadata 或 zip，与引擎无关。
-- **项目（可选，仅 Godot 4）**：`init_project` → `get_project` → `export_project(dry_run=true)` → `export_project(dry_run=false)` → `check_style`
+- **项目上下文（可选，受支持引擎）**：`init_project` → `get_project` → `export_project(dry_run=true)` → `export_project(dry_run=false)` → `check_style`
 - **检索**：`search_assets(query, source=...)`、`library_stats`、`sync_library`
 - **扩展**（需要生成扩展目录）：`describe_asset`、`recommend_assets`、`apply_modifiers`
 

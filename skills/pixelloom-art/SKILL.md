@@ -1,19 +1,19 @@
 ---
 name: pixelloom-art
-description: 使用 PixelLoom MCP 为像素游戏生成并导出一致风格的图标、道具、地砖、UI 与特效资产（不含角色成品美术）；引擎无关，Godot 4 项目上下文可选。
+description: 使用 PixelLoom MCP 为像素游戏生成并导出一致风格的图标、道具、地砖、UI 与特效资产（不含角色成品美术）；引擎无关，可选项目上下文按工具 schema 支持范围。
 ---
 
 # PixelLoom 美术 / 特效工作流（通用 Agent Skill）
 
-只通过 PixelLoom MCP 工具操作本机工程；**不发明** recipe / slot / palette / atom / stencil，**不改** `project.godot`、`*.tscn`、`*.gd`、`.git`、`.env` 与已导出的 `assets/pixelloom/` 文件。
+只通过 PixelLoom MCP 工具操作本机工程；**不发明** recipe / slot / palette / atom / stencil，**不改** 用户工程配置、场景与脚本、`.git`、`.env` 与已导出的 `assets/pixelloom/` 文件。
 
-**引擎无关**：以下第 0 节与 `export_project` 只适用于用户明确使用 Godot 4 并需要项目上下文的情况。其他引擎或普通项目：跳过第 0 节，直接 `list_recipes → get_recipe → compose_* → render_* → export_asset(format="png_sequence" | "spritesheet" | "zip")`，把导出物交给用户或放进其指定目录即可，不要要求用户绑定引擎。
+**引擎无关**：以下第 0 节与 `export_project` 只适用于工程属于 `init_project` schema 支持的引擎且需要项目上下文的情况。其他引擎或普通项目：跳过第 0 节，直接 `list_recipes → get_recipe → compose_* → render_* → export_asset(format="png_sequence" | "spritesheet" | "zip")`，把导出物交给用户或放进其指定目录即可，不要要求用户绑定引擎。
 
-## 0. 进入工程（可选，仅 Godot 4）
+## 0. 进入工程（可选）
 
 1. 若尚未初始化：`init_project(project_root="/abs/YourGame", name="...", style="dark_fantasy_16")`。
    - 幂等；只写 `.pixelloom/{project.json,style.json,SKILL.md}` 与 `assets/pixelloom/{icons,props,tiles,ui,vfx}/`。
-   - 只读探测 Godot 4（`config_version=5`、`features 4.x`、视口、texture filter 建议），返回 `engine.hints`。
+   - 只读探测工程类型（视口、texture filter 建议等），返回 `engine.hints`。
 2. 已初始化：`get_project(include=["status","counts","style","drift"])` 查看风格版本、资产计数、stale 与漂移。
 3. 需要换整体风格：`update_style(patch={...})`（full 档，也可直接 tools/call）；先看 `stale_assets`，**不会自动重渲染**。
 
@@ -30,7 +30,7 @@ description: 使用 PixelLoom MCP 为像素游戏生成并导出一致风格的�
 compose_art(recipe_id="icon_fireball", slots={"palette":"fire_ember","size":24})
   → 检查 diagnostics、style.ok / violations、preview（预览图）
 render_art(spec_hash="...", logical_id="icons/skills/fireball_24")
-  → 返回 asset_id、files、style_check、godot hints；写 out/art/<name>-<hash>/，不写工程
+  → 返回 asset_id、files、style_check、引擎 hints；写 out/art/<name>-<hash>/，不写工程
 ```
 
 - `compose_art` 规格非法返回 `ok:false` + `diagnostics[{path,code,message,hint,allowed?}]`，按 hint 修槽位，别硬试。
@@ -58,15 +58,15 @@ render_art(spec_hash="...", logical_id="icons/skills/fireball_24")
 
 ## 5. 资产命名与目录（`logical_id`）
 
-| 类型 | logical_id 示例 | 导出布局（`res://assets/pixelloom/`） |
+| 类型 | logical_id 示例 | 导出布局（工程资源目录，如 `assets/pixelloom/`） |
 |---|---|---|
 | 图标 16/24 | `icons/skills/fireball`、`icons/skills/fireball_24` | `<logical_id>.png` |
 | 道具单帧 / 动画 | `props/dungeon/barrel` / `props/dungeon/torch` | `.png` / `spritesheet.png + metadata.json` |
 | 地砖 16-tile | `tiles/dungeon/stone_floor` | `tileset.png + tileset.json + metadata.json` |
-| UI 面板/按钮/条/光标 | `ui/panels/hud`、`ui/buttons/primary_normal`、`ui/cursor/pointer` | `<logical_id>.png`（九宫格/hotspot 见 manifest `metadata/godot`） |
+| UI 面板/按钮/条/光标 | `ui/panels/hud`、`ui/buttons/primary_normal`、`ui/cursor/pointer` | `<logical_id>.png`（九宫格/hotspot 见 manifest 的引擎 hints） |
 | 特效 / 环境循环 | `vfx/skill/fireball`、`vfx/hit/fireball_impact`、`vfx/ambient/ember_drift` | `spritesheet.png + metadata.json + effect.json` |
 
-manifest 条目含 `godot` hints（`texture / nine_patch / cursor / sprite_frames / tile_set`，`texture_filter:"nearest"`、`pivot`、`nine_slice`、`content_margin`、`hotspot`、`fps/loop/frame_count/columns`、`tile_size/autotile/tiles`）。
+manifest 条目含引擎 hints（`texture / nine_patch / cursor / sprite_frames / tile_set`，`texture_filter:"nearest"`、`pivot`、`nine_slice`、`content_margin`、`hotspot`、`fps/loop/frame_count/columns`、`tile_size/autotile/tiles`）。
 
 ## 6. 绝对禁止 / 留给人手
 
@@ -82,4 +82,4 @@ manifest 条目含 `godot` hints（`texture / nine_patch / cursor / sprite_frame
 - [ ] `export_project(dry_run=true)` 第二次全部 `unchanged`（幂等）。
 - [ ] `check_style(scope="project")` → `ok=true`、`errors=0`、`warnings=0`（交付建议 `strict=true`）。
 - [ ] manifest `conflicts=[]`；`assets/pixelloom/` 无孤儿文件；角色/字体等已标 `human-todo`。
-- [ ] 向用户汇报：导出修订号、资产清单、Godot hints 用法、未生成项与后续人工项。
+- [ ] 向用户汇报：导出修订号、资产清单、引擎 hints 用法、未生成项与后续人工项。

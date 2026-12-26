@@ -139,7 +139,7 @@ SKILL_TEXT = """# PixelLoom 美术与特效（项目 Skill）
 4. render_* 只入库；每批末尾 export_project(dry_run=true) 看 summary/conflicts → 无冲突再 dry_run=false。
 5. 角色、Boss、立绘、字体不由程序化生成：在 asset-plan 标 user / human-todo；用户占位只用 reskin_asset 统一配色。
 6. 交付门禁：check_style(scope="project").ok=true；不要手改 assets/pixelloom/ 已导出文件（会被判 conflict）。
-7. 只读 manifest.json 的 godot 字段与 hints 交给 Godot 接线；不触碰 project.godot/.tscn/.gd/.git。
+7. 只读 manifest.json 的引擎 hints 供工程接线；不触碰用户工程配置、场景、脚本与 .git。
 """
 
 
@@ -359,7 +359,7 @@ def _ensure_project_registered(settings, root: Path, cfg: dict, style: dict) -> 
 def _project_root_arg(settings, project_root: str | None) -> Path:
     raw = project_root or getattr(settings, "project_root", "") or ""
     if not raw:
-        raise ProjectError("E_PROJECT_REQUIRED", "缺少 project_root", "传入工程根目录绝对路径（含 project.godot 的目录）", "/project_root")
+        raise ProjectError("E_PROJECT_REQUIRED", "缺少 project_root", "传入工程根目录绝对路径（含工程配置文件的目录）", "/project_root")
     p = Path(raw).expanduser()
     if not p.is_absolute():
         p = (Path.cwd() / p)
@@ -462,7 +462,12 @@ def init_project(
     except ProjectError as exc:
         return exc.to_result()
     if engine != "godot4":
-        return error_result("E_SCHEMA_ENUM", f"暂不支持引擎「{engine}」", "P0 仅支持 godot4", path="/engine")
+        return error_result(
+            "E_SCHEMA_ENUM",
+            f"暂不支持引擎「{engine}」",
+            "项目上下文目前仅支持 schema 中列出的 engine 取值；当前引擎不在支持范围，无需调用 init_project，直接 render_* → export_asset(format=\"png_sequence\" | \"spritesheet\" | \"zip\") 即可",
+            path="/engine",
+        )
     palettes = load_palettes_for(settings)
     existing_cfg = _project_config(root)
     existing_style = _load_style_file(root)
@@ -571,7 +576,7 @@ def _init_payload(settings, root: Path, cfg: dict, style: dict, *, created: bool
         "compose_art(recipe_id='icon_sword_iron')",
     ]
     if not det["detected"]:
-        next_steps.insert(0, "在工程根放置 project.godot（P0 不修改工程设置）")
+        next_steps.insert(0, "在工程根放置受支持的工程配置文件（不修改工程设置）")
     return {
         "ok": True,
         "created": created,
@@ -1676,7 +1681,7 @@ def _export_project_locked(
             "manifest_path": f"{cfg.get('asset_root', 'assets/pixelloom')}/manifest.json",
             "manifest_sha256": manifest_sha,
             "exported": len([e for e in assets_sorted if e.get("status") != "deprecated"]),
-            "next": ["运行 check_style(scope='project') 作为交付门禁", "读取 manifest.json 的 godot 字段接入引擎"],
+            "next": ["运行 check_style(scope='project') 作为交付门禁", "读取 manifest.json 的引擎 hints 接入工程"],
         }
     finally:
         conn.close()
